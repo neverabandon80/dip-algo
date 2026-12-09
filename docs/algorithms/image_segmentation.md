@@ -1,6 +1,6 @@
 # Color segmentation
 
-`dip_algo.image_segmentation` · [All algorithms](../../README.md#algorithms)
+`dip_algo.segmentation.image_segmentation` · [All algorithms](../../README.md#algorithms)
 
 Clusters the colors of the image. The number of clusters is the number of color bins (8 bins, each channel below or above 128) that hold some but less than 10 % of the pixels.
 
@@ -10,7 +10,7 @@ Clusters the colors of the image. The number of clusters is the number of color 
 |---|---|---|
 | `color_segmentation_using_kmeans` | Segment a color image with K-means on (R, G, B), K chosen from 3-bit color bins. | IMAGE_SEGMENTATION:5 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_segmentation.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.segmentation.image_segmentation.<function>)`).
 
 ### Function notes
 
@@ -23,7 +23,7 @@ input is the half-size color frame.
 
 ```python
 import cv2
-from dip_algo.image_segmentation import color_segmentation_using_kmeans
+from dip_algo.segmentation.image_segmentation import color_segmentation_using_kmeans
 
 image = cv2.imread("input.png")  # BGR
 result, iterations = color_segmentation_using_kmeans(image)

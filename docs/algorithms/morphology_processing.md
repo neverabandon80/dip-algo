@@ -1,6 +1,6 @@
 # Morphology
 
-`dip_algo.morphology_processing` · [All algorithms](../../README.md#algorithms)
+`dip_algo.morphology.morphology_processing` · [All algorithms](../../README.md#algorithms)
 
 Gray morphology with a 3x3 window, binary morphology with twelve fixed structuring elements, and top-hat transforms. The binary functions expect an image of 0 and 255.
 
@@ -67,7 +67,7 @@ Gray morphology with a 3x3 window, binary morphology with twelve fixed structuri
 | `run_white_top_hat_transform_using_binary` | Binary white top hat: `SAT_UCHAR(image - opening)`. | MORPHOLOGY_PROCESSING:59 |
 | `run_black_top_hat_transform_using_binary` | Binary black top hat: `SAT_UCHAR(closing - image)`. | MORPHOLOGY_PROCESSING:60 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.morphology_processing.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.morphology.morphology_processing.<function>)`).
 
 ### Function notes
 
@@ -117,8 +117,8 @@ of side `2 * method + 3` (pixels within `method + 1` of the border are copied).
 
 ```python
 import cv2
-from dip_algo.image_binarization import run_fixed_thresholding
-from dip_algo.morphology_processing import run_binary_opening_5by5_circle_se, run_gray_dilation
+from dip_algo.segmentation.image_binarization import run_fixed_thresholding
+from dip_algo.morphology.morphology_processing import run_binary_opening_5by5_circle_se, run_gray_dilation
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 cv2.imwrite("dilated.png", run_gray_dilation(image))

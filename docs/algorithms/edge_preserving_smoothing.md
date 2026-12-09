@@ -1,6 +1,6 @@
 # Edge-preserving smoothing
 
-`dip_algo.edge_preserving_smoothing` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.edge_preserving_smoothing` · [All algorithms](../../README.md#algorithms)
 
 Kuwahara and Nagao-Matsuyama output the mean of the sub-window with the smallest variance; the bilateral filter weights neighbors by distance and by gray-level difference.
 
@@ -13,7 +13,7 @@ Kuwahara and Nagao-Matsuyama output the mean of the sub-window with the smallest
 | `run_nagao_matsuyama_filtering` | Nagao-Matsuyama filter on a 5x5 mask. | EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:5 |
 | `run_bilateral_filtering` | Brute-force bilateral filter (`RunBilateralFiltering`, Tomasi & Manduchi 1998). | EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:6 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.edge_preserving_smoothing.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.filtering.edge_preserving_smoothing.<function>)`).
 
 ### Function notes
 
@@ -45,7 +45,7 @@ than `s` to the border are 0.
 
 ```python
 import cv2
-from dip_algo.edge_preserving_smoothing import run_kuwahara_filtering
+from dip_algo.filtering.edge_preserving_smoothing import run_kuwahara_filtering
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 cv2.imwrite("result.png", run_kuwahara_filtering(image))

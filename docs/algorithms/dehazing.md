@@ -1,6 +1,6 @@
 # Dehazing
 
-`dip_algo.dehazing` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.dehazing` · [All algorithms](../../README.md#algorithms)
 
 Estimates the haze from the dark channel (the minimum of the three colors over a small patch), takes the air light from the channel maxima, and inverts the haze model.
 
@@ -14,7 +14,7 @@ Estimates the haze from the dark channel (the minimum of the three colors over a
 | `ej` | Recover the scene radiance. | - |
 | `run_dehzing_using_dark_channel_prior` | Remove haze with the dark channel prior. | DE_HAZING:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.dehazing.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.enhancement.dehazing.<function>)`).
 
 ### Function notes
 
@@ -39,7 +39,7 @@ The intermediate images the original only displays ("Dark Channel",
 
 ```python
 import cv2
-from dip_algo.dehazing import run_dehzing_using_dark_channel_prior
+from dip_algo.enhancement.dehazing import run_dehzing_using_dark_channel_prior
 
 image = cv2.resize(cv2.imread("input.png"), (720, 480))
 result = run_dehzing_using_dark_channel_prior(image)

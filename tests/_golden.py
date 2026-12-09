@@ -52,8 +52,8 @@ def _generated(spec: dict) -> np.ndarray:
     sys.path.insert(0, str(Path(__file__).parents[1] / "benchmarks"))
     import synthetic_inputs as syn
 
-    from dip_algo.color_conversion import extract_y_channel_in_rgb
-    from dip_algo.image_processing import make_half_size_image_using_mean
+    from dip_algo.color.color_conversion import extract_y_channel_in_rgb
+    from dip_algo.basic.image_processing import make_half_size_image_using_mean
 
     gen = getattr(syn, spec["gen"])(spec["color"])
     item = next(iter(gen.values()))

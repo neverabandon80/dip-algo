@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.morphology_processing`` (MORPHOLOGY_PROCESSING cases 1-54, 57-60).
+"""Golden tests of ``dip_algo.morphology.morphology_processing`` (MORPHOLOGY_PROCESSING cases 1-54, 57-60).
 
 Every case receives the gray plane. Cases 5-54 first binarize it with the driver's
 ``RunFixedThresholding(gray, 127)``, cases 59-60 with threshold 200 (the binary image is
@@ -14,8 +14,8 @@ The two remaining driver cases of this algorithm type are not part of this packa
 import numpy as np
 import pytest
 
-from dip_algo import morphology_processing as mp
-from dip_algo.image_binarization import run_fixed_thresholding
+from dip_algo.morphology import morphology_processing as mp
+from dip_algo.segmentation.image_binarization import run_fixed_thresholding
 
 from ._golden import check_outputs, golden_params, load_inputs
 

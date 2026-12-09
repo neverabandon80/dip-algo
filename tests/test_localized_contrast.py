@@ -1,8 +1,8 @@
-"""Golden tests of ``dip_algo.localized_contrast`` (IMAGE_ENHANCEMENT case 2); exact match."""
+"""Golden tests of ``dip_algo.enhancement.localized_contrast`` (IMAGE_ENHANCEMENT case 2); exact match."""
 import numpy as np
 import pytest
 
-from dip_algo import localized_contrast as lc
+from dip_algo.enhancement import localized_contrast as lc
 
 from ._golden import check_outputs, golden_params, load_inputs
 

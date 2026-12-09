@@ -8,7 +8,7 @@ is needed (``TOLERANCES`` is empty on purpose).
 import numpy as np
 import pytest
 
-from dip_algo import variational_of as vo
+from dip_algo.motion_stereo import variational_of as vo
 
 from ._golden import check_outputs, golden_params, load_inputs
 

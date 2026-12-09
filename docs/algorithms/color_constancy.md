@@ -1,6 +1,6 @@
 # Color constancy
 
-`dip_algo.color_constancy` · [All algorithms](../../README.md#algorithms)
+`dip_algo.color.color_constancy` · [All algorithms](../../README.md#algorithms)
 
 Each method estimates one gain per color channel from the whole image and multiplies every pixel by it. Gray World uses the channel means, Shades of Gray a Minkowski norm with p = 6, and Max RGB the channel maxima.
 
@@ -14,7 +14,7 @@ Each method estimates one gain per color channel from the whole image and multip
 | `run_shades_of_gray` | Shades of Gray color constancy (`RunShadesOfGray`, p=6, m=2). | COLOR_CONSTANCY:2 |
 | `run_max_rgb` | Max RGB (white patch) color constancy (`RunMaxRGB`, p=6 unused, m=0). | COLOR_CONSTANCY:3 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.color_constancy.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.color.color_constancy.<function>)`).
 
 ### Function notes
 
@@ -31,7 +31,7 @@ normalized to a unit vector. `p` is unused, as in the original.
 
 ```python
 import cv2
-from dip_algo.color_constancy import run_gray_world, run_max_rgb, run_shades_of_gray
+from dip_algo.color.color_constancy import run_gray_world, run_max_rgb, run_shades_of_gray
 
 image = cv2.imread("input.png")  # BGR
 cv2.imwrite("gray_world.png", run_gray_world(image))

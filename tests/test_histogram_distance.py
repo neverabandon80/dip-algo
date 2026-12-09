@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.histogram_distance`` (IMAGE_QUALITY_ASSESSMENT case 10); exact match.
+"""Golden tests of ``dip_algo.metrics.histogram_distance`` (IMAGE_QUALITY_ASSESSMENT case 10); exact match.
 
 "score" holds the seven distances of the driver call (half-size image and its 5x5 Gaussian),
 "score_full" those of the full-size gray image and its 5x5 Gaussian.
@@ -6,8 +6,8 @@
 import numpy as np
 import pytest
 
-from dip_algo import histogram_distance as hd
-from dip_algo import noise_removal as nr
+from dip_algo.metrics import histogram_distance as hd
+from dip_algo.filtering import noise_removal as nr
 
 from ._golden import check_outputs, golden_params, load_inputs
 

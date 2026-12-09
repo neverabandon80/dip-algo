@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from dip_algo import image_processing as ip
+from dip_algo.basic import image_processing as ip
 
 from ._golden import check_outputs, golden_params, load_inputs
 

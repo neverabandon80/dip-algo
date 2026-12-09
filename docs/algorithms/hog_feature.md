@@ -1,6 +1,6 @@
 # HOG feature
 
-`dip_algo.hog_feature` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.hog_feature` · [All algorithms](../../README.md#algorithms)
 
 Computes the gradient orientation histogram of every cell through integral images, normalizes blocks of cells, and returns the concatenated descriptor.
 
@@ -14,7 +14,7 @@ Computes the gradient orientation histogram of every cell through integral image
 | `normalize` | `Normalize`: L2-normalize each overlapping block of cells. | - |
 | `extract_hog_feature` | `ExtractHOGFeature`: HOG descriptor of one training sample. | HOG_EXTRACTION:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.hog_feature.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.edges_features.hog_feature.<function>)`).
 
 ### Function notes
 
@@ -32,7 +32,7 @@ visualization (`HOG_Descriptor_Image`); this function returns only the descripto
 
 ```python
 import cv2
-from dip_algo.hog_feature import extract_hog_feature
+from dip_algo.edges_features.hog_feature import extract_hog_feature
 
 image = cv2.resize(cv2.imread("input.png", cv2.IMREAD_GRAYSCALE), (64, 128))
 feature = extract_hog_feature(image, image)

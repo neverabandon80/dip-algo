@@ -32,8 +32,8 @@ def _inputs(kind: str, case: str = ""):
     import synthetic_inputs as syn
     from tests._golden import Inputs
 
-    from dip_algo.color_conversion import extract_y_channel_in_rgb
-    from dip_algo.image_processing import make_half_size_image_using_mean
+    from dip_algo.color.color_conversion import extract_y_channel_in_rgb
+    from dip_algo.basic.image_processing import make_half_size_image_using_mean
 
     color = kind.endswith("_color")
     if case == "HOG_EXTRACTION_1":  # original asserts a fixed 64x128 input (same as C++ bench)

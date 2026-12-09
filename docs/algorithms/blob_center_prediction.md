@@ -1,6 +1,6 @@
 # Blob center prediction (Kalman filter)
 
-`dip_algo.blob_center_prediction` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.blob_center_prediction` · [All algorithms](../../README.md#algorithms)
 
 One call processes one video frame: fixed thresholding, 8-connected labeling, removal of blobs whose bounding box is too small or too large, and a constant-velocity Kalman prediction of every remaining blob center. Pass the same state object on every call so that the filters continue from frame to frame.
 
@@ -11,13 +11,13 @@ One call processes one video frame: fixed thresholding, 8-connected labeling, re
 | `remove_too_big_or_small_size` | `RemoveTooBigOrSmallSize`: mark blobs `1..blob_num` with an invalid label or a bounding box area outside the configured range as unnecessary. | - |
 | `predict_blob_center_using_kalman` | Binarize, label and filter the blobs of a frame and predict their centers with Kalman filters. | KALMAN_FILTER:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.blob_center_prediction.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.motion_stereo.blob_center_prediction.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.blob_center_prediction import BlobCenterPredictionState, predict_blob_center_using_kalman
+from dip_algo.motion_stereo.blob_center_prediction import BlobCenterPredictionState, predict_blob_center_using_kalman
 
 state = BlobCenterPredictionState.fresh()
 for name in ("frame1.png", "frame2.png"):

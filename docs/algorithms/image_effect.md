@@ -1,6 +1,6 @@
 # Image effects
 
-`dip_algo.image_effect` · [All algorithms](../../README.md#algorithms)
+`dip_algo.basic.image_effect` · [All algorithms](../../README.md#algorithms)
 
 Simple effects on a gray image: 3x3 mask effects, block and grid mosaics, dithering, mirroring and random jitter.
 
@@ -19,7 +19,7 @@ Simple effects on a gray image: 3x3 mask effects, block and grid mosaics, dither
 | `make_mirrored_image` | Mirror effect. | IMAGE_EFFECT:9 |
 | `make_simple_jittered_image_using_gray` | Jitter effect. | IMAGE_EFFECT:11 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_effect.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.basic.image_effect.<function>)`).
 
 ### Function notes
 
@@ -51,7 +51,7 @@ every source is outside (`RAND_MAX` = 0x7fff in the original).
 
 ```python
 import cv2
-from dip_algo.image_effect import make_embossing_image, make_linear_mosaic_image
+from dip_algo.basic.image_effect import make_embossing_image, make_linear_mosaic_image
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 cv2.imwrite("emboss.png", make_embossing_image(image))

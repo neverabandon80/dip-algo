@@ -1,6 +1,6 @@
 # Stereo matching (window based)
 
-`dip_algo.stereo_matching` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.stereo_matching` · [All algorithms](../../README.md#algorithms)
 
 For every window of one image, searches the most similar window on the same row of the other image. The horizontal offset is the disparity.
 
@@ -15,13 +15,13 @@ For every window of one image, searches the most similar window on the same row 
 | `run_stereo_matching_using_ssd` | `RunStereoMatchingUsingSSD`: sum of squared differences. Arguments and results as `run_stereo_matching_using_ncc`. | STEREO_MATCHING:5 |
 | `run_stereo_matching_using_nssd` | `RunStereoMatchingUsingNSSD`: normalized sum of squared differences. Arguments and results as `run_stereo_matching_using_ncc`. | STEREO_MATCHING:6 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.stereo_matching.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.motion_stereo.stereo_matching.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.stereo_matching import run_stereo_matching_using_sad
+from dip_algo.motion_stereo.stereo_matching import run_stereo_matching_using_sad
 
 left = cv2.imread("left.png", cv2.IMREAD_GRAYSCALE)
 right = cv2.imread("right.png", cv2.IMREAD_GRAYSCALE)

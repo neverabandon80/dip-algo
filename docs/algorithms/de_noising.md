@@ -1,6 +1,6 @@
 # DCT denoising
 
-`dip_algo.de_noising` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.de_noising` · [All algorithms](../../README.md#algorithms)
 
 A 16x16 window slides over every position. Small DCT coefficients of each patch are set to 0, the patch is transformed back, and overlapping patches are averaged.
 
@@ -10,7 +10,7 @@ A 16x16 window slides over every position. Small DCT coefficients of each patch 
 |---|---|---|
 | `run_de_noising_using_dct` | DCT denoising of a gray image (`RunDeNoisingUsingDCT`, Yu & Sapiro, IPOL 2011). | DE_NOISING:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.de_noising.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.filtering.de_noising.<function>)`).
 
 ### Function notes
 
@@ -23,7 +23,7 @@ back and the overlapping windows are averaged per pixel; the result is rounded
 
 ```python
 import cv2
-from dip_algo.de_noising import run_de_noising_using_dct
+from dip_algo.filtering.de_noising import run_de_noising_using_dct
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 half = cv2.resize(image, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)

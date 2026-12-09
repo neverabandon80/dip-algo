@@ -1,9 +1,9 @@
-"""Golden tests of ``dip_algo.kanade_lucas_tomasi_tracker`` (KLT_TRACKER case 1); exact match,
+"""Golden tests of ``dip_algo.motion_stereo.kanade_lucas_tomasi_tracker`` (KLT_TRACKER case 1); exact match,
 including the float32 feature positions."""
 import numpy as np
 import pytest
 
-from dip_algo import kanade_lucas_tomasi_tracker as klt
+from dip_algo.motion_stereo import kanade_lucas_tomasi_tracker as klt
 
 from ._golden import check_outputs, golden_params, load_inputs
 

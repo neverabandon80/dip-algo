@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.de_noising`` (DE_NOISING case 1).
+"""Golden tests of ``dip_algo.filtering.de_noising`` (DE_NOISING case 1).
 
 The driver reduces the gray plane to ``(W / 2, H / 2)`` (stored as an input of the tests) and
 denoises the reduced image with ``RunDeNoisingUsingDCT``; the captured window is the denoised half image. It must match
@@ -13,7 +13,7 @@ the original throws ``std::length_error``; ``ValueError`` here (tested below).
 import numpy as np
 import pytest
 
-from dip_algo import de_noising as dn
+from dip_algo.filtering import de_noising as dn
 
 from ._golden import check_outputs, golden_params, load_inputs
 

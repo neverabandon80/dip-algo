@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_labeling`` (IMAGE_LABELING cases 1-5).
+"""Golden tests of ``dip_algo.segmentation.image_labeling`` (IMAGE_LABELING cases 1-5).
 
 Every case first binarizes the driver's gray plane with ``RunFixedThresholding``
 (threshold 127 for cases 1-2, 200 for cases 3-5). The bounding-box drawing of cases 1-2
@@ -18,8 +18,8 @@ import cv2
 import numpy as np
 import pytest
 
-from dip_algo import image_labeling as il
-from dip_algo.image_binarization import run_fixed_thresholding
+from dip_algo.segmentation import image_labeling as il
+from dip_algo.segmentation.image_binarization import run_fixed_thresholding
 
 from ._golden import check_outputs, golden_params, load_inputs
 

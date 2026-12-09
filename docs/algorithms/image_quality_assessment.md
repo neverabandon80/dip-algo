@@ -1,6 +1,6 @@
 # Image quality assessment
 
-`dip_algo.image_quality_assessment` · [All algorithms](../../README.md#algorithms)
+`dip_algo.metrics.image_quality_assessment` · [All algorithms](../../README.md#algorithms)
 
 Full-reference quality scores of two gray images of the same size.
 
@@ -20,7 +20,7 @@ Full-reference quality scores of two gray images of the same size.
 | `assess_quality_using_sad` | Sum of absolute differences, a float32 sum. | IMAGE_QUALITY_ASSESSMENT:7 |
 | `assess_quality_using_ssd` | Sum of squared differences, a float32 sum. | IMAGE_QUALITY_ASSESSMENT:7 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_quality_assessment.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.metrics.image_quality_assessment.<function>)`).
 
 ### Function notes
 
@@ -30,7 +30,7 @@ A case is one menu entry of the original program. Every function is documented i
 
 ```python
 import cv2
-from dip_algo.image_quality_assessment import assess_quality_using_psnr, assess_quality_using_zncc
+from dip_algo.metrics.image_quality_assessment import assess_quality_using_psnr, assess_quality_using_zncc
 
 ref = cv2.imread("frame1.png", cv2.IMREAD_GRAYSCALE)
 tar = cv2.imread("frame2.png", cv2.IMREAD_GRAYSCALE)
@@ -55,8 +55,8 @@ score the original computes, as the original's C `float` (float32):
   `assess_quality_using_ssd`
 
 The driver compares the half-size image with its 5x5 Gaussian
-(`noise_removal.run_5by5_gaussian_filtering`) and draws the score on a copy of the input; the drawing is not ported. SSIM (cases 8, 9) is in `ssim`,
-the histogram distances (case 10) in `histogram_distance`.
+(`filtering.noise_removal.run_5by5_gaussian_filtering`) and draws the score on a copy of the input; the drawing is not ported. SSIM (cases 8, 9) is in `metrics.ssim`,
+the histogram distances (case 10) in `metrics.histogram_distance`.
 
 ## Original behavior kept on purpose
 

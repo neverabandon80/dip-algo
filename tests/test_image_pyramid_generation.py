@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_pyramid_generation`` (IMAGE_PYRAMID_GENERATION:1).
+"""Golden tests of ``dip_algo.basic.image_pyramid_generation`` (IMAGE_PYRAMID_GENERATION:1).
 
 The original pyramid has fixed 720x480 levels (see the module docstring), so the only
 golden set is the 720x480 synthetic image (``design720``). All four levels are uint8:
@@ -11,7 +11,7 @@ skips such inputs.
 import numpy as np
 import pytest
 
-from dip_algo import image_pyramid_generation as ipg
+from dip_algo.basic import image_pyramid_generation as ipg
 
 from ._golden import check_outputs, golden_params, load_inputs
 

@@ -1,8 +1,8 @@
-"""Golden tests of ``dip_algo.stereo_adaptive_weight`` (STEREO_MATCHING case 7); exact match."""
+"""Golden tests of ``dip_algo.motion_stereo.stereo_adaptive_weight`` (STEREO_MATCHING case 7); exact match."""
 import numpy as np
 import pytest
 
-from dip_algo import stereo_adaptive_weight as aw
+from dip_algo.motion_stereo import stereo_adaptive_weight as aw
 
 from ._golden import check_outputs, golden_params, load_inputs
 

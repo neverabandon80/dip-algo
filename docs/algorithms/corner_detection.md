@@ -1,6 +1,6 @@
 # Corner detection
 
-`dip_algo.corner_detection` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.corner_detection` · [All algorithms](../../README.md#algorithms)
 
 A pixel is a corner if 9 neighboring pixels on a circle of 16 pixels are all brighter than the center plus a threshold, or all darker than the center minus the threshold. Every corner gets a score, and corners with a better neighbor are removed.
 
@@ -18,7 +18,7 @@ A pixel is a corner if 9 neighboring pixels on a circle of 16 pixels are all bri
 | `oast9_16_run_nms` | Scores and non-maximum suppression of OAST 9-16 corners. | - |
 | `oast9_16_detect_corner_nms` | OAST 9-16 corners with non-maximum suppression (the two calls of the original's driver). | CORNER_DETECTION:3 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.corner_detection.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.edges_features.corner_detection.<function>)`).
 
 ### Function notes
 
@@ -32,7 +32,7 @@ merged block keeps only its maximum (ties go to the later corner).
 
 ```python
 import cv2
-from dip_algo.corner_detection import CornerDetectionConfig, fast_9_detect_corner_nms
+from dip_algo.edges_features.corner_detection import CornerDetectionConfig, fast_9_detect_corner_nms
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 corners = fast_9_detect_corner_nms(image, CornerDetectionConfig(FAST_9_THRESHOLD=30))

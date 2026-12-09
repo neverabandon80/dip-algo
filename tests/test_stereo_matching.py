@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.stereo_matching`` (STEREO_MATCHING cases 1 to 6); exact match.
+"""Golden tests of ``dip_algo.motion_stereo.stereo_matching`` (STEREO_MATCHING cases 1 to 6); exact match.
 
 Case 2 (NCC): the original uses an uninitialized correlation for windows without contrast. Its
 windows ("internal:...") are frozen snapshots and are not compared; "zero_init:..." was made
@@ -6,7 +6,7 @@ with that variable set to 0, like the port."""
 import numpy as np
 import pytest
 
-from dip_algo import stereo_matching as sm
+from dip_algo.motion_stereo import stereo_matching as sm
 
 from ._golden import check_outputs, golden_params, load_inputs
 

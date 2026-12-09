@@ -1,6 +1,6 @@
 # Saliency detection
 
-`dip_algo.saliency_detection` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.saliency_detection` · [All algorithms](../../README.md#algorithms)
 
 Produces a map that is bright where the image stands out from its surroundings: center-surround contrast, maximum symmetric surround, and frequency-tuned saliency.
 
@@ -12,7 +12,7 @@ Produces a map that is bright where the image stands out from its surroundings: 
 | `run_fast_saliency_detection_using_maximum_symmetric_surround` | Maximum symmetric surround saliency. | SALIENCY_DETECTION:3 |
 | `run_fast_saliency_detection_using_frequency_domain_analysis` | Frequency-tuned saliency. | SALIENCY_DETECTION:4 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.saliency_detection.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.edges_features.saliency_detection.<function>)`).
 
 ### Function notes
 
@@ -40,7 +40,7 @@ sequentially in float), min/max normalized to 0..255 with rounding.
 
 ```python
 import cv2
-from dip_algo.saliency_detection import run_fast_saliency_detection_using_frequency_domain_analysis
+from dip_algo.edges_features.saliency_detection import run_fast_saliency_detection_using_frequency_domain_analysis
 
 image = cv2.imread("input.png")  # BGR
 cv2.imwrite("result.png", run_fast_saliency_detection_using_frequency_domain_analysis(image))

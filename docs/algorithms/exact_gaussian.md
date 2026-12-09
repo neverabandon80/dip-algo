@@ -1,6 +1,6 @@
 # Exact Gaussian scale space
 
-`dip_algo.exact_gaussian` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.exact_gaussian` · [All algorithms](../../README.md#algorithms)
 
 Four ways to compute a Gaussian blur. The sampled kernel and Lindeberg functions return the result of one large smoothing and of several small ones.
 
@@ -13,13 +13,13 @@ Four ways to compute a Gaussian blur. The sampled kernel and Lindeberg functions
 | `run_discrete_fourier_transform_convolution` | Periodic Gaussian convolution in the DFT domain. | IMAGE_REPRESENTATION:24 |
 | `run_discrete_cosine_transform_convolution` | Gaussian convolution in the DCT domain, mirrored border. | IMAGE_REPRESENTATION:24 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.exact_gaussian.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.filtering.exact_gaussian.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.exact_gaussian import run_sampled_gaussian_kernel_convolution
+from dip_algo.filtering.exact_gaussian import run_sampled_gaussian_kernel_convolution
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 half = cv2.resize(image, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)

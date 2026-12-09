@@ -1,11 +1,11 @@
-"""Golden tests of ``dip_algo.gaussian_convolution`` (IMAGE_REPRESENTATION case 23); exact match.
+"""Golden tests of ``dip_algo.filtering.gaussian_convolution`` (IMAGE_REPRESENTATION case 23); exact match.
 
 The driver runs the filters on the half-size image.
 """
 import numpy as np
 import pytest
 
-from dip_algo import gaussian_convolution as gc
+from dip_algo.filtering import gaussian_convolution as gc
 
 from ._golden import check_outputs, golden_params, load_inputs
 

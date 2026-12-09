@@ -8,7 +8,7 @@ checked. All outputs are uint8: exact match, no tolerances.
 import numpy as np
 import pytest
 
-from dip_algo import dehazing as dh
+from dip_algo.enhancement import dehazing as dh
 
 from ._golden import check_outputs, golden_params, load_inputs
 

@@ -1,6 +1,6 @@
 # SSIM
 
-`dip_algo.ssim` · [All algorithms](../../README.md#algorithms)
+`dip_algo.metrics.ssim` · [All algorithms](../../README.md#algorithms)
 
 Structural similarity of two gray images, at one scale or combined over five scales.
 
@@ -11,13 +11,13 @@ Structural similarity of two gray images, at one scale or combined over five sca
 | `assess_quality_using_ssim` | Structural similarity. | IMAGE_QUALITY_ASSESSMENT:8 |
 | `assess_quality_using_multi_scale_ssim` | Multi-scale structural similarity. | IMAGE_QUALITY_ASSESSMENT:9 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.ssim.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.metrics.ssim.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.ssim import assess_quality_using_multi_scale_ssim, assess_quality_using_ssim
+from dip_algo.metrics.ssim import assess_quality_using_multi_scale_ssim, assess_quality_using_ssim
 
 ref = cv2.imread("frame1.png", cv2.IMREAD_GRAYSCALE)
 tar = cv2.imread("frame2.png", cv2.IMREAD_GRAYSCALE)

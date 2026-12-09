@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_enhancement`` (IMAGE_ENHANCEMENT cases 3-5, 7-20, 31).
+"""Golden tests of ``dip_algo.enhancement.image_enhancement`` (IMAGE_ENHANCEMENT cases 3-5, 7-20, 31).
 
 All outputs are uint8 and must match exactly. Case 18 has no golden for ``tiny_8x6``: with
 fewer than 100 reference-white pixels the original crashes (double free); the port raises
@@ -7,7 +7,7 @@ fewer than 100 reference-white pixels the original crashes (double free); the po
 import numpy as np
 import pytest
 
-from dip_algo import image_enhancement as ie
+from dip_algo.enhancement import image_enhancement as ie
 
 from ._golden import check_outputs, golden_params, load_inputs
 

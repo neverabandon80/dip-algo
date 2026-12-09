@@ -1,6 +1,6 @@
 # KLT feature tracker
 
-`dip_algo.kanade_lucas_tomasi_tracker` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.kanade_lucas_tomasi_tracker` · [All algorithms](../../README.md#algorithms)
 
 Selects the points with the largest minimum eigenvalue of the gradient matrix, then finds each of them in the second image by iterative matching on an image pyramid.
 
@@ -13,13 +13,13 @@ Selects the points with the largest minimum eigenvalue of the gradient matrix, t
 | `draw_features` | `SaveFeatureImageToBMP` without the file: a copy of the BGR image with a black circle of radius 3 around every feature with `val >= 0`. | - |
 | `run_klt_tracker` | `RunKLTTracker`: select features in the first image and track them to the second one. | KLT_TRACKER:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.kanade_lucas_tomasi_tracker.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.motion_stereo.kanade_lucas_tomasi_tracker.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.kanade_lucas_tomasi_tracker import select_good_features, track_feature_points
+from dip_algo.motion_stereo.kanade_lucas_tomasi_tracker import select_good_features, track_feature_points
 
 ref = cv2.imread("frame1.png", cv2.IMREAD_GRAYSCALE)
 tar = cv2.imread("frame2.png", cv2.IMREAD_GRAYSCALE)

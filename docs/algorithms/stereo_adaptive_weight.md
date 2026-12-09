@@ -1,6 +1,6 @@
 # Stereo matching (adaptive weights)
 
-`dip_algo.stereo_adaptive_weight` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.stereo_adaptive_weight` · [All algorithms](../../README.md#algorithms)
 
 Compares patches of the two images with weights that decrease with the distance and the color difference to the patch center, so that patches follow object borders.
 
@@ -10,13 +10,13 @@ Compares patches of the two images with weights that decrease with the distance 
 |---|---|---|
 | `run_stereo_matching_using_adaptive_weight` | `RunStereoMatchingUsingAdaptiveWeight`: disparity map of a rectified pair. | STEREO_MATCHING:7 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.stereo_adaptive_weight.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.motion_stereo.stereo_adaptive_weight.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.stereo_adaptive_weight import run_stereo_matching_using_adaptive_weight
+from dip_algo.motion_stereo.stereo_adaptive_weight import run_stereo_matching_using_adaptive_weight
 
 left, right = (cv2.resize(cv2.imread(f, cv2.IMREAD_GRAYSCALE), (180, 120)) for f in ("left.png", "right.png"))
 disparity, occlusion, filled = run_stereo_matching_using_adaptive_weight(left, right)

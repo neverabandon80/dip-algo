@@ -29,7 +29,7 @@ pip install .
 
 ```python
 import cv2
-from dip_algo.image_binarization import ImageBinarizationConfig, run_integral_sauvola
+from dip_algo.segmentation.image_binarization import ImageBinarizationConfig, run_integral_sauvola
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 config = ImageBinarizationConfig(SAUVOLA_WINDOW_SIZE=15, SAUVOLA_K_VAL=0.3)
@@ -65,49 +65,91 @@ Results made with the command line by `examples/make_gallery.py`. More in [docs/
 
 ## Algorithms
 
+### Basic image operations (`dip_algo.basic`)
+
 | Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
 |---|---|---|---|---|---|
-| [Blob center prediction (Kalman filter)](docs/algorithms/blob_center_prediction.md) | Detects bright blobs in a frame and predicts their centers with Kalman filters | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba, cv2 | 1/1 | 0.31 (a) |
-| [CLAHE](docs/algorithms/clahe.md) | Contrast limited adaptive histogram equalization | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 1.28 |
+| [Image effects](docs/algorithms/image_effect.md) | Emboss, dithering, mosaic, mirror, jitter and other effects | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 10/10 (b) | 0.32 (0.19-1.01) |
+| [Basic image processing](docs/algorithms/image_processing.md) | ROI extraction, half-size reduction and two resize methods | own | NumPy, Numba | 4/4 | 0.34 (0.12-1.20) |
+| [Image pyramid](docs/algorithms/image_pyramid_generation.md) | 4-level pyramid by 2x2 averaging (720x480 input only) | own | Numba | 1/1 | 0.22 |
+
+### Color conversion and color constancy (`dip_algo.color`)
+
+| Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
+|---|---|---|---|---|---|
 | [Color constancy](docs/algorithms/color_constancy.md) | Gray World, Shades of Gray and Max RGB white balance | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 3/3 | 0.84 (0.48-0.86) |
 | [Color conversion](docs/algorithms/color_conversion.md) | Gray, YUV, HSL, HSP, normalized RGB and color-channel extraction | [partly third-party](THIRD_PARTY_NOTICES.md) | NumPy, Numba | 13/13 | 0.76 (0.54-1.23) |
 | [Color space planes](docs/algorithms/color_split_and_merge.md) | 20 color space conversions into 8-bit planes (HSI, CMYK, YIQ, Lab, ...) | [partly third-party](THIRD_PARTY_NOTICES.md) | NumPy, Numba | 20/20 | 0.72 (0.42-1.02) |
-| [Combined local-global optical flow](docs/algorithms/combined_local_global_of.md) | Dense optical flow between two frames (CLG) | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.74 |
+
+### Edges, corners, features and template matching (`dip_algo.edges_features`)
+
+| Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
+|---|---|---|---|---|---|
 | [Corner detection](docs/algorithms/corner_detection.md) | FAST-9 and OAST 9-16 corners with non-maximum suppression | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 2/2 | 1.42 (1.21-1.63) |
-| [DCT denoising](docs/algorithms/de_noising.md) | Denoising by thresholding the DCT of sliding patches | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.20 |
-| [Dehazing](docs/algorithms/dehazing.md) | Single-image haze removal with the dark channel prior (720x480 input only) | own | Numba | 1/1 | 0.02 |
-| [Distance transform](docs/algorithms/distance_transform.md) | Distance transform of sampled functions | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.89 |
 | [Edge detection](docs/algorithms/edge_detection.md) | 31 edge detectors (Sobel family, Nevatia-Babu, Frei-Chen, DoG, ...) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 30/31 (b, c, d) | 0.39 (0.06-1.27) |
+| [HOG feature](docs/algorithms/hog_feature.md) | Histogram of oriented gradients descriptor of a 64x128 image | own | NumPy | 1/1 | 0.05 |
+| [Local binary pattern](docs/algorithms/local_binary_pattern.md) | Four local binary pattern images | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.18 |
+| [MSER](docs/algorithms/maximally_stable_extremal_regions.md) | Maximally stable extremal regions drawn as ellipses | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.72 |
+| [Saliency detection](docs/algorithms/saliency_detection.md) | Three salient region detectors | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba, cv2 | 3/3 | 0.44 (0.41-0.53) |
+| [Template matching](docs/algorithms/template_matching.md) | Exhaustive template search with NCC or NGC | own | Numba, cv2 | 2/2 | 0.94-0.95 (a) |
+
+### Contrast and lighting enhancement (`dip_algo.enhancement`)
+
+| Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
+|---|---|---|---|---|---|
+| [CLAHE](docs/algorithms/clahe.md) | Contrast limited adaptive histogram equalization | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 1.28 |
+| [Dehazing](docs/algorithms/dehazing.md) | Single-image haze removal with the dark channel prior (720x480 input only) | own | Numba | 1/1 | 0.02 |
+| [Image enhancement](docs/algorithms/image_enhancement.md) | Histogram methods, gamma, log, sharpening and lighting compensation (18 methods) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 18/18 | 0.53 (0.03-1.98) |
+| [Image enhancement (IPOL)](docs/algorithms/image_enhancement_ipol.md) | Color balance, retinex, Poisson and curvature-motion enhancement (11 methods) | [third-party](THIRD_PARTY_NOTICES.md) | Numba, numpy.fft | 10/11 (d) | 0.39 (0.00-1.72) |
+| [Localized contrast enhancement](docs/algorithms/localized_contrast.md) | Contrast enhancement from local minimum and maximum maps | own | Numba | 1/1 | 0.62 |
+| [Multi-scale retinex](docs/algorithms/multi_scale_retinex.md) | Multi-scale retinex with color restoration | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.58 |
+
+### Smoothing, sharpening and noise filters (`dip_algo.filtering`)
+
+| Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
+|---|---|---|---|---|---|
+| [DCT denoising](docs/algorithms/de_noising.md) | Denoising by thresholding the DCT of sliding patches | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.20 |
 | [Edge-preserving smoothing](docs/algorithms/edge_preserving_smoothing.md) | Kuwahara, Nagao-Matsuyama and bilateral filters | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 4/4 | 0.82 (0.24-1.35) |
 | [Exact Gaussian scale space](docs/algorithms/exact_gaussian.md) | Four Gaussian convolutions (sampled kernel, Lindeberg, DFT, DCT) | [third-party](THIRD_PARTY_NOTICES.md) | Numba, numpy.fft | 1/1 (c) | 0.21 |
 | [Gaussian convolution survey](docs/algorithms/gaussian_convolution.md) | Eight Gaussian convolution algorithms (FIR, box, recursive, DCT) | [third-party](THIRD_PARTY_NOTICES.md) | Numba, numpy.fft | 1/1 | 0.78 |
-| [Histogram distance](docs/algorithms/histogram_distance.md) | Seven distances between the gray histograms of two images | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.77 |
-| [HOG feature](docs/algorithms/hog_feature.md) | Histogram of oriented gradients descriptor of a 64x128 image | own | NumPy | 1/1 | 0.05 |
-| [Image binarization](docs/algorithms/image_binarization.md) | 24 thresholding methods (Otsu, Sauvola, Niblack, Kapur, ...) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 22/24 (d) | 0.71 (0.19-1.17) |
 | [Image blurring](docs/algorithms/image_blurring.md) | Box, uniform and Bartlett blurs | own | Numba | 4/4 | 0.76 (0.15-0.84) |
-| [Image effects](docs/algorithms/image_effect.md) | Emboss, dithering, mosaic, mirror, jitter and other effects | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 10/10 (b) | 0.32 (0.19-1.01) |
-| [Image enhancement](docs/algorithms/image_enhancement.md) | Histogram methods, gamma, log, sharpening and lighting compensation (18 methods) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 18/18 | 0.53 (0.03-1.98) |
-| [Image enhancement (IPOL)](docs/algorithms/image_enhancement_ipol.md) | Color balance, retinex, Poisson and curvature-motion enhancement (11 methods) | [third-party](THIRD_PARTY_NOTICES.md) | Numba, numpy.fft | 10/11 (d) | 0.39 (0.00-1.72) |
-| [Image labeling](docs/algorithms/image_labeling.md) | Connected component labeling, shape descriptors and moments | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba, cv2 | 5/5 | 1.02 (0.89-1.08) (a) |
-| [Basic image processing](docs/algorithms/image_processing.md) | ROI extraction, half-size reduction and two resize methods | own | NumPy, Numba | 4/4 | 0.34 (0.12-1.20) |
-| [Image pyramid](docs/algorithms/image_pyramid_generation.md) | 4-level pyramid by 2x2 averaging (720x480 input only) | own | Numba | 1/1 | 0.22 |
+| [Image sharpening](docs/algorithms/image_sharpening.md) | Sharpening masks, high-boost and unsharp filtering | own | NumPy, Numba | 3/3 | 0.73 (0.62-0.80) |
+| [Noise removal](docs/algorithms/noise_removal.md) | Smoothing and impulse filters for gray and color images, and noise generators (55 cases) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 55/55 (b) | 1.04 (0.01-1.46) |
+
+### Image quality, similarity and statistics (`dip_algo.metrics`)
+
+| Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
+|---|---|---|---|---|---|
+| [Histogram distance](docs/algorithms/histogram_distance.md) | Seven distances between the gray histograms of two images | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.77 |
 | [Image quality assessment](docs/algorithms/image_quality_assessment.md) | PSNR, MSE, RMSE, NCC, ZNCC, MAD, SAD and SSD of two images | own | Numba | 7/7 (b) | 0.65 (0.56-0.74) |
 | [Global gray statistics](docs/algorithms/image_representation.md) | Mean, standard deviation, minimum, maximum and pixel ratios of an image | own | NumPy, Numba | 4/4 | 0.18 (0.11-0.75) |
-| [Color segmentation](docs/algorithms/image_segmentation.md) | K-means segmentation of RGB values | own | Numba | 1/1 | 0.73 |
-| [Image sharpening](docs/algorithms/image_sharpening.md) | Sharpening masks, high-boost and unsharp filtering | own | NumPy, Numba | 3/3 | 0.73 (0.62-0.80) |
-| [KLT feature tracker](docs/algorithms/kanade_lucas_tomasi_tracker.md) | Selects good features in one frame and tracks them to the next | [third-party](THIRD_PARTY_NOTICES.md) | Numba, cv2 | 1/1 | 0.34 |
-| [Local binary pattern](docs/algorithms/local_binary_pattern.md) | Four local binary pattern images | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.18 |
-| [Localized contrast enhancement](docs/algorithms/localized_contrast.md) | Contrast enhancement from local minimum and maximum maps | own | Numba | 1/1 | 0.62 |
-| [MSER](docs/algorithms/maximally_stable_extremal_regions.md) | Maximally stable extremal regions drawn as ellipses | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.72 |
-| [Morphology](docs/algorithms/morphology_processing.md) | Gray and binary dilation, erosion, opening, closing and top-hat (58 functions) | own | NumPy, Numba | 58/58 | 0.65 (0.03-0.96) |
-| [Multi-scale retinex](docs/algorithms/multi_scale_retinex.md) | Multi-scale retinex with color restoration | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.58 |
-| [Noise removal](docs/algorithms/noise_removal.md) | Smoothing and impulse filters for gray and color images, and noise generators (55 cases) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 55/55 (b) | 1.04 (0.01-1.46) |
-| [Saliency detection](docs/algorithms/saliency_detection.md) | Three salient region detectors | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba, cv2 | 3/3 | 0.44 (0.41-0.53) |
 | [SSIM](docs/algorithms/ssim.md) | SSIM and multi-scale SSIM of two images | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 2/2 | 0.32 (0.31-0.32) |
+
+### Morphology and distance transform (`dip_algo.morphology`)
+
+| Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
+|---|---|---|---|---|---|
+| [Distance transform](docs/algorithms/distance_transform.md) | Distance transform of sampled functions | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.89 |
+| [Morphology](docs/algorithms/morphology_processing.md) | Gray and binary dilation, erosion, opening, closing and top-hat (58 functions) | own | NumPy, Numba | 58/58 | 0.65 (0.03-0.96) |
+
+### Optical flow, tracking and stereo matching (`dip_algo.motion_stereo`)
+
+| Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
+|---|---|---|---|---|---|
+| [Blob center prediction (Kalman filter)](docs/algorithms/blob_center_prediction.md) | Detects bright blobs in a frame and predicts their centers with Kalman filters | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba, cv2 | 1/1 | 0.31 (a) |
+| [Combined local-global optical flow](docs/algorithms/combined_local_global_of.md) | Dense optical flow between two frames (CLG) | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.74 |
+| [KLT feature tracker](docs/algorithms/kanade_lucas_tomasi_tracker.md) | Selects good features in one frame and tracks them to the next | [third-party](THIRD_PARTY_NOTICES.md) | Numba, cv2 | 1/1 | 0.34 |
 | [Stereo matching (adaptive weights)](docs/algorithms/stereo_adaptive_weight.md) | Disparity map with bilaterally weighted patches | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.13 |
 | [Stereo matching (window based)](docs/algorithms/stereo_matching.md) | Disparity maps by local search, NCC, MAD, SAD, SSD and NSSD | own | Numba | 6/6 (b) | 0.13 (0.10-0.23) |
-| [Template matching](docs/algorithms/template_matching.md) | Exhaustive template search with NCC or NGC | own | Numba, cv2 | 2/2 | 0.94-0.95 (a) |
 | [Variational optical flow](docs/algorithms/variational_of.md) | Dense optical flow with a multigrid solver | [third-party](THIRD_PARTY_NOTICES.md) | Numba, cv2 | 1/1 | 0.72 |
+
+### Thresholding, segmentation and connected components (`dip_algo.segmentation`)
+
+| Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
+|---|---|---|---|---|---|
+| [Image binarization](docs/algorithms/image_binarization.md) | 24 thresholding methods (Otsu, Sauvola, Niblack, Kapur, ...) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 22/24 (d) | 0.71 (0.19-1.17) |
+| [Image labeling](docs/algorithms/image_labeling.md) | Connected component labeling, shape descriptors and moments | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba, cv2 | 5/5 | 1.02 (0.89-1.08) (a) |
+| [Color segmentation](docs/algorithms/image_segmentation.md) | K-means segmentation of RGB values | own | Numba | 1/1 | 0.73 |
 
 * **Source**: own means no third-party code was identified in the module, third-party that the whole module is derived from third-party code, and partly third-party that only some functions are. The classification follows the Part column of [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 * **Implementation**: what the port uses besides Python. cv2 is used only where the original calls OpenCV.

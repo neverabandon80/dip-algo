@@ -1,6 +1,6 @@
 # Combined local-global optical flow
 
-`dip_algo.combined_local_global_of` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.combined_local_global_of` · [All algorithms](../../README.md#algorithms)
 
 Computes a flow vector for every pixel with the combined local-global model on an image pyramid. The flow of each coarse level starts the next finer one.
 
@@ -11,13 +11,13 @@ Computes a flow vector for every pixel with the combined local-global model on a
 | `calculate_flow` | Dense flow `(u, v)` from `ref_gray` to `tar_gray`, float64, in pixels. | - |
 | `run_combined_local_global_optical_flow` | `RunCombinedLocalGlobalOpticalFlow`: CLG optical flow and its two display images. | OPTICAL_FLOW:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.combined_local_global_of.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.motion_stereo.combined_local_global_of.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.combined_local_global_of import run_combined_local_global_optical_flow
+from dip_algo.motion_stereo.combined_local_global_of import run_combined_local_global_optical_flow
 
 ref = cv2.imread("frame1.png", cv2.IMREAD_GRAYSCALE)
 tar = cv2.imread("frame2.png", cv2.IMREAD_GRAYSCALE)

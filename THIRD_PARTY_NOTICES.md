@@ -1,12 +1,12 @@
 # Third-party notices
 
-dip-algo is licensed under GPL-3.0-only (see [LICENSE](LICENSE)). Some modules are Python ports of code derived from the projects below. All of it was modified: it was translated to Python, and only the parts this package uses were ported. Modules not listed here have no known third-party code.
+dip-algo is licensed under GPL-3.0-only (see [LICENSE](LICENSE)). Some modules are Python ports of code derived from the projects below. All of it was modified: it was translated to Python, and only the parts this package uses were ported. Modules not listed here have no known third-party code. Modules are named without their subpackage; the full import path is `dip_algo.<subpackage>.<module>` (the [algorithm tables](README.md#algorithms) are grouped by subpackage).
 
 ## GPL and LGPL code
 
 Distributed here under version 3 of the GNU General Public License.
 
-| Module (`dip_algo.`) | Part | Origin | Copyright | Original license | Source |
+| Module | Part | Origin | Copyright | Original license | Source |
 |---|---|---|---|---|---|
 | `blob_center_prediction` | blob detection through `image_labeling.run_8way_labeling` | cvBlob | Copyright (C) 2007 by Cristóbal Carnero Liñán | LGPL-3.0-or-later | https://github.com/Steelskin/cvblob |
 | `color_constancy` | all | m19404 ColorConstancy | Copyright (C) 2012 by pi19404 | GPL-3.0-or-later | https://github.com/pi19404/m19404/tree/master/ColorConstancy |
@@ -45,7 +45,7 @@ The version of Auto_Threshold that `run_prewitt` corresponds to has no license h
 
 ## Public domain code
 
-| Module (`dip_algo.`) | Part | Origin | Source |
+| Module | Part | Origin | Source |
 |---|---|---|---|
 | `color_conversion` | `convert_rgb2hsp`, `change_color_saturation` | Darel Rex Finley, 2006 | http://alienryderflex.com/hsp.html, http://alienryderflex.com/saturation.html |
 | `kanade_lucas_tomasi_tracker` | all | KLT, Stan Birchfield | https://cecas.clemson.edu/~stb/klt/ |

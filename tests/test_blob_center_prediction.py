@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.blob_center_prediction`` (KALMAN_FILTER case 1).
+"""Golden tests of ``dip_algo.motion_stereo.blob_center_prediction`` (KALMAN_FILTER case 1).
 
 The driver passes the gray plane and two copies of the color input frame. Besides the
 three captured windows, the harness override (case_overrides.inc) records:
@@ -20,7 +20,7 @@ Some inputs, such as the 720x480 benchmark image, make the original assert
 import numpy as np
 import pytest
 
-from dip_algo import blob_center_prediction as bcp
+from dip_algo.motion_stereo import blob_center_prediction as bcp
 
 from ._golden import check_outputs, golden_params, load_inputs
 

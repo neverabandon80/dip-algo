@@ -1,6 +1,6 @@
 # Image sharpening
 
-`dip_algo.image_sharpening` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.image_sharpening` · [All algorithms](../../README.md#algorithms)
 
 Sharpens a gray image with fixed 3x3 masks, or by adding or subtracting a blurred copy.
 
@@ -13,13 +13,13 @@ Sharpens a gray image with fixed 3x3 masks, or by adding or subtracting a blurre
 | `make_subtraction_image` | `MakeSubtractionImage`: `image1 - image2` clamped to [0, 255]. | - |
 | `run_unsharpening_filtering` | Unsharp filtering: original minus n x n box blur. | IMAGE_SHARPENING:3 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_sharpening.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.filtering.image_sharpening.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.image_sharpening import make_sharpening_image
+from dip_algo.filtering.image_sharpening import make_sharpening_image
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 cv2.imwrite("result.png", make_sharpening_image(image, method=0))
@@ -46,11 +46,11 @@ cv2.imwrite("result.png", make_sharpening_image(image, method=0))
 ## Details
 
 `RunConvolutionForSharpen` is the same code as `RunConvolutionForBlur` and is
-shared with `image_blurring` (Numba, float64). Original quirks reproduced
+shared with `filtering.image_blurring` (Numba, float64). Original quirks reproduced
 on purpose:
 
 * The convolution output is shifted up-left and its last row/column of windows is
-  skipped; unwritten pixels stay 0 (see `image_blurring`).
+  skipped; unwritten pixels stay 0 (see `filtering.image_blurring`).
 * High-boost: the weight `(9 * alpha - 1) / 9` is written to `mask[8]` (bottom-right
   corner) instead of the center `mask[4]`, so the mask is `-alpha/9` everywhere
   except the bottom-right entry.

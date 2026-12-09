@@ -1,6 +1,6 @@
 # Image enhancement
 
-`dip_algo.image_enhancement` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.image_enhancement` · [All algorithms](../../README.md#algorithms)
 
 Histogram equalization, stretching and specification, point operations such as gamma and log, and two lighting compensations for color images.
 
@@ -27,7 +27,7 @@ Histogram equalization, stretching and specification, point operations such as g
 | `run_adaptive_lighting_compenstation` | Adaptive lighting compensation on normalized RGB. | IMAGE_ENHANCEMENT:19 |
 | `make_negative_image` | `255 - gray`. | IMAGE_ENHANCEMENT:20 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_enhancement.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.enhancement.image_enhancement.<function>)`).
 
 ### Function notes
 
@@ -42,7 +42,7 @@ A case is one menu entry of the original program. Every function is documented i
 
 ```python
 import cv2
-from dip_algo.image_enhancement import ImageEnhancementConfig, run_gamma_correction, run_histogram_equalization
+from dip_algo.enhancement.image_enhancement import ImageEnhancementConfig, run_gamma_correction, run_histogram_equalization
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 cv2.imwrite("equalized.png", run_histogram_equalization(image))

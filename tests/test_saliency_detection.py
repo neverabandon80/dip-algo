@@ -1,4 +1,4 @@
-"""Golden tests for dip_algo.saliency_detection.
+"""Golden tests for dip_algo.edges_features.saliency_detection.
 
 All outputs are uint8 and must match the original exactly (no TOLERANCES).
 SALIENCY_DETECTION_1 only has a 720x480 golden (design720 set): the original uses fixed
@@ -7,7 +7,7 @@ SALIENCY_DETECTION_1 only has a 720x480 golden (design720 set): the original use
 import numpy as np
 import pytest
 
-from dip_algo import saliency_detection as sd
+from dip_algo.edges_features import saliency_detection as sd
 
 from ._golden import check_outputs, golden_params, load_inputs
 

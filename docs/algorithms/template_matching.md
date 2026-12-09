@@ -1,6 +1,6 @@
 # Template matching
 
-`dip_algo.template_matching` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.template_matching` · [All algorithms](../../README.md#algorithms)
 
 Compares the template with every position of the image and returns the position with the highest correlation.
 
@@ -13,13 +13,13 @@ Compares the template with every position of the image and returns the position 
 | `run_template_matching_using_ncc` | NCC template matching with the result drawn. | TEMPLATE_MATCHING:1 |
 | `run_template_matching_using_ngc` | NGC template matching with the result drawn. | TEMPLATE_MATCHING:2 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.template_matching.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.edges_features.template_matching.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.template_matching import find_correlation_using_ncc
+from dip_algo.edges_features.template_matching import find_correlation_using_ncc
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 image = cv2.resize(image, (180, 120))

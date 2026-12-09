@@ -1,6 +1,6 @@
 # Basic image processing
 
-`dip_algo.image_processing` · [All algorithms](../../README.md#algorithms)
+`dip_algo.basic.image_processing` · [All algorithms](../../README.md#algorithms)
 
 Small utilities on gray images that other programs need first.
 
@@ -14,7 +14,7 @@ Small utilities on gray images that other programs need first.
 | `resize_image_using_nearest_neighbor` | Nearest-neighbor resize with `x = W*i // width` (integer arithmetic). | IMAGE_INTERPOLATION:1 |
 | `resize_image_using_bilinear_cv` | Fixed-point bilinear resize modeled on OpenCV's `INTER_LINEAR` (11-bit weights). | IMAGE_INTERPOLATION:2 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_processing.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.basic.image_processing.<function>)`).
 
 ### Function notes
 
@@ -28,7 +28,7 @@ source row are reloaded (see docs/algorithms/image_processing.md).
 
 ```python
 import cv2
-from dip_algo.image_processing import extract_roi_image, make_half_size_image_using_mean, resize_image_using_bilinear_cv
+from dip_algo.basic.image_processing import extract_roi_image, make_half_size_image_using_mean, resize_image_using_bilinear_cv
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 roi = extract_roi_image(image, x=10, y=20, width=200, height=100)

@@ -1,11 +1,11 @@
-"""Golden tests of ``dip_algo.image_representation`` (IMAGE_REPRESENTATION cases 10-13); exact match.
+"""Golden tests of ``dip_algo.metrics.image_representation`` (IMAGE_REPRESENTATION cases 10-13); exact match.
 
 The original only draws the numbers as text; the reference harness outputs the raw values.
 """
 import numpy as np
 import pytest
 
-from dip_algo import image_representation as ir
+from dip_algo.metrics import image_representation as ir
 
 from ._golden import check_outputs, golden_params, load_inputs
 

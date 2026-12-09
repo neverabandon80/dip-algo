@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.distance_transform`` (DISTANCE_TRANSFORM case 1).
+"""Golden tests of ``dip_algo.morphology.distance_transform`` (DISTANCE_TRANSFORM case 1).
 
 Case 1: the driver first binarizes the gray image with
 ``ImageBinarization::RunFixedThresholding`` (threshold 200, ``> threshold`` -> 255, else
@@ -14,7 +14,7 @@ import json
 import numpy as np
 import pytest
 
-from dip_algo import distance_transform as dt
+from dip_algo.morphology import distance_transform as dt
 
 from ._golden import GOLDEN, check_outputs, golden_params, load_inputs
 

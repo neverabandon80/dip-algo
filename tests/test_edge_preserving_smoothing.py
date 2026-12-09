@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.edge_preserving_smoothing``
+"""Golden tests of ``dip_algo.filtering.edge_preserving_smoothing``
 (EDGE_PRESERVING_AND_INTENSITY_SMOOTHING cases 2, 4, 5, 6).
 
 Every case passes the gray plane and captures one uint8 window; all must match exactly
@@ -8,7 +8,7 @@ binary (deterministic). Case 4 uses the driver's ``method = 0`` (3x3 mask).
 import numpy as np
 import pytest
 
-from dip_algo import edge_preserving_smoothing as eps
+from dip_algo.filtering import edge_preserving_smoothing as eps
 
 from ._golden import check_outputs, golden_params, load_inputs
 

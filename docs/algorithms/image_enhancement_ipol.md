@@ -1,6 +1,6 @@
 # Image enhancement (IPOL)
 
-`dip_algo.image_enhancement_ipol` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.image_enhancement_ipol` · [All algorithms](../../README.md#algorithms)
 
 Enhancement methods that derive from articles of Image Processing On Line (http://www.ipol.im): piecewise affine equalization, simplest color balance, retinex by the Poisson equation, screened Poisson contrast enhancement, selective contrast adjustment and curvature motions.
 
@@ -20,7 +20,7 @@ Enhancement methods that derive from articles of Image Processing On Line (http:
 | `improve_quality_using_stack_filtering` | Mean curvature motion of every level set. | IMAGE_ENHANCEMENT:32 |
 | `run_selective_contrast_adjustment_using_poisson_equation` | Selective contrast adjustment. | IMAGE_ENHANCEMENT:34 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_enhancement_ipol.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.enhancement.image_enhancement_ipol.<function>)`).
 
 ### Function notes
 
@@ -32,7 +32,7 @@ API difference from the original: the original's driver reduces the image to hal
 
 ```python
 import cv2
-from dip_algo.image_enhancement_ipol import run_color_correction_using_color_balance, run_gray_contrast_enhancement_using_spe
+from dip_algo.enhancement.image_enhancement_ipol import run_color_correction_using_color_balance, run_gray_contrast_enhancement_using_spe
 
 image = cv2.imread("input.png")  # BGR
 cv2.imwrite("balance.png", run_color_correction_using_color_balance(image))

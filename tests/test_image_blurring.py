@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_blurring`` (IMAGE_BLURRING cases 1-4).
+"""Golden tests of ``dip_algo.filtering.image_blurring`` (IMAGE_BLURRING cases 1-4).
 
 All outputs are uint8 and must match exactly (no TOLERANCES). Every case uses the
 driver's method 0 (3x3 box, rectangular uniform, 3x3 Bartlett); the other methods are
@@ -7,7 +7,7 @@ covered by small unit tests against a direct transcription of the C loop.
 import numpy as np
 import pytest
 
-from dip_algo import image_blurring as blur
+from dip_algo.filtering import image_blurring as blur
 
 from ._golden import check_outputs, golden_params, load_inputs
 

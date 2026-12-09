@@ -1,6 +1,6 @@
 # Image pyramid
 
-`dip_algo.image_pyramid_generation` · [All algorithms](../../README.md#algorithms)
+`dip_algo.basic.image_pyramid_generation` · [All algorithms](../../README.md#algorithms)
 
 Level 0 is the input. Every further level averages 2x2 blocks of the previous one.
 
@@ -11,13 +11,13 @@ Level 0 is the input. Every further level averages 2x2 blocks of the previous on
 | `make_half_size_image_for_pyramid` | `MakeHalfSizeImageForPyramid`: average each 2x2 block into one pixel. | - |
 | `make_basic_image_pyramid` | `MakeBasicImagePyramid`: build the 4-level pyramid of a 720x480 gray image. | IMAGE_PYRAMID_GENERATION:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_pyramid_generation.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.basic.image_pyramid_generation.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.image_pyramid_generation import make_basic_image_pyramid
+from dip_algo.basic.image_pyramid_generation import make_basic_image_pyramid
 
 image = cv2.resize(cv2.imread("input.png", cv2.IMREAD_GRAYSCALE), (720, 480))
 for level in make_basic_image_pyramid(image):

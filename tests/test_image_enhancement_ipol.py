@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_enhancement_ipol`` (IMAGE_ENHANCEMENT cases 22-30, 32, 34).
+"""Golden tests of ``dip_algo.enhancement.image_enhancement_ipol`` (IMAGE_ENHANCEMENT cases 22-30, 32, 34).
 
 All outputs are uint8 and must match exactly, including the FFTW-based cases 26-28 and 34.
 
@@ -18,7 +18,7 @@ so both windows hold the global one.
 import numpy as np
 import pytest
 
-from dip_algo import image_enhancement_ipol as ip
+from dip_algo.enhancement import image_enhancement_ipol as ip
 
 from ._golden import GOLDEN, check_outputs, golden_params, load_inputs, load_npy
 

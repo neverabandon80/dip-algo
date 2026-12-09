@@ -7,7 +7,7 @@ functions return. All outputs are uint8: exact match, no tolerances.
 import numpy as np
 import pytest
 
-from dip_algo import color_constancy as cc
+from dip_algo.color import color_constancy as cc
 
 from ._golden import check_outputs, golden_params, load_inputs
 

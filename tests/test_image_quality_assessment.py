@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_quality_assessment`` (IMAGE_QUALITY_ASSESSMENT cases 1-7); exact match.
+"""Golden tests of ``dip_algo.metrics.image_quality_assessment`` (IMAGE_QUALITY_ASSESSMENT cases 1-7); exact match.
 
 Every case calls the driver sequence: half-size image, its 5x5 Gaussian, score of the two
 ("score"). "score_full" is the score of the full-size gray image and its 5x5 Gaussian. The
@@ -10,8 +10,8 @@ with a zero-filled heap; the original "score" is stored but not compared.
 import numpy as np
 import pytest
 
-from dip_algo import image_quality_assessment as iq
-from dip_algo import noise_removal as nr
+from dip_algo.metrics import image_quality_assessment as iq
+from dip_algo.filtering import noise_removal as nr
 
 from ._golden import check_outputs, golden_params, load_inputs
 

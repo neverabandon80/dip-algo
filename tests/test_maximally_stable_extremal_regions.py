@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.maximally_stable_extremal_regions`` (MSER_PROCESSING case 1).
+"""Golden tests of ``dip_algo.edges_features.maximally_stable_extremal_regions`` (MSER_PROCESSING case 1).
 
 The driver copies the gray plane into ``mGrayCopyImage`` and calls
 ``ExtractMaximallyStableExtremalRegions(mGrayImage, mGrayCopyImage, w, h)``. Besides the
@@ -17,7 +17,7 @@ harness binary (deterministic).
 import numpy as np
 import pytest
 
-from dip_algo import maximally_stable_extremal_regions as mser
+from dip_algo.edges_features import maximally_stable_extremal_regions as mser
 
 from ._golden import check_outputs, golden_params, load_inputs
 

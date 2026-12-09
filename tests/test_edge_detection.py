@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.edge_detection`` (EDGE_DETECTION cases 4, 6-9, 13-23, 26, 27,
+"""Golden tests of ``dip_algo.edges_features.edge_detection`` (EDGE_DETECTION cases 4, 6-9, 13-23, 26, 27,
 33-38, 41-47).
 
 Every case takes the gray plane with the driver's arguments. All outputs are uint8 and must
@@ -23,7 +23,7 @@ edge band of those outputs is not compared, the interior is.
 import numpy as np
 import pytest
 
-from dip_algo import edge_detection as ed
+from dip_algo.edges_features import edge_detection as ed
 
 from ._golden import check_outputs, golden_params, load_inputs
 

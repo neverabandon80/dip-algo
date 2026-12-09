@@ -1,8 +1,8 @@
-"""Golden tests of ``dip_algo.local_binary_pattern`` (IMAGE_REPRESENTATION case 2); exact match."""
+"""Golden tests of ``dip_algo.edges_features.local_binary_pattern`` (IMAGE_REPRESENTATION case 2); exact match."""
 import numpy as np
 import pytest
 
-from dip_algo import local_binary_pattern as lbp
+from dip_algo.edges_features import local_binary_pattern as lbp
 
 from ._golden import check_outputs, golden_params, load_inputs
 

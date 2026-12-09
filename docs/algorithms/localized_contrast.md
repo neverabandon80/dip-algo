@@ -1,6 +1,6 @@
 # Localized contrast enhancement
 
-`dip_algo.localized_contrast` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.localized_contrast` · [All algorithms](../../README.md#algorithms)
 
 Propagates local minimum and maximum maps over the image and stretches every pixel within its local range.
 
@@ -10,13 +10,13 @@ Propagates local minimum and maximum maps over the image and stretches every pix
 |---|---|---|
 | `run_contrast_enhancement_using_localized_contrast_manipulation` | Local contrast enhancement with propagated minimum/maximum maps. | IMAGE_ENHANCEMENT:2 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.localized_contrast.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.enhancement.localized_contrast.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.localized_contrast import run_contrast_enhancement_using_localized_contrast_manipulation
+from dip_algo.enhancement.localized_contrast import run_contrast_enhancement_using_localized_contrast_manipulation
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 cv2.imwrite("result.png", run_contrast_enhancement_using_localized_contrast_manipulation(image))
