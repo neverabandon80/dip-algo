@@ -1,6 +1,6 @@
 # SSIM
 
-`dip_algo.metrics.ssim` · [All algorithms](../../README.md#algorithms)
+`dip_algo.metrics.ssim` · [All algorithms](../../README.en.md#algorithms)
 
 Structural similarity of two gray images, at one scale or combined over five scales.
 

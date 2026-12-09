@@ -1,6 +1,6 @@
 # Image effects
 
-`dip_algo.basic.image_effect` · [All algorithms](../../README.md#algorithms)
+`dip_algo.basic.image_effect` · [All algorithms](../../README.en.md#algorithms)
 
 Simple effects on a gray image: 3x3 mask effects, block and grid mosaics, dithering, mirroring and random jitter.
 

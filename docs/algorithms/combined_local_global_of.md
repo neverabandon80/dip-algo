@@ -1,6 +1,6 @@
 # Combined local-global optical flow
 
-`dip_algo.motion_stereo.combined_local_global_of` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.combined_local_global_of` · [All algorithms](../../README.en.md#algorithms)
 
 Computes a flow vector for every pixel with the combined local-global model on an image pyramid. The flow of each coarse level starts the next finer one.
 

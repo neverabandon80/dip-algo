@@ -1,6 +1,6 @@
 # Local binary pattern
 
-`dip_algo.edges_features.local_binary_pattern` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.local_binary_pattern` · [All algorithms](../../README.en.md#algorithms)
 
 Encodes every pixel by comparing it with its neighbors: the original LBP, the extended LBP, and two center-symmetric variants.
 

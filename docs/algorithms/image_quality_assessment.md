@@ -1,6 +1,6 @@
 # Image quality assessment
 
-`dip_algo.metrics.image_quality_assessment` · [All algorithms](../../README.md#algorithms)
+`dip_algo.metrics.image_quality_assessment` · [All algorithms](../../README.en.md#algorithms)
 
 Full-reference quality scores of two gray images of the same size.
 

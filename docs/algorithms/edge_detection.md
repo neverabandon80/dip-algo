@@ -1,6 +1,6 @@
 # Edge detection
 
-`dip_algo.edges_features.edge_detection` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.edge_detection` · [All algorithms](../../README.en.md#algorithms)
 
 A collection of gradient, template and difference operators. Every function takes a gray image and returns one or several edge images of the same size.
 

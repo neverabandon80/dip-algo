@@ -1,6 +1,6 @@
 # Color constancy
 
-`dip_algo.color.color_constancy` · [All algorithms](../../README.md#algorithms)
+`dip_algo.color.color_constancy` · [All algorithms](../../README.en.md#algorithms)
 
 Each method estimates one gain per color channel from the whole image and multiplies every pixel by it. Gray World uses the channel means, Shades of Gray a Minkowski norm with p = 6, and Max RGB the channel maxima.
 

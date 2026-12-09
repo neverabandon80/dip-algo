@@ -1,6 +1,6 @@
 # Image pyramid
 
-`dip_algo.basic.image_pyramid_generation` · [All algorithms](../../README.md#algorithms)
+`dip_algo.basic.image_pyramid_generation` · [All algorithms](../../README.en.md#algorithms)
 
 Level 0 is the input. Every further level averages 2x2 blocks of the previous one.
 

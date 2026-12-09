@@ -1,6 +1,6 @@
 # Distance transform
 
-`dip_algo.morphology.distance_transform` · [All algorithms](../../README.md#algorithms)
+`dip_algo.morphology.distance_transform` · [All algorithms](../../README.en.md#algorithms)
 
 Applies the lower-envelope distance transform of Felzenszwalb and Huttenlocher to the pixel values, takes the square root and stretches the result to 0..255. The original program feeds it a binary image.
 

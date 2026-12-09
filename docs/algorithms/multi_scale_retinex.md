@@ -1,6 +1,6 @@
 # Multi-scale retinex
 
-`dip_algo.enhancement.multi_scale_retinex` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.multi_scale_retinex` · [All algorithms](../../README.en.md#algorithms)
 
 Subtracts the logarithm of Gaussian-blurred copies at several scales from the logarithm of the image, weights the result with a color restoration term and stretches it to 8 bits.
 

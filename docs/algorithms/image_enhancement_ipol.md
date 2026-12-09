@@ -1,6 +1,6 @@
 # Image enhancement (IPOL)
 
-`dip_algo.enhancement.image_enhancement_ipol` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.image_enhancement_ipol` · [All algorithms](../../README.en.md#algorithms)
 
 Enhancement methods that derive from articles of Image Processing On Line (http://www.ipol.im): piecewise affine equalization, simplest color balance, retinex by the Poisson equation, screened Poisson contrast enhancement, selective contrast adjustment and curvature motions.
 

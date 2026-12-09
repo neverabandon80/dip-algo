@@ -1,6 +1,6 @@
 # Color conversion
 
-`dip_algo.color.color_conversion` · [All algorithms](../../README.md#algorithms)
+`dip_algo.color.color_conversion` · [All algorithms](../../README.en.md#algorithms)
 
 Converts a BGR image to single planes. Besides color spaces it contains extraction rules for red, yellow, green and blue regions.
 

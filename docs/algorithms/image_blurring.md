@@ -1,6 +1,6 @@
 # Image blurring
 
-`dip_algo.filtering.image_blurring` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.image_blurring` · [All algorithms](../../README.en.md#algorithms)
 
 Blurs a gray image by convolution with fixed masks.
 

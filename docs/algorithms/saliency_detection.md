@@ -1,6 +1,6 @@
 # Saliency detection
 
-`dip_algo.edges_features.saliency_detection` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.saliency_detection` · [All algorithms](../../README.en.md#algorithms)
 
 Produces a map that is bright where the image stands out from its surroundings: center-surround contrast, maximum symmetric surround, and frequency-tuned saliency.
 

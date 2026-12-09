@@ -1,6 +1,6 @@
 # Histogram distance
 
-`dip_algo.metrics.histogram_distance` · [All algorithms](../../README.md#algorithms)
+`dip_algo.metrics.histogram_distance` · [All algorithms](../../README.en.md#algorithms)
 
 Compares the 256-bin gray histograms of two images. `comparison_method` (1 to 7) selects the measure.
 

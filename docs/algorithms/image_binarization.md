@@ -1,6 +1,6 @@
 # Image binarization
 
-`dip_algo.segmentation.image_binarization` · [All algorithms](../../README.md#algorithms)
+`dip_algo.segmentation.image_binarization` · [All algorithms](../../README.en.md#algorithms)
 
 Global methods choose one threshold for the image and set the pixels above it to 255. Local methods (Sauvola, Niblack, Bernsen, Phansalkar, ...) choose one threshold per pixel from its neighborhood.
 

@@ -1,6 +1,6 @@
 # Dehazing
 
-`dip_algo.enhancement.dehazing` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.dehazing` · [All algorithms](../../README.en.md#algorithms)
 
 Estimates the haze from the dark channel (the minimum of the three colors over a small patch), takes the air light from the channel maxima, and inverts the haze model.
 

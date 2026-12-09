@@ -1,6 +1,6 @@
 # KLT feature tracker
 
-`dip_algo.motion_stereo.kanade_lucas_tomasi_tracker` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.kanade_lucas_tomasi_tracker` · [All algorithms](../../README.en.md#algorithms)
 
 Selects the points with the largest minimum eigenvalue of the gradient matrix, then finds each of them in the second image by iterative matching on an image pyramid.
 

@@ -1,6 +1,6 @@
 # Stereo matching (window based)
 
-`dip_algo.motion_stereo.stereo_matching` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.stereo_matching` · [All algorithms](../../README.en.md#algorithms)
 
 For every window of one image, searches the most similar window on the same row of the other image. The horizontal offset is the disparity.
 

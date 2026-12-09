@@ -1,6 +1,6 @@
 # Color space planes
 
-`dip_algo.color.color_split_and_merge` · [All algorithms](../../README.md#algorithms)
+`dip_algo.color.color_split_and_merge` · [All algorithms](../../README.en.md#algorithms)
 
 Every function takes a BGR image and returns the planes of one color space, scaled to 8 bits.
 

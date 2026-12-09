@@ -1,6 +1,6 @@
 # Image labeling
 
-`dip_algo.segmentation.image_labeling` · [All algorithms](../../README.md#algorithms)
+`dip_algo.segmentation.image_labeling` · [All algorithms](../../README.en.md#algorithms)
 
 Labels the connected components of a binary image (contour tracing, 4-way walk or union-find) and measures them: area, bounding box, centroid, ellipse features, Hu and Flusser moments.
 

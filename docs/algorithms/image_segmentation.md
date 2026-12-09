@@ -1,6 +1,6 @@
 # Color segmentation
 
-`dip_algo.segmentation.image_segmentation` · [All algorithms](../../README.md#algorithms)
+`dip_algo.segmentation.image_segmentation` · [All algorithms](../../README.en.md#algorithms)
 
 Clusters the colors of the image. The number of clusters is the number of color bins (8 bins, each channel below or above 128) that hold some but less than 10 % of the pixels.
 

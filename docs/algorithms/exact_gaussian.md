@@ -1,6 +1,6 @@
 # Exact Gaussian scale space
 
-`dip_algo.filtering.exact_gaussian` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.exact_gaussian` · [All algorithms](../../README.en.md#algorithms)
 
 Four ways to compute a Gaussian blur. The sampled kernel and Lindeberg functions return the result of one large smoothing and of several small ones.
 

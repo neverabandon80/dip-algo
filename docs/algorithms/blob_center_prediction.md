@@ -1,6 +1,6 @@
 # Blob center prediction (Kalman filter)
 
-`dip_algo.motion_stereo.blob_center_prediction` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.blob_center_prediction` · [All algorithms](../../README.en.md#algorithms)
 
 One call processes one video frame: fixed thresholding, 8-connected labeling, removal of blobs whose bounding box is too small or too large, and a constant-velocity Kalman prediction of every remaining blob center. Pass the same state object on every call so that the filters continue from frame to frame.
 
