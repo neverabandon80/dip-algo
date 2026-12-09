@@ -98,7 +98,7 @@ Results made with the command line by `examples/make_gallery.py`. More in [docs/
 | Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
 |---|---|---|---|---|---|
 | [CLAHE](docs/algorithms/clahe.md) | Contrast limited adaptive histogram equalization | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 1.28 |
-| [Dehazing](docs/algorithms/dehazing.md) | Single-image haze removal with the dark channel prior (720x480 input only) | own | Numba | 1/1 | 0.02 |
+| [Dehazing](docs/algorithms/dehazing.md) | Single-image haze removal with the dark channel prior (720x480 input only) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.02 |
 | [Image enhancement](docs/algorithms/image_enhancement.md) | Histogram methods, gamma, log, sharpening and lighting compensation (18 methods) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 18/18 | 0.53 (0.03-1.98) |
 | [Image enhancement (IPOL)](docs/algorithms/image_enhancement_ipol.md) | Color balance, retinex, Poisson and curvature-motion enhancement (11 methods) | [third-party](THIRD_PARTY_NOTICES.md) | Numba, numpy.fft | 10/11 (d) | 0.39 (0.00-1.72) |
 | [Localized contrast enhancement](docs/algorithms/localized_contrast.md) | Contrast enhancement from local minimum and maximum maps | own | Numba | 1/1 | 0.62 |

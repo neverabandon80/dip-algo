@@ -98,7 +98,7 @@ dip-algo variational_of.run_variational_optical_flow frame1.png frame2.png -o fl
 | 알고리즘 | 설명 | 출처 | 구현 | 일치한 case | 속도 비율 |
 |---|---|---|---|---|---|
 | [clahe](docs/algorithms/clahe.md) | 대비 제한 적응 히스토그램 평활화(CLAHE) | [외부](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 1.28 |
-| [dehazing](docs/algorithms/dehazing.md) | 어두운 채널 사전 지식을 이용한 안개 제거(720x480 전용) | 원 작성자 | Numba | 1/1 | 0.02 |
+| [dehazing](docs/algorithms/dehazing.md) | 어두운 채널 사전 지식을 이용한 안개 제거(720x480 전용) | [일부 외부](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.02 |
 | [image_enhancement](docs/algorithms/image_enhancement.md) | 히스토그램 기법, 감마, 로그, 선명화, 조명 보정(18종) | [일부 외부](THIRD_PARTY_NOTICES.md) | Numba | 18/18 | 0.53 (0.03-1.98) |
 | [image_enhancement_ipol](docs/algorithms/image_enhancement_ipol.md) | 색 균형, 레티넥스, 포아송, 곡률 운동 기반 개선(11종) | [외부](THIRD_PARTY_NOTICES.md) | Numba, numpy.fft | 10/11 (d) | 0.39 (0.00-1.72) |
 | [localized_contrast](docs/algorithms/localized_contrast.md) | 국소 최소·최대 맵을 이용한 대비 개선 | 원 작성자 | Numba | 1/1 | 0.62 |
