@@ -1,8 +1,8 @@
 # Global gray statistics
 
-`dip_algo.image_representation` · [All algorithms](../../README.md#algorithms)
+`dip_algo.metrics.image_representation` · [All algorithms](../../README.md#algorithms)
 
-Statistics of all pixels of a gray image.
+Global gray statistics: the mean, standard deviation, minimum, maximum, sum and pixel ratios of all pixels of a gray image. The module keeps the name of the original class (ImageRepresentation); it contains no image representation or feature code.
 
 ## Functions
 
@@ -16,13 +16,13 @@ Statistics of all pixels of a gray image.
 | `get_global_pixel_percentage` | Percentage of pixels at or above a threshold. | IMAGE_REPRESENTATION:12 |
 | `get_global_black_and_white_percentage` | Percentages of the pixels that are 0 and 255. | IMAGE_REPRESENTATION:13 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_representation.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.metrics.image_representation.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.image_representation import get_global_avg_in_image, get_global_std_dev_in_image
+from dip_algo.metrics.image_representation import get_global_avg_in_image, get_global_std_dev_in_image
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 print(get_global_avg_in_image(image), get_global_std_dev_in_image(image))
@@ -47,8 +47,8 @@ Every function takes a uint8 gray image (H, W):
   13 `get_global_black_and_white_percentage`
 
 The driver draws the values as text on a copy of the input; the drawing is not ported. The local
-binary patterns (case 2) are in `local_binary_pattern`, the Gaussian convolutions in
-`gaussian_convolution` (case 23) and `exact_gaussian` (case 24).
+binary patterns (case 2) are in `edges_features.local_binary_pattern`, the Gaussian convolutions in
+`filtering.gaussian_convolution` (case 23) and `filtering.exact_gaussian` (case 24).
 
 ## Implementation
 

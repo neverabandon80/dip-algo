@@ -1,6 +1,6 @@
 # Multi-scale retinex
 
-`dip_algo.multi_scale_retinex` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.multi_scale_retinex` · [All algorithms](../../README.md#algorithms)
 
 Subtracts the logarithm of Gaussian-blurred copies at several scales from the logarithm of the image, weights the result with a color restoration term and stretches it to 8 bits.
 
@@ -10,13 +10,13 @@ Subtracts the logarithm of Gaussian-blurred copies at several scales from the lo
 |---|---|---|
 | `run_multi_scale_retinex` | Multi-scale retinex with color restoration. | IMAGE_ENHANCEMENT:6 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.multi_scale_retinex.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.enhancement.multi_scale_retinex.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.multi_scale_retinex import run_multi_scale_retinex
+from dip_algo.enhancement.multi_scale_retinex import run_multi_scale_retinex
 
 image = cv2.imread("input.png")  # BGR
 cv2.imwrite("result.png", run_multi_scale_retinex(image))

@@ -1,6 +1,6 @@
 # Image binarization
 
-`dip_algo.image_binarization` · [All algorithms](../../README.md#algorithms)
+`dip_algo.segmentation.image_binarization` · [All algorithms](../../README.md#algorithms)
 
 Global methods choose one threshold for the image and set the pixels above it to 255. Local methods (Sauvola, Niblack, Bernsen, Phansalkar, ...) choose one threshold per pixel from its neighborhood.
 
@@ -47,7 +47,7 @@ Global methods choose one threshold for the image and set the pixels above it to
 | `run_thresholding_based_local_block_mean` | Local block mean thresholding. | IMAGE_BINARIZATION:31 |
 | `run_thresholding_using_local_mean` | Local mean comparison (`RunThresholdingUsingLocalMean`, zbar QR binarizer). | IMAGE_BINARIZATION:37 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_binarization.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.segmentation.image_binarization.<function>)`).
 
 ### Function notes
 
@@ -92,7 +92,7 @@ of about 1/8 of the image side, 16..128). The unsigned C arithmetic never wraps 
 
 ```python
 import cv2
-from dip_algo.image_binarization import ImageBinarizationConfig, find_threshold_based_on_gray_level_histogram, run_integral_sauvola, run_otsu
+from dip_algo.segmentation.image_binarization import ImageBinarizationConfig, find_threshold_based_on_gray_level_histogram, run_integral_sauvola, run_otsu
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 print("Otsu threshold:", find_threshold_based_on_gray_level_histogram(image))

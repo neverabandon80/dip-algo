@@ -12,10 +12,10 @@ import cv2
 import numpy as np
 import pytest
 
-from dip_algo import blob_center_prediction as bcp
+from dip_algo.motion_stereo import blob_center_prediction as bcp
 from dip_algo import cli
-from dip_algo.color_conversion import extract_y_channel_in_rgb
-from dip_algo.image_labeling import run_labeling_using_union_finding
+from dip_algo.color.color_conversion import extract_y_channel_in_rgb
+from dip_algo.segmentation.image_labeling import run_labeling_using_union_finding
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "benchmarks"))
 import synthetic_inputs as syn  # noqa: E402
@@ -152,7 +152,8 @@ def test_consecutive_frames_keep_the_state(tmp_path):
 
 
 def test_options_reach_the_function(tmp_path):
-    from dip_algo import noise_removal, variational_of
+    from dip_algo.filtering import noise_removal
+    from dip_algo.motion_stereo import variational_of
 
     image = next(iter(syn.pair_inputs(True).values()))[0]
     cv2.imwrite(str(tmp_path / "a.png"), image)

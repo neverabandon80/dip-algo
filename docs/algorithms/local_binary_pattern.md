@@ -1,6 +1,6 @@
 # Local binary pattern
 
-`dip_algo.local_binary_pattern` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.local_binary_pattern` · [All algorithms](../../README.md#algorithms)
 
 Encodes every pixel by comparing it with its neighbors: the original LBP, the extended LBP, and two center-symmetric variants.
 
@@ -13,7 +13,7 @@ Encodes every pixel by comparing it with its neighbors: the original LBP, the ex
 | `extract_extended_center_symmetric_lbp` | Extended center-symmetric LBP. | IMAGE_REPRESENTATION:2 |
 | `extract_second_order_center_symmetric_ldp` | Second-order center-symmetric local derivative pattern. | IMAGE_REPRESENTATION:2 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.local_binary_pattern.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.edges_features.local_binary_pattern.<function>)`).
 
 ### Function notes
 
@@ -23,7 +23,7 @@ A case is one menu entry of the original program. Every function is documented i
 
 ```python
 import cv2
-from dip_algo.local_binary_pattern import extract_original_lbp
+from dip_algo.edges_features.local_binary_pattern import extract_original_lbp
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 cv2.imwrite("result.png", extract_original_lbp(image))

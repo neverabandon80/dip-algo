@@ -1,6 +1,6 @@
 # CLAHE
 
-`dip_algo.clahe` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.clahe` · [All algorithms](../../README.md#algorithms)
 
 The image is divided into tiles. Every tile gets its own clipped, equalized gray-level mapping, and the mappings of neighboring tiles are interpolated bilinearly.
 
@@ -10,13 +10,13 @@ The image is divided into tiles. Every tile gets its own clipped, equalized gray
 |---|---|---|
 | `run_clahe` | Contrast limited adaptive histogram equalization. | IMAGE_ENHANCEMENT:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.clahe.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.enhancement.clahe.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.clahe import ClaheConfig, run_clahe
+from dip_algo.enhancement.clahe import ClaheConfig, run_clahe
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 result = run_clahe(image, ClaheConfig())

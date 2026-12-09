@@ -1,6 +1,6 @@
 # Image blurring
 
-`dip_algo.image_blurring` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.image_blurring` · [All algorithms](../../README.md#algorithms)
 
 Blurs a gray image by convolution with fixed masks.
 
@@ -14,7 +14,7 @@ Blurs a gray image by convolution with fixed masks.
 | `run_bartlett_filtering` | Bartlett (triangle) mask blur. | IMAGE_BLURRING:3 |
 | `run_fast_3by3_blurring` | Fast integer 3x3 blur (`RunFast3by3Blurring` -> `RunBlurring`). | IMAGE_BLURRING:4 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_blurring.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.filtering.image_blurring.<function>)`).
 
 ### Function notes
 
@@ -30,7 +30,7 @@ center pixel is excluded. The one-pixel border is 0.
 
 ```python
 import cv2
-from dip_algo.image_blurring import make_blurring_image
+from dip_algo.filtering.image_blurring import make_blurring_image
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 cv2.imwrite("result.png", make_blurring_image(image, method=2))  # 7x7 mean

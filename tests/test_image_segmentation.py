@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_segmentation`` (IMAGE_SEGMENTATION case 5).
+"""Golden tests of ``dip_algo.segmentation.image_segmentation`` (IMAGE_SEGMENTATION case 5).
 
 All outputs are uint8 and must match exactly (no TOLERANCES). The case receives the
 driver's half-size color frame (``cvResize`` with ``CV_INTER_LINEAR``), reproduced
@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 import pytest
 
-from dip_algo import image_segmentation as seg
+from dip_algo.segmentation import image_segmentation as seg
 
 from ._golden import check_outputs, golden_params, load_inputs
 

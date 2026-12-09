@@ -1,6 +1,6 @@
 # Variational optical flow
 
-`dip_algo.variational_of` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.variational_of` · [All algorithms](../../README.md#algorithms)
 
 Computes a flow vector for every pixel with the combined local-global model, solved by Gauss-Seidel relaxation in a multigrid cycle. It also draws the flow as arrows and as colors.
 
@@ -13,7 +13,7 @@ Computes a flow vector for every pixel with the combined local-global model, sol
 | `draw_color_field` | HSV color coding of the flow with a color-wheel legend. | - |
 | `run_variational_optical_flow` | `RunVariationalOpticalFlow`: flow and its displays. | OPTICAL_FLOW:2 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.variational_of.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.motion_stereo.variational_of.<function>)`).
 
 ### Function notes
 
@@ -39,7 +39,7 @@ against it. Motion field grid 10, cutoff 1, multiplier 5, red arrows.
 
 ```python
 import cv2
-from dip_algo.variational_of import calculate_flow, draw_color_field
+from dip_algo.motion_stereo.variational_of import calculate_flow, draw_color_field
 
 ref = cv2.imread("frame1.png", cv2.IMREAD_GRAYSCALE)
 tar = cv2.imread("frame2.png", cv2.IMREAD_GRAYSCALE)

@@ -1,6 +1,6 @@
 # Histogram distance
 
-`dip_algo.histogram_distance` · [All algorithms](../../README.md#algorithms)
+`dip_algo.metrics.histogram_distance` · [All algorithms](../../README.md#algorithms)
 
 Compares the 256-bin gray histograms of two images. `comparison_method` (1 to 7) selects the measure.
 
@@ -10,13 +10,13 @@ Compares the 256-bin gray histograms of two images. `comparison_method` (1 to 7)
 |---|---|---|
 | `assess_quality_using_various_histogram_distance_method` | Distance of the normalized histograms. | IMAGE_QUALITY_ASSESSMENT:10 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.histogram_distance.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.metrics.histogram_distance.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.histogram_distance import assess_quality_using_various_histogram_distance_method
+from dip_algo.metrics.histogram_distance import assess_quality_using_various_histogram_distance_method
 
 ref = cv2.imread("frame1.png", cv2.IMREAD_GRAYSCALE)
 tar = cv2.imread("frame2.png", cv2.IMREAD_GRAYSCALE)

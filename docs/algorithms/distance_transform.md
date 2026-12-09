@@ -1,6 +1,6 @@
 # Distance transform
 
-`dip_algo.distance_transform` · [All algorithms](../../README.md#algorithms)
+`dip_algo.morphology.distance_transform` · [All algorithms](../../README.md#algorithms)
 
 Applies the lower-envelope distance transform of Felzenszwalb and Huttenlocher to the pixel values, takes the square root and stretches the result to 0..255. The original program feeds it a binary image.
 
@@ -10,7 +10,7 @@ Applies the lower-envelope distance transform of Felzenszwalb and Huttenlocher t
 |---|---|---|
 | `run_distance_transform_using_sampled_function` | `RunDistanceTransformUsingSampledFunction`: squared-distance transform of a sampled function. | DISTANCE_TRANSFORM:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.distance_transform.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.morphology.distance_transform.<function>)`).
 
 ### Function notes
 
@@ -23,8 +23,8 @@ with the original's min/max search.
 
 ```python
 import cv2
-from dip_algo.distance_transform import run_distance_transform_using_sampled_function
-from dip_algo.image_binarization import run_fixed_thresholding
+from dip_algo.morphology.distance_transform import run_distance_transform_using_sampled_function
+from dip_algo.segmentation.image_binarization import run_fixed_thresholding
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 binary = run_fixed_thresholding(image, 127)

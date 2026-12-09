@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.template_matching`` (TEMPLATE_MATCHING cases 1-2).
+"""Golden tests of ``dip_algo.edges_features.template_matching`` (TEMPLATE_MATCHING cases 1-2).
 
 Outputs: the displayed result image (uint8, exact) and two explicit outputs added by the
 harness override, compared exactly (float32, no tolerance: same float32 operation order
@@ -9,7 +9,7 @@ synthetic pair has equal sizes, so the driver call itself tests no position).
 import numpy as np
 import pytest
 
-from dip_algo import template_matching as tm
+from dip_algo.edges_features import template_matching as tm
 
 from ._golden import check_outputs, golden_params, load_inputs
 

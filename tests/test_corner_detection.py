@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.corner_detection`` (CORNER_DETECTION cases 2 and 3).
+"""Golden tests of ``dip_algo.edges_features.corner_detection`` (CORNER_DETECTION cases 2 and 3).
 
 The windows only show the corners as small circles, so the harness also records the
 corner lists, scores and counts (explicit outputs ``fast_*``, ``oast_*``; lists
@@ -21,7 +21,7 @@ import cv2
 import numpy as np
 import pytest
 
-from dip_algo import corner_detection as cd
+from dip_algo.edges_features import corner_detection as cd
 
 from ._golden import GOLDEN, check_outputs, golden_params, load_inputs, load_npy
 

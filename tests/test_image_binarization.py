@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_binarization`` (IMAGE_BINARIZATION driver cases).
+"""Golden tests of ``dip_algo.segmentation.image_binarization`` (IMAGE_BINARIZATION driver cases).
 
 All outputs are uint8 and must match exactly (no TOLERANCES). Every case receives the
 driver's gray plane (``i.gray``).
@@ -6,7 +6,7 @@ driver's gray plane (``i.gray``).
 import numpy as np
 import pytest
 
-from dip_algo import image_binarization as ib
+from dip_algo.segmentation import image_binarization as ib
 
 from ._golden import check_outputs, golden_params, load_inputs
 

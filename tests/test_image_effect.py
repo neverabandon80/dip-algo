@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_effect`` (IMAGE_EFFECT cases 1-9 and 11).
+"""Golden tests of ``dip_algo.basic.image_effect`` (IMAGE_EFFECT cases 1-9 and 11).
 
 Every case receives the gray plane with the driver's arguments (emboss method 0,
 dithering method 0, linear mosaic 3x3 method 5, non-linear mosaic 3x3, grid 9, soften 0,
@@ -20,7 +20,7 @@ harness override records instead:
 import numpy as np
 import pytest
 
-from dip_algo import image_effect as ie
+from dip_algo.basic import image_effect as ie
 
 from ._golden import check_outputs, golden_params, load_inputs
 

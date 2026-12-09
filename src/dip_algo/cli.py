@@ -198,8 +198,21 @@ def make_command(module, name) -> Command | None:
     return cmd
 
 
+@functools.cache
+def categories() -> dict[str, list[str]]:
+    """``{subpackage: [module, ...]}`` of the algorithm modules (the top-level modules of the
+    same names are deprecated aliases)."""
+    return {c.name: [m.name for m in pkgutil.iter_modules([os.path.join(_PACKAGE_PATH[0], c.name)])]
+            for c in pkgutil.iter_modules(_PACKAGE_PATH) if c.ispkg}
+
+
 def module_names():
-    return [m.name for m in pkgutil.iter_modules(_PACKAGE_PATH) if m.name[0] != "_" and m.name != "cli"]
+    return [m for modules in categories().values() for m in modules]
+
+
+def _import(module_name):
+    category = next(c for c, modules in categories().items() if module_name in modules)
+    return importlib.import_module(f"{__package__}.{category}.{module_name}")
 
 
 def _public_functions(module):
@@ -209,7 +222,7 @@ def _public_functions(module):
 
 def commands(module_name) -> dict[str, Command]:
     """All commands of a module."""
-    module = importlib.import_module(f"{__package__}.{module_name}")
+    module = _import(module_name)
     found = [make_command(module, n) for n in _public_functions(module)]
     return {c.name: c for c in found if c}
 
@@ -219,7 +232,7 @@ def find_command(name) -> Command | None:
     module_name, _, function = name.partition(".")
     if module_name not in module_names():
         return None
-    module = importlib.import_module(f"{__package__}.{module_name}")
+    module = _import(module_name)
     return make_command(module, function) if function in _public_functions(module) else None
 
 
@@ -282,7 +295,7 @@ def read_input(path, kind):
     if image is None:
         raise ValueError(f"cannot read image: {path}")
     if kind == "gray" and image.ndim == 3:
-        from .color_conversion import extract_y_channel_in_rgb
+        from .color.color_conversion import extract_y_channel_in_rgb
 
         return extract_y_channel_in_rgb(image)
     if kind == "color" and image.ndim == 2:
@@ -387,11 +400,13 @@ def run(cmd: Command, args: dict) -> list[Path]:
 
 # -------------------------------------------------------------------------------- main
 def _print_list():
-    for module in module_names():
-        print(module)
-        for name, cmd in commands(module).items():
-            summary = inspect.cleandoc(cmd.fn.__doc__ or "").split("\n\n")[0].replace("\n", " ")
-            print(f"  {name}\n      {_plain(summary)}")
+    for category, modules in categories().items():
+        print(f"[{category}]")
+        for module in modules:
+            print(module)
+            for name, cmd in commands(module).items():
+                summary = inspect.cleandoc(cmd.fn.__doc__ or "").split("\n\n")[0].replace("\n", " ")
+                print(f"  {name}\n      {_plain(summary)}")
 
 
 def main(argv=None) -> int:

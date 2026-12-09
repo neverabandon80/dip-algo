@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.ssim`` (IMAGE_QUALITY_ASSESSMENT cases 8 and 9); exact match.
+"""Golden tests of ``dip_algo.metrics.ssim`` (IMAGE_QUALITY_ASSESSMENT cases 8 and 9); exact match.
 
 "score" is the driver call (half-size image and its 5x5 Gaussian), "score_full" the same for the
 full-size gray image (720x480: down-sampled by 2 before SSIM). The small inputs are below the
@@ -7,8 +7,8 @@ minimum size of MS-SSIM (the original returns infinity).
 import numpy as np
 import pytest
 
-from dip_algo import noise_removal as nr
-from dip_algo import ssim
+from dip_algo.filtering import noise_removal as nr
+from dip_algo.metrics import ssim
 
 from ._golden import check_outputs, golden_params, load_inputs
 

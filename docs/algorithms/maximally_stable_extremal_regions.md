@@ -1,6 +1,6 @@
 # MSER
 
-`dip_algo.maximally_stable_extremal_regions` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.maximally_stable_extremal_regions` · [All algorithms](../../README.md#algorithms)
 
 Finds regions whose area hardly changes over a range of thresholds, for dark and for bright regions, with the linear-time algorithm, and draws an ellipse for each region.
 
@@ -12,7 +12,7 @@ Finds regions whose area hardly changes over a range of thresholds, for dark and
 | `draw_ellipse` | Draw the ellipse of every region (`DrawEllipse` with `depth = 1`). | - |
 | `extract_maximally_stable_extremal_regions` | Extract dark (8-connected) and bright (4-connected) MSERs and draw their ellipses. | MSER_PROCESSING:1 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.maximally_stable_extremal_regions.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.edges_features.maximally_stable_extremal_regions.<function>)`).
 
 ### Function notes
 
@@ -27,7 +27,7 @@ deviations (eigenvectors of the moment covariance), sampled at `t = 0, 0.001, ..
 
 ```python
 import cv2
-from dip_algo.maximally_stable_extremal_regions import extract_maximally_stable_extremal_regions
+from dip_algo.edges_features.maximally_stable_extremal_regions import extract_maximally_stable_extremal_regions
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 result = extract_maximally_stable_extremal_regions(image, image)

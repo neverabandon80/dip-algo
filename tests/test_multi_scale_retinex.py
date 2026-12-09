@@ -1,8 +1,8 @@
-"""Golden tests of ``dip_algo.multi_scale_retinex`` (IMAGE_ENHANCEMENT case 6); exact match."""
+"""Golden tests of ``dip_algo.enhancement.multi_scale_retinex`` (IMAGE_ENHANCEMENT case 6); exact match."""
 import numpy as np
 import pytest
 
-from dip_algo import multi_scale_retinex as mr
+from dip_algo.enhancement import multi_scale_retinex as mr
 
 from ._golden import check_outputs, golden_params, load_inputs
 

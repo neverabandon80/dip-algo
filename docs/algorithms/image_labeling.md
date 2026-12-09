@@ -1,6 +1,6 @@
 # Image labeling
 
-`dip_algo.image_labeling` · [All algorithms](../../README.md#algorithms)
+`dip_algo.segmentation.image_labeling` · [All algorithms](../../README.md#algorithms)
 
 Labels the connected components of a binary image (contour tracing, 4-way walk or union-find) and measures them: area, bounding box, centroid, ellipse features, Hu and Flusser moments.
 
@@ -30,7 +30,7 @@ Labels the connected components of a binary image (contour tracing, 4-way walk o
 | `run_blob_analysis` | Shape features of blobs 1..`blob_num`, C `float` arithmetic. | - |
 | `analyze_blobs` | Label, analyze and annotate blobs. | IMAGE_LABELING:5 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.image_labeling.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.segmentation.image_labeling.<function>)`).
 
 ### Function notes
 
@@ -79,8 +79,8 @@ Hu and Flusser moments on `color_copy_image`.
 
 ```python
 import cv2
-from dip_algo.image_binarization import run_fixed_thresholding
-from dip_algo.image_labeling import count_object_pixels, run_labeling_using_union_finding
+from dip_algo.segmentation.image_binarization import run_fixed_thresholding
+from dip_algo.segmentation.image_labeling import count_object_pixels, run_labeling_using_union_finding
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 binary = run_fixed_thresholding(image, 127)

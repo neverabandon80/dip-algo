@@ -1,6 +1,6 @@
 # Gaussian convolution survey
 
-`dip_algo.gaussian_convolution` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.gaussian_convolution` · [All algorithms](../../README.md#algorithms)
 
 Eight algorithms that approximate the same Gaussian blur: FIR filtering, repeated box and extended box filters, stacked integral images, three recursive filters and the DCT.
 
@@ -17,13 +17,13 @@ Eight algorithms that approximate the same Gaussian blur: FIR filtering, repeate
 | `run_vliet_young_verbeek_recursive_filtering` | Vliet-Young-Verbeek recursive filter of order 3. | IMAGE_REPRESENTATION:23 |
 | `run_discrete_cosine_transform_filtering` | Gaussian convolution in the DCT domain. | IMAGE_REPRESENTATION:23 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.gaussian_convolution.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.filtering.gaussian_convolution.<function>)`).
 
 ## Example
 
 ```python
 import cv2
-from dip_algo.gaussian_convolution import run_deriche_recursive_filtering
+from dip_algo.filtering.gaussian_convolution import run_deriche_recursive_filtering
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 half = cv2.resize(image, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)

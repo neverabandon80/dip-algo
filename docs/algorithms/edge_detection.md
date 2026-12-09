@@ -1,6 +1,6 @@
 # Edge detection
 
-`dip_algo.edge_detection` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.edge_detection` · [All algorithms](../../README.md#algorithms)
 
 A collection of gradient, template and difference operators. Every function takes a gray image and returns one or several edge images of the same size.
 
@@ -40,7 +40,7 @@ A collection of gradient, template and difference operators. Every function take
 | `run_classic_edge_detectors` | Six classic edge detectors (`RunClassicEdgeDetectors` and helpers, case 26). | EDGE_DETECTION:26 |
 | `run_adaptive_edge_detection` | Adaptive threshold edge detection (`RunAdaptiveEdgeDetection` and helpers, case 27). | EDGE_DETECTION:27 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.edge_detection.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.edges_features.edge_detection.<function>)`).
 
 ### Function notes
 
@@ -86,7 +86,7 @@ pixels (0) next to a 255 pixel are kept. Output 0 = edge, 255 = background.
 
 ```python
 import cv2
-from dip_algo.edge_detection import run_prewitt_edge_detection
+from dip_algo.edges_features.edge_detection import run_prewitt_edge_detection
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 cv2.imwrite("result.png", run_prewitt_edge_detection(image))

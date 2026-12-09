@@ -1,9 +1,9 @@
-"""Golden tests of ``dip_algo.combined_local_global_of`` (OPTICAL_FLOW case 1); exact match,
+"""Golden tests of ``dip_algo.motion_stereo.combined_local_global_of`` (OPTICAL_FLOW case 1); exact match,
 including the float64 flow fields U and V."""
 import numpy as np
 import pytest
 
-from dip_algo import combined_local_global_of as clg
+from dip_algo.motion_stereo import combined_local_global_of as clg
 
 from ._golden import check_outputs, golden_params, load_inputs
 

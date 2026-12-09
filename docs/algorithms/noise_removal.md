@@ -1,6 +1,6 @@
 # Noise removal
 
-`dip_algo.noise_removal` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.noise_removal` · [All algorithms](../../README.md#algorithms)
 
 Median, mean, Gaussian, rank-order and adaptive filters for gray images, vector filters for color images, and generators that add Gaussian, impulse, Poisson and other noise.
 
@@ -65,7 +65,7 @@ Median, mean, Gaussian, rank-order and adaptive filters for gray images, vector 
 | `run_5by5_wiener_filtering` | Adaptive Wiener filter on 5x5 windows. | NOISE_REMOVAL:55 |
 | `run_3by3_wiener_filtering` | Adaptive Wiener filter on 3x3 windows. | NOISE_REMOVAL:56 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.noise_removal.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.filtering.noise_removal.<function>)`).
 
 ### Function notes
 
@@ -153,7 +153,7 @@ lacks the `* vn3` factor of the 5x5 variant (reproduced).
 
 ```python
 import cv2
-from dip_algo.noise_removal import add_salt_and_pepper_noise_to_image, run_constant_time_median_filtering
+from dip_algo.filtering.noise_removal import add_salt_and_pepper_noise_to_image, run_constant_time_median_filtering
 
 image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
 noisy = add_salt_and_pepper_noise_to_image(image, seed=1)

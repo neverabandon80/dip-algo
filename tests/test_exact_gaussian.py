@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.exact_gaussian`` (IMAGE_REPRESENTATION case 24); exact match.
+"""Golden tests of ``dip_algo.filtering.exact_gaussian`` (IMAGE_REPRESENTATION case 24); exact match.
 
 The driver runs the methods on the half-size image. On ``tiny_8x6`` (half size 4x3) the original's
 sampled-kernel convolution reads outside its buffer; those three results are stored but not
@@ -7,7 +7,7 @@ compared.
 import numpy as np
 import pytest
 
-from dip_algo import exact_gaussian as eg
+from dip_algo.filtering import exact_gaussian as eg
 from dip_algo._dct import dct2_2d, dct3_2d
 
 from ._golden import check_outputs, golden_params, load_inputs

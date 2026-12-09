@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.clahe`` (IMAGE_ENHANCEMENT case 1); exact match.
+"""Golden tests of ``dip_algo.enhancement.clahe`` (IMAGE_ENHANCEMENT case 1); exact match.
 
 The goldens come from the original with one expression changed to its 32-bit meaning (the original
 crashes in a 64-bit process). It asserts even image sizes, so the odd-sized inputs have no golden.
@@ -8,7 +8,7 @@ small sizes including height 2 (where the 64-bit build still crashes).
 import numpy as np
 import pytest
 
-from dip_algo import clahe
+from dip_algo.enhancement import clahe
 
 from ._golden import GOLDEN, check_outputs, golden_params, load_inputs
 

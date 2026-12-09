@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.image_sharpening`` (IMAGE_SHARPENING cases 1-3).
+"""Golden tests of ``dip_algo.filtering.image_sharpening`` (IMAGE_SHARPENING cases 1-3).
 
 All outputs are uint8 and must match exactly (no TOLERANCES). The driver uses method 0
 for cases 1 and 3; the other kernels are only checked for argument handling.
@@ -6,7 +6,7 @@ for cases 1 and 3; the other kernels are only checked for argument handling.
 import numpy as np
 import pytest
 
-from dip_algo import image_sharpening as sharp
+from dip_algo.filtering import image_sharpening as sharp
 
 from ._golden import check_outputs, golden_params, load_inputs
 

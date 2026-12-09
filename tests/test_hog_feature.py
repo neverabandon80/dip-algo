@@ -1,4 +1,4 @@
-"""Golden tests for dip_algo.hog_feature.
+"""Golden tests for dip_algo.edges_features.hog_feature.
 
 ``hog_feature`` (float32 descriptor) is compared exactly: it is not a display of the
 original but an explicit harness output (case override), and the port reproduces the
@@ -7,7 +7,7 @@ float32 operation order, so no tolerance is needed.
 import numpy as np
 import pytest
 
-from dip_algo import hog_feature as hog
+from dip_algo.edges_features import hog_feature as hog
 
 from ._golden import check_outputs, golden_params, load_inputs
 

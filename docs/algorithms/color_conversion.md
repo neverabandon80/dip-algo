@@ -1,6 +1,6 @@
 # Color conversion
 
-`dip_algo.color_conversion` · [All algorithms](../../README.md#algorithms)
+`dip_algo.color.color_conversion` · [All algorithms](../../README.md#algorithms)
 
 Converts a BGR image to single planes. Besides color spaces it contains extraction rules for red, yellow, green and blue regions.
 
@@ -23,7 +23,7 @@ Converts a BGR image to single planes. Besides color spaces it contains extracti
 | `extract_irgby_color_using_itti` | Intensity and broadly-tuned R/G/B/Y channels of Itti et al.. | COLOR_CONVERSION:13 |
 | `extract_ry_color_using_basu` | Pure red and yellow maps of Basu et al.. | COLOR_CONVERSION:14 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.color_conversion.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.color.color_conversion.<function>)`).
 
 ### Function notes
 
@@ -36,7 +36,7 @@ running a gray-scale algorithm.
 
 ```python
 import cv2
-from dip_algo.color_conversion import convert_rgb2hsl, extract_y_channel_in_rgb
+from dip_algo.color.color_conversion import convert_rgb2hsl, extract_y_channel_in_rgb
 
 image = cv2.imread("input.png")  # BGR
 gray = extract_y_channel_in_rgb(image)

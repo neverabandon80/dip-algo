@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.color_split_and_merge``
+"""Golden tests of ``dip_algo.color.color_split_and_merge``
 (COLOR_SPLIT_AND_MERGE cases 1-20).
 
 Every case passes the color (BGR) input and captures uint8 windows; all must match
@@ -14,7 +14,7 @@ import math
 import numpy as np
 import pytest
 
-from dip_algo import color_split_and_merge as csm
+from dip_algo.color import color_split_and_merge as csm
 
 from ._golden import check_outputs, golden_params, load_inputs
 

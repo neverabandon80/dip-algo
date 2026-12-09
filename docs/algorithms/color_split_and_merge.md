@@ -1,6 +1,6 @@
 # Color space planes
 
-`dip_algo.color_split_and_merge` · [All algorithms](../../README.md#algorithms)
+`dip_algo.color.color_split_and_merge` · [All algorithms](../../README.md#algorithms)
 
 Every function takes a BGR image and returns the planes of one color space, scaled to 8 bits.
 
@@ -29,7 +29,7 @@ Every function takes a BGR image and returns the planes of one color space, scal
 | `convert_rgb_data_to_sct_data` | Spherical coordinate transform. | COLOR_SPLIT_AND_MERGE:19 |
 | `convert_rgb_data_to_rby_data` | Red, blue, yellow planes of Ruta et al.. | COLOR_SPLIT_AND_MERGE:20 |
 
-A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.color_split_and_merge.<function>)`).
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.color.color_split_and_merge.<function>)`).
 
 ### Function notes
 
@@ -67,7 +67,7 @@ rounded; all clamped to [0, 255]. For R = G = 0: L = B, angle A = 0 (or
 
 ```python
 import cv2
-from dip_algo.color_split_and_merge import convert_rgb_data_to_lab_data
+from dip_algo.color.color_split_and_merge import convert_rgb_data_to_lab_data
 
 image = cv2.imread("input.png")  # BGR
 l, a, b = convert_rgb_data_to_lab_data(image)

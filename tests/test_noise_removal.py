@@ -1,4 +1,4 @@
-"""Golden tests of ``dip_algo.noise_removal`` (NOISE_REMOVAL cases 1-5 and 7-56).
+"""Golden tests of ``dip_algo.filtering.noise_removal`` (NOISE_REMOVAL cases 1-5 and 7-56).
 
 Cases 1-43 and 55-56 take the gray plane, cases 44-54 the BGR input, all with the
 driver's arguments. All outputs are uint8 and must match exactly (no TOLERANCES). Every
@@ -23,7 +23,7 @@ window sizes and iteration counts) are not compared, the interior is.
 import numpy as np
 import pytest
 
-from dip_algo import noise_removal as nr
+from dip_algo.filtering import noise_removal as nr
 
 from ._golden import golden_params, load_inputs, load_npy
 
