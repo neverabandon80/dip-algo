@@ -109,7 +109,7 @@ from typing import Literal
 import numpy as np
 from numba import njit
 
-from .._c import as_gray
+from .._c import as_gray, f2i32 as _f2i32, f2u8 as _f2u8, sat_uchar_i as _sat_i
 
 F32 = np.float32
 # AlgoSetting.h: VIDEO_WIDTH x VIDEO_HEIGHT, the size of the constructor's work buffers.
@@ -194,21 +194,6 @@ def _check_video_buffer(src: np.ndarray, what: str) -> None:
 
 # ------------------------------------------------------------------ C conversion helpers
 @njit(cache=True)
-def _f2i32(x):
-    """C ``(int)x`` for a float/double on x86-64 (32-bit ``cvtt``): truncation, NaN and
-    out-of-range values give ``INT_MIN``."""
-    if x > -2147483649.0 and x < 2147483648.0:
-        return np.int64(int(x))
-    return np.int64(-2147483648)
-
-
-@njit(cache=True)
-def _f2u8(x):
-    """C ``(unsigned char)x`` of a float/double (32-bit ``cvtt``, low byte)."""
-    return np.uint8(_f2i32(x) & 0xFF)
-
-
-@njit(cache=True)
 def _f2u32(x):
     """C ``(unsigned)x`` of a float/double (64-bit ``cvtt``, low 32 bits; NaN -> 0)."""
     if x >= -9223372036854775808.0 and x < 9223372036854775808.0:
@@ -222,16 +207,6 @@ def _sat_f(x):
     if _f2u32(x) <= 255:
         return _f2u8(x)
     return np.uint8(255) if x > 0 else np.uint8(0)
-
-
-@njit(cache=True)
-def _sat_i(v):
-    """``SAT_UCHAR(v)`` of an ``int``."""
-    if v < 0:
-        return np.uint8(0)
-    if v > 255:
-        return np.uint8(255)
-    return np.uint8(v)
 
 
 @njit(cache=True)
