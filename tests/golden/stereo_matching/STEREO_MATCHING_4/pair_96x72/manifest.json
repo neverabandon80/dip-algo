@@ -1,0 +1,35 @@
+{
+ "case": "STEREO_MATCHING:4",
+ "set": "synthetic",
+ "inputs_kind": "pair",
+ "inputs": {
+  "a": "pair_96x72_a-7eca10df.npy",
+  "b": "pair_96x72_b-792d7390.npy"
+ },
+ "derived_inputs": {
+  "_in_ref_gray": "pair_96x72_in_ref_gray-7eca10df.npy",
+  "_in_tar_gray": "pair_96x72_in_tar_gray-792d7390.npy"
+ },
+ "outputs": {
+  "internal:Disparity Map(Using SAD)": {
+   "file": "internal_Disparity_Map_Using_SAD_.npy",
+   "source": "internal",
+   "shape": [
+    72,
+    96
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Matched Image(Corresponding Point: White)": {
+   "file": "internal_Matched_Image_Corresponding_Point__White_.npy",
+   "source": "internal",
+   "shape": [
+    72,
+    96
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

@@ -1,0 +1,32 @@
+{
+ "COLOR_CONSTANCY_1": {
+  "cpp_median_ms": 8.026061,
+  "first_call_ms": 390.4350590892136,
+  "median_ms": 6.917449412867427,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.861873515896207,
+  "threads": 1,
+  "warmup": 2
+ },
+ "COLOR_CONSTANCY_2": {
+  "cpp_median_ms": 8.130363,
+  "first_call_ms": 382.8075942583382,
+  "median_ms": 6.862095091491938,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.8440084522046479,
+  "threads": 1,
+  "warmup": 2
+ },
+ "COLOR_CONSTANCY_3": {
+  "cpp_median_ms": 1.9857399999999998,
+  "first_call_ms": 378.9575221017003,
+  "median_ms": 0.9445964824408293,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.47568991028071617,
+  "threads": 1,
+  "warmup": 2
+ }
+}

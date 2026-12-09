@@ -1,0 +1,79 @@
+{
+ "case": "EDGE_DETECTION:41",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "odd_63x47_a-3848f612.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-3848f612.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-d0f19fc4.npy"
+ },
+ "outputs": {
+  "Integral_Channel_Features_Video(Gradient Histogram Bin1)": {
+   "file": "Integral_Channel_Features_Video_Gradient_Histogram_Bin1_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Integral_Channel_Features_Video(Gradient Histogram Bin2)": {
+   "file": "Integral_Channel_Features_Video_Gradient_Histogram_Bin2_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Integral_Channel_Features_Video(Gradient Histogram Bin3)": {
+   "file": "Integral_Channel_Features_Video_Gradient_Histogram_Bin3_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Integral_Channel_Features_Video(Gradient Histogram Bin4)": {
+   "file": "Integral_Channel_Features_Video_Gradient_Histogram_Bin4_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Integral_Channel_Features_Video(Gradient Histogram Bin5)": {
+   "file": "Integral_Channel_Features_Video_Gradient_Histogram_Bin5_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Integral_Channel_Features_Video(Gradient Histogram Bin6)": {
+   "file": "Integral_Channel_Features_Video_Gradient_Histogram_Bin6_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Integral_Channel_Features_Video(Gradient Magnitude)": {
+   "file": "Integral_Channel_Features_Video_Gradient_Magnitude_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

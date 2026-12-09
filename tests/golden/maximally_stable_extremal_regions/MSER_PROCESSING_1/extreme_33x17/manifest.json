@@ -1,0 +1,43 @@
+{
+ "case": "MSER_PROCESSING:1",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "extreme_33x17_a-2a487575.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-2a487575.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-56dafdcb.npy"
+ },
+ "outputs": {
+  "Extracted MSER Result Video": {
+   "file": "Extracted_MSER_Result_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "regions4": {
+   "file": "regions4.npy",
+   "source": "explicit",
+   "shape": [
+    18,
+    9
+   ],
+   "dtype": "float64"
+  },
+  "regions8": {
+   "file": "regions8.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    9
+   ],
+   "dtype": "float64"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

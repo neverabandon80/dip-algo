@@ -1,0 +1,32 @@
+{
+ "SALIENCY_DETECTION_1": {
+  "cpp_median_ms": 12.6692185,
+  "first_call_ms": 766.5057419799268,
+  "median_ms": 6.672050803899765,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.5266347568241692,
+  "threads": 1,
+  "warmup": 2
+ },
+ "SALIENCY_DETECTION_3": {
+  "cpp_median_ms": 31.360664,
+  "first_call_ms": 1473.419165238738,
+  "median_ms": 13.663234887644649,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.43568066312768916,
+  "threads": 1,
+  "warmup": 2
+ },
+ "SALIENCY_DETECTION_4": {
+  "cpp_median_ms": 29.015893,
+  "first_call_ms": 1212.1563008986413,
+  "median_ms": 12.035459512844682,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.4147885268547372,
+  "threads": 1,
+  "warmup": 2
+ }
+}

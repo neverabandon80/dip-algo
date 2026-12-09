@@ -1,0 +1,70 @@
+{
+ "case": "EDGE_DETECTION:26",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "odd_63x47_a-3848f612.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-3848f612.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-d0f19fc4.npy"
+ },
+ "outputs": {
+  "Thresholded_Haralick_Edge_Video(second derivative)": {
+   "file": "Thresholded_Haralick_Edge_Video_second_derivative_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Thresholded_MarrHildreth_Edge_Video_Using_Gaussian_Kernel(second derivative)": {
+   "file": "Thresholded_MarrHildreth_Edge_Video_Using_Gaussian_Kernel_second_derivative_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Thresholded_MarrHildreth_Edge_Video_Using_LoG_Kernel(second derivative)": {
+   "file": "Thresholded_MarrHildreth_Edge_Video_Using_LoG_Kernel_second_derivative_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Thresholded_Prewitt_Edge_Video(first derivative)": {
+   "file": "Thresholded_Prewitt_Edge_Video_first_derivative_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Thresholded_Roberts_Edge_Video(first derivative)": {
+   "file": "Thresholded_Roberts_Edge_Video_first_derivative_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Thresholded_Sobel_Edge_Video(first derivative)": {
+   "file": "Thresholded_Sobel_Edge_Video_first_derivative_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

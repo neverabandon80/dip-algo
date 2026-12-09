@@ -1,0 +1,12 @@
+{
+ "IMAGE_REPRESENTATION_23": {
+  "first_call_ms": 15.939378,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 10.194442500000001,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "case": "TEMPLATE_MATCHING:2",
+ "set": "synthetic",
+ "inputs_kind": "pair_color",
+ "inputs": {
+  "a": "pair_odd_65x49_a-3d4176df.npy",
+  "b": "pair_odd_65x49_b-45fd8c24.npy"
+ },
+ "derived_inputs": {
+  "_in_ref_gray": "pair_odd_65x49_in_ref_gray-af5e06e8.npy",
+  "_in_tar_gray": "pair_odd_65x49_in_tar_gray-25612c8f.npy"
+ },
+ "outputs": {
+  "match": {
+   "file": "match.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    3
+   ],
+   "dtype": "float32"
+  },
+  "match_crop": {
+   "file": "match_crop.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    3
+   ],
+   "dtype": "float32"
+  },
+  "internal:NGC Result": {
+   "file": "internal_NGC_Result.npy",
+   "source": "internal",
+   "shape": [
+    49,
+    65,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

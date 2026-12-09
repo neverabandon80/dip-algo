@@ -1,0 +1,12 @@
+{
+ "KLT_TRACKER_1": {
+  "first_call_ms": 134.308192,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair_color",
+  "median_ms": 68.937944,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

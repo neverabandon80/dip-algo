@@ -1,0 +1,36 @@
+{
+ "case": "NOISE_REMOVAL:44",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "extreme_33x17_a-6795252b.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-68a0374c.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-1383723e.npy"
+ },
+ "outputs": {
+  "Adaptive_Basic_Vector_Directional_Filtered_Video": {
+   "file": "Adaptive_Basic_Vector_Directional_Filtered_Video.npy",
+   "source": "cvShowImage",
+   "shape": [
+    17,
+    33,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "srand1:Gaussian_Noise_Added_Color_Video": {
+   "file": "srand1_Gaussian_Noise_Added_Color_Video.npy",
+   "source": "explicit",
+   "shape": [
+    17,
+    33,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

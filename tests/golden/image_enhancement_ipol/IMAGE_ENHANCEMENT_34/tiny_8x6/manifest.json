@@ -1,0 +1,52 @@
+{
+ "case": "IMAGE_ENHANCEMENT:34",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "tiny_8x6_a-617309bd.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "tiny_8x6_in_gray-617309bd.npy",
+  "_in_half_gray": "tiny_8x6_in_half_gray-9ee51a2a.npy"
+ },
+ "outputs": {
+  "Enhanced Dark Video(Using Poisson Equation)": {
+   "file": "Enhanced_Dark_Video_Using_Poisson_Equation_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  },
+  "Enhanced Global Video(Using Poisson Equation)": {
+   "file": "Enhanced_Global_Video_Using_Poisson_Equation_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  },
+  "Normalized Video(Using Poisson Equation)": {
+   "file": "Normalized_Video_Using_Poisson_Equation_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  },
+  "local:Enhanced Dark Video(Using Poisson Equation)": {
+   "file": "local_Enhanced_Dark_Video_Using_Poisson_Equation_.npy",
+   "source": "explicit",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

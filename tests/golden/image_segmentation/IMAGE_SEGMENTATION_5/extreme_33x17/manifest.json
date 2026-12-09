@@ -1,0 +1,36 @@
+{
+ "case": "IMAGE_SEGMENTATION:5",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "extreme_33x17_a-6795252b.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-68a0374c.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-1383723e.npy"
+ },
+ "outputs": {
+  "Half_Color_Segmented_Video(Using K-Means)": {
+   "file": "Half_Color_Segmented_Video_Using_K-Means_.npy",
+   "source": "cvShowImage",
+   "shape": [
+    8,
+    16,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "Half_Color_Video": {
+   "file": "Half_Color_Video.npy",
+   "source": "cvShowImage",
+   "shape": [
+    8,
+    16,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

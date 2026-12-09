@@ -1,0 +1,61 @@
+{
+ "case": "COLOR_SPLIT_AND_MERGE:1",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "odd_63x47_a-2bd25b09.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-671404bf.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-273ad309.npy"
+ },
+ "outputs": {
+  "Gray_Scale_Video[(R+G+B)/3]": {
+   "file": "Gray_Scale_Video__R_G_B__3_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Gray_Scale_Video[G]": {
+   "file": "Gray_Scale_Video_G_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Gray_Scale_Video[R*0.212671+G*0.715160+B*0.071169]": {
+   "file": "Gray_Scale_Video_R_0.212671_G_0.715160_B_0.071169_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Gray_Scale_Video[R*0.2999+G*0.587+B*0.114]": {
+   "file": "Gray_Scale_Video_R_0.2999_G_0.587_B_0.114_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Gray_Scale_Video[root(R^2+G^2+B^2)/root(3)]": {
+   "file": "Gray_Scale_Video_root_R_2_G_2_B_2__root_3__.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

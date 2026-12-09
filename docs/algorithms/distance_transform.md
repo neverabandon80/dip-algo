@@ -1,0 +1,73 @@
+# Distance transform
+
+`dip_algo.distance_transform` · [All algorithms](../../README.md#algorithms)
+
+Applies the lower-envelope distance transform of Felzenszwalb and Huttenlocher to the pixel values, takes the square root and stretches the result to 0..255. The original program feeds it a binary image.
+
+## Functions
+
+| Function | Description | Verified by case |
+|---|---|---|
+| `run_distance_transform_using_sampled_function` | `RunDistanceTransformUsingSampledFunction`: squared-distance transform of a sampled function. | DISTANCE_TRANSFORM:1 |
+
+A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.distance_transform.<function>)`).
+
+### Function notes
+
+**`run_distance_transform_using_sampled_function`**: The intensity values are the sampled function `f`; the result is
+`sqrt(min_q (f(q) + |p - q|^2))` computed with two separable 1D passes (with the
+original's column-indexing quirk, see the module docstring) and normalized to 0..255
+with the original's min/max search.
+
+## Example
+
+```python
+import cv2
+from dip_algo.distance_transform import run_distance_transform_using_sampled_function
+from dip_algo.image_binarization import run_fixed_thresholding
+
+image = cv2.imread("input.png", cv2.IMREAD_GRAYSCALE)
+binary = run_fixed_thresholding(image, 127)
+cv2.imwrite("result.png", run_distance_transform_using_sampled_function(binary))
+```
+
+## Parameters
+
+None: the functions take only images.
+
+## Details
+
+Size limits: the sampled-function work buffers are allocated for `VIDEO_WIDTH x
+VIDEO_HEIGHT` (720x480 pixels, 1D buffer of max(720, 480) entries), so larger inputs
+overflow them in the original and raise `ValueError` here.
+
+## Original behavior kept on purpose
+
+The port reproduces the original program, including behavior that may look like a mistake.
+
+* Sampled function: the "column" pass indexes the row-major buffer as `x*height + y`,
+  so it actually transforms `width` consecutive runs of `height` pixels of the flat
+  buffer (the image reinterpreted as a (width, height) array), not image columns.
+* Sampled function: the min/max search is `if (v >= max) max = v; else if (v < min)
+  min = v;` starting from `min = 100000, max = -100000`. A pixel that is a new
+  maximum is never considered for the minimum, so the minimum can be missed (it stays
+  100000 for a non-decreasing scan, e.g. a constant image). The normalization then uses
+  these values; out-of-range results go through `SAT_UCHAR`.
+
+## Verification and speed
+
+| Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
+|---|---|---:|---:|---:|---:|
+| DISTANCE_TRANSFORM:1 | 5/5 | 5.351 | 4.780 | 0.89 | 753 |
+
+(a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
+
+## References
+
+Cited in the comments of the original program:
+
+* "Distance Transforms of Sampled Functions" (http://cs.brown.edu/~pff/dt)
+
+## License
+
+This module contains code derived from other projects. See [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md).

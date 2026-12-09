@@ -1,0 +1,43 @@
+{
+ "case": "MORPHOLOGY_PROCESSING:60",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "extreme_33x17_a-2a487575.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-2a487575.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-56dafdcb.npy"
+ },
+ "outputs": {
+  "Binary_Video(Using Static Threshold)": {
+   "file": "Binary_Video_Using_Static_Threshold_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "Black_Top_Transformed_Video(Using Binary)": {
+   "file": "Black_Top_Transformed_Video_Using_Binary_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Binary_Closed_Video": {
+   "file": "internal_Binary_Closed_Video.npy",
+   "source": "internal",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

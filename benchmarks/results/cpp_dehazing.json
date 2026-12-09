@@ -1,0 +1,12 @@
+{
+ "DE_HAZING_1": {
+  "first_call_ms": 476.867008,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 446.4124755,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

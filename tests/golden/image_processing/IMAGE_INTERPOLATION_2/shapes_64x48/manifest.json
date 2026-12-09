@@ -1,0 +1,25 @@
+{
+ "case": "IMAGE_INTERPOLATION:2",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "shapes_64x48_a-8744b25f.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-8744b25f.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-18c713e2.npy"
+ },
+ "outputs": {
+  "Resized_Video(Using BiLinear Similar CV_INTER_LINEAR)": {
+   "file": "Resized_Video_Using_BiLinear_Similar_CV_INTER_LINEAR_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    24,
+    32
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

@@ -1,0 +1,62 @@
+{
+ "STEREO_MATCHING_1": {
+  "first_call_ms": 1492.734655,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair",
+  "median_ms": 1487.1566699999998,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "STEREO_MATCHING_2": {
+  "first_call_ms": 488.188175,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair",
+  "median_ms": 244.851327,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "STEREO_MATCHING_3": {
+  "first_call_ms": 105.579663,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair",
+  "median_ms": 104.05568149999999,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "STEREO_MATCHING_4": {
+  "first_call_ms": 104.937498,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair",
+  "median_ms": 103.6568565,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "STEREO_MATCHING_5": {
+  "first_call_ms": 103.428259,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair",
+  "median_ms": 101.50294650000001,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "STEREO_MATCHING_6": {
+  "first_call_ms": 117.477648,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair",
+  "median_ms": 115.7871815,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

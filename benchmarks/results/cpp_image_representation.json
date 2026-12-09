@@ -1,0 +1,42 @@
+{
+ "IMAGE_REPRESENTATION_10": {
+  "first_call_ms": 4.117589,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 0.580945,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_REPRESENTATION_11": {
+  "first_call_ms": 2.881688,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 0.6138725,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_REPRESENTATION_12": {
+  "first_call_ms": 2.428319,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 0.2388575,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_REPRESENTATION_13": {
+  "first_call_ms": 2.345482,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 0.26393500000000003,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

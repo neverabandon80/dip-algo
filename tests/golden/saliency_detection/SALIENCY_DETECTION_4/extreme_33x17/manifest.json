@@ -1,0 +1,25 @@
+{
+ "case": "SALIENCY_DETECTION:4",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "extreme_33x17_a-6795252b.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-68a0374c.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-1383723e.npy"
+ },
+ "outputs": {
+  "Saliency_Detected_Video(Using Frequency Domain Analysis)": {
+   "file": "Saliency_Detected_Video_Using_Frequency_Domain_Analysis_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

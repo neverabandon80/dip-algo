@@ -1,0 +1,182 @@
+{
+ "IMAGE_ENHANCEMENT_10": {
+  "cpp_median_ms": 0.692817,
+  "first_call_ms": 518.1436990387738,
+  "median_ms": 0.1812283881008625,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.26158190128253567,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_11": {
+  "cpp_median_ms": 0.285796,
+  "first_call_ms": 744.1288819536567,
+  "median_ms": 0.37657772190868855,
+  "n": 40,
+  "pass": true,
+  "ratio": 1.3176451801588844,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_12": {
+  "cpp_median_ms": 0.3071915,
+  "first_call_ms": 624.1781529970467,
+  "median_ms": 0.3711071331053972,
+  "n": 40,
+  "pass": true,
+  "ratio": 1.208064458506818,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_13": {
+  "cpp_median_ms": 1.416382,
+  "first_call_ms": 522.2905799746513,
+  "median_ms": 0.1805515494197607,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.12747376726035822,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_14": {
+  "cpp_median_ms": 2.287948,
+  "first_call_ms": 409.7278988920152,
+  "median_ms": 0.17801672220230103,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.07780627977659502,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_15": {
+  "cpp_median_ms": 5.669325499999999,
+  "first_call_ms": 410.75035417452455,
+  "median_ms": 0.16992143355309963,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.029972072260289105,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_16": {
+  "cpp_median_ms": 0.4305905,
+  "first_call_ms": 703.9643353782594,
+  "median_ms": 0.29172212816774845,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.6774931824268033,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_17": {
+  "cpp_median_ms": 0.3662485,
+  "first_call_ms": 687.9922859370708,
+  "median_ms": 0.30380510725080967,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.8295053966113436,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_18": {
+  "cpp_median_ms": 3.6539444999999997,
+  "first_call_ms": 748.1687618419528,
+  "median_ms": 1.5915513504296541,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.43557075112379356,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_19": {
+  "cpp_median_ms": 7.7882985,
+  "first_call_ms": 862.3040546663105,
+  "median_ms": 1.7970099579542875,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.23073203446866958,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_20": {
+  "cpp_median_ms": 0.1134095,
+  "first_call_ms": 0.03167986869812012,
+  "median_ms": 0.008936505764722824,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.07879856418309598,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_3": {
+  "cpp_median_ms": 0.287925,
+  "first_call_ms": 685.7339609414339,
+  "median_ms": 0.3764517605304718,
+  "n": 40,
+  "pass": true,
+  "ratio": 1.3074646540955868,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_31": {
+  "cpp_median_ms": 0.5070349999999999,
+  "first_call_ms": 498.18474194034934,
+  "median_ms": 0.17286697402596474,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.3409369649550125,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_4": {
+  "cpp_median_ms": 0.44948600000000005,
+  "first_call_ms": 618.7894358299673,
+  "median_ms": 0.2991710789501667,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.6655848657136522,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_5": {
+  "cpp_median_ms": 0.221991,
+  "first_call_ms": 512.9650812596083,
+  "median_ms": 0.4395069554448128,
+  "n": 40,
+  "pass": false,
+  "ratio": 1.9798413243996955,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_7": {
+  "cpp_median_ms": 0.49018799999999996,
+  "first_call_ms": 599.6340038254857,
+  "median_ms": 0.30480162240564823,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.6218055570631028,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_8": {
+  "cpp_median_ms": 0.26949500000000004,
+  "first_call_ms": 617.0016690157354,
+  "median_ms": 0.2984150778502226,
+  "n": 40,
+  "pass": true,
+  "ratio": 1.1073121128415093,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_ENHANCEMENT_9": {
+  "cpp_median_ms": 0.5628504999999999,
+  "first_call_ms": 327.0854689180851,
+  "median_ms": 0.1420034095644951,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.25229329913448617,
+  "threads": 1,
+  "warmup": 2
+ }
+}

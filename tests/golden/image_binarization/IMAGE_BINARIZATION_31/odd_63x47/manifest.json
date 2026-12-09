@@ -1,0 +1,25 @@
+{
+ "case": "IMAGE_BINARIZATION:31",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "odd_63x47_a-3848f612.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-3848f612.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-d0f19fc4.npy"
+ },
+ "outputs": {
+  "Local_Block_Mean_Thresholded_Video": {
+   "file": "Local_Block_Mean_Thresholded_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

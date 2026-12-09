@@ -1,0 +1,93 @@
+{
+ "case": "KLT_TRACKER:1",
+ "set": "design720",
+ "inputs_kind": "pair_color",
+ "inputs": {
+  "a": {
+   "gen": "design_pair",
+   "color": true,
+   "part": "a",
+   "sha1": "6c2a57a2ede199d7fdba07e44595301194f549a4"
+  },
+  "b": {
+   "gen": "design_pair",
+   "color": true,
+   "part": "b",
+   "sha1": "bdc33e56754cc521a3d06c1ef0f961fbc1ab54e8"
+  }
+ },
+ "derived_inputs": {
+  "_in_ref_gray": {
+   "gen": "design_pair",
+   "color": true,
+   "part": "_in_ref_gray",
+   "sha1": "e2e5582dcbe962a1d0f2ac30a2b929f911310e67"
+  },
+  "_in_tar_gray": {
+   "gen": "design_pair",
+   "color": true,
+   "part": "_in_tar_gray",
+   "sha1": "7d052fd9bbf5154f037fc897c3cb5ffa2a3f5582"
+  }
+ },
+ "outputs": {
+  "val1": {
+   "file": "val1.npy",
+   "source": "explicit",
+   "shape": [
+    100,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "val2": {
+   "file": "val2.npy",
+   "source": "explicit",
+   "shape": [
+    100,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "xy1": {
+   "file": "xy1.npy",
+   "source": "explicit",
+   "shape": [
+    100,
+    2
+   ],
+   "dtype": "float32"
+  },
+  "xy2": {
+   "file": "xy2.npy",
+   "source": "explicit",
+   "shape": [
+    100,
+    2
+   ],
+   "dtype": "float32"
+  },
+  "internal:..\\TestImage\\KLTTracker\\feat1.bmp": {
+   "file": "internal_.._TestImage_KLTTracker_feat1.bmp.npy.gz",
+   "source": "internal",
+   "shape": [
+    480,
+    720,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "internal:..\\TestImage\\KLTTracker\\feat2.bmp": {
+   "file": "internal_.._TestImage_KLTTracker_feat2.bmp.npy.gz",
+   "source": "internal",
+   "shape": [
+    480,
+    720,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

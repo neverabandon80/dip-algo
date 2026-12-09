@@ -1,0 +1,89 @@
+{
+ "case": "IMAGE_REPRESENTATION:24",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "extreme_33x17_a-2a487575.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-2a487575.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-56dafdcb.npy",
+  "_in_reduced_gray": "extreme_33x17_in_reduced_gray-56dafdcb.npy"
+ },
+ "outputs": {
+  "internal:DCT Convolution Image": {
+   "file": "internal_DCT_Convolution_Image.npy",
+   "source": "internal",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "internal:DFT Convolution Image": {
+   "file": "internal_DFT_Convolution_Image.npy",
+   "source": "internal",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Lindeberg_Smoothing: Direct Image": {
+   "file": "internal_Lindeberg_Smoothing__Direct_Image.npy",
+   "source": "internal",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Lindeberg_Smoothing: Iterated Image": {
+   "file": "internal_Lindeberg_Smoothing__Iterated_Image.npy",
+   "source": "internal",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Lindeberg_Smoothing:Temporary Image": {
+   "file": "internal_Lindeberg_Smoothing_Temporary_Image.npy",
+   "source": "internal",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Sampled_Kernel: Direct Image": {
+   "file": "internal_Sampled_Kernel__Direct_Image.npy",
+   "source": "internal",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Sampled_Kernel: Iterated Image": {
+   "file": "internal_Sampled_Kernel__Iterated_Image.npy",
+   "source": "internal",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Sampled_Kernel:Temporary Image": {
+   "file": "internal_Sampled_Kernel_Temporary_Image.npy",
+   "source": "internal",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

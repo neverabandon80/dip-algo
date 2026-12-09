@@ -1,0 +1,25 @@
+{
+ "case": "NOISE_REMOVAL:24",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "odd_63x47_a-3848f612.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-3848f612.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-d0f19fc4.npy"
+ },
+ "outputs": {
+  "Extended_Hybrid_Median_Filtered_Video": {
+   "file": "Extended_Hybrid_Median_Filtered_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

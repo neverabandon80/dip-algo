@@ -1,0 +1,43 @@
+{
+ "case": "IMAGE_EFFECT:11",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "tiny_8x6_a-617309bd.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "tiny_8x6_in_gray-617309bd.npy",
+  "_in_half_gray": "tiny_8x6_in_half_gray-9ee51a2a.npy"
+ },
+ "outputs": {
+  "Jitter_Effect_Video": {
+   "file": "Jitter_Effect_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  },
+  "rand_after_call": {
+   "file": "rand_after_call.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "zero_padded:Jitter_Effect_Video": {
+   "file": "zero_padded_Jitter_Effect_Video.npy",
+   "source": "explicit",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

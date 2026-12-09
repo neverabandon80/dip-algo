@@ -1,0 +1,43 @@
+{
+ "case": "COLOR_SPLIT_AND_MERGE:20",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "extreme_33x17_a-6795252b.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-68a0374c.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-1383723e.npy"
+ },
+ "outputs": {
+  "Blue_Channel_Video(Using Ruta`s formulation)": {
+   "file": "Blue_Channel_Video_Using_Ruta_s_formulation_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "Red_Channel_Video(Using Ruta`s formulation)": {
+   "file": "Red_Channel_Video_Using_Ruta_s_formulation_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "Yellow_Channel_Video(Using Ruta`s formulation)": {
+   "file": "Yellow_Channel_Video_Using_Ruta_s_formulation_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

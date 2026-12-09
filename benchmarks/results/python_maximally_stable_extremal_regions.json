@@ -1,0 +1,12 @@
+{
+ "MSER_PROCESSING_1": {
+  "cpp_median_ms": 56.8525405,
+  "first_call_ms": 1872.8744201362133,
+  "median_ms": 41.137473192065954,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.7235819689019165,
+  "threads": 1,
+  "warmup": 2
+ }
+}

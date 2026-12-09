@@ -1,0 +1,34 @@
+{
+ "case": "DISTANCE_TRANSFORM:1",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "extreme_33x17_a-2a487575.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-2a487575.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-56dafdcb.npy"
+ },
+ "outputs": {
+  "Transformed_Distance_Video(Using Sampled Function)": {
+   "file": "Transformed_Distance_Video_Using_Sampled_Function_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "binary_input": {
+   "file": "binary_input.npy",
+   "source": "explicit",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

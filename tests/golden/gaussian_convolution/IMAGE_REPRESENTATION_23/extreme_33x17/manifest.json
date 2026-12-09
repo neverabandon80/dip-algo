@@ -1,0 +1,89 @@
+{
+ "case": "IMAGE_REPRESENTATION:23",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "extreme_33x17_a-2a487575.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-2a487575.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-56dafdcb.npy",
+  "_in_reduced_gray": "extreme_33x17_in_reduced_gray-56dafdcb.npy"
+ },
+ "outputs": {
+  "Gaussian_Convolution_Video(Using Alvarez-Mazorra)": {
+   "file": "Gaussian_Convolution_Video_Using_Alvarez-Mazorra_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "Gaussian_Convolution_Video(Using Box)": {
+   "file": "Gaussian_Convolution_Video_Using_Box_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "Gaussian_Convolution_Video(Using Deriche)": {
+   "file": "Gaussian_Convolution_Video_Using_Deriche_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "Gaussian_Convolution_Video(Using Discrete-Cosine-Transform)": {
+   "file": "Gaussian_Convolution_Video_Using_Discrete-Cosine-Transform_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "Gaussian_Convolution_Video(Using Extended Box)": {
+   "file": "Gaussian_Convolution_Video_Using_Extended_Box_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "Gaussian_Convolution_Video(Using FIR)": {
+   "file": "Gaussian_Convolution_Video_Using_FIR_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "Gaussian_Convolution_Video(Using SSI)": {
+   "file": "Gaussian_Convolution_Video_Using_SSI_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  },
+  "Gaussian_Convolution_Video(Using Vliet-Young-Verbeek)": {
+   "file": "Gaussian_Convolution_Video_Using_Vliet-Young-Verbeek_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    8,
+    16
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

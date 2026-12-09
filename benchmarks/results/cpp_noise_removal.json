@@ -1,0 +1,552 @@
+{
+ "NOISE_REMOVAL_1": {
+  "first_call_ms": 2.672511,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 1.7983,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_10": {
+  "first_call_ms": 20.39307,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 19.951439,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_11": {
+  "first_call_ms": 39.182815,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 48.019098,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_12": {
+  "first_call_ms": 13.547206,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 13.2379,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_13": {
+  "first_call_ms": 4.91055,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 4.6155405,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_14": {
+  "first_call_ms": 20.739737,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 20.1568535,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_15": {
+  "first_call_ms": 85.197446,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 84.7073785,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_16": {
+  "first_call_ms": 147.356334,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 146.5550015,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_17": {
+  "first_call_ms": 12.669634,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 11.4544625,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_18": {
+  "first_call_ms": 13.21677,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 11.946509,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_19": {
+  "first_call_ms": 14.248704,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 14.716916000000001,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_2": {
+  "first_call_ms": 3.707041,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 2.8086135,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_20": {
+  "first_call_ms": 2.02747,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 1.7236894999999999,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_21": {
+  "first_call_ms": 32.641857,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 32.3394445,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_22": {
+  "first_call_ms": 39.781609,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 36.620020999999994,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_23": {
+  "first_call_ms": 45.388377,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 23.45288,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_24": {
+  "first_call_ms": 18.626975,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 18.228922,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_25": {
+  "first_call_ms": 17.320802,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 16.779422,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_26": {
+  "first_call_ms": 14.086857,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 13.241542,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_27": {
+  "first_call_ms": 37.209798,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 36.365464,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_28": {
+  "first_call_ms": 1.433404,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 1.097253,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_29": {
+  "first_call_ms": 3.160526,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 2.857787,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_3": {
+  "first_call_ms": 19.526079,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 18.750203999999997,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_30": {
+  "first_call_ms": 44.402389,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 43.2154115,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_31": {
+  "first_call_ms": 43.642451,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 41.5534885,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_32": {
+  "first_call_ms": 44.649888,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 42.198961999999995,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_33": {
+  "first_call_ms": 44.977599,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 42.272311,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_34": {
+  "first_call_ms": 41.856388,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 41.0189525,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_35": {
+  "first_call_ms": 6.076147,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 5.8033155,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_36": {
+  "first_call_ms": 12.833014,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 12.4260925,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_37": {
+  "first_call_ms": 11.809255,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 11.475352,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_38": {
+  "first_call_ms": 12.160119,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 11.8461295,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_39": {
+  "first_call_ms": 4.29257,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 3.987757,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_4": {
+  "first_call_ms": 17.997504,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 17.5592885,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_40": {
+  "first_call_ms": 4.270798,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 3.919798,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_41": {
+  "first_call_ms": 4.385575,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 3.9356885,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_42": {
+  "first_call_ms": 15.697478,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 15.408431,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_43": {
+  "first_call_ms": 4.516333,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 4.1781025,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_44": {
+  "first_call_ms": 232.955415,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 217.46450299999998,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_45": {
+  "first_call_ms": 246.341297,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 245.523102,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_46": {
+  "first_call_ms": 212.967824,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 211.486474,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_47": {
+  "first_call_ms": 56.971494,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 55.854654,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_48": {
+  "first_call_ms": 239.938002,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 236.969521,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_49": {
+  "first_call_ms": 72.541823,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 71.6567365,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_5": {
+  "first_call_ms": 15.293824,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 14.9284715,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_50": {
+  "first_call_ms": 60.140486,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 56.883177,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_51": {
+  "first_call_ms": 193.259722,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 192.29058750000002,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_52": {
+  "first_call_ms": 96.358007,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 95.27652900000001,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_53": {
+  "first_call_ms": 214.876943,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 213.410822,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_54": {
+  "first_call_ms": 189.589674,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 188.61067,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_55": {
+  "first_call_ms": 10.398984,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 10.201975999999998,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_56": {
+  "first_call_ms": 5.585348,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 5.166745499999999,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_7": {
+  "first_call_ms": 1.877015,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 1.596759,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_8": {
+  "first_call_ms": 16.014829,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 15.4125985,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "NOISE_REMOVAL_9": {
+  "first_call_ms": 3.419215,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 3.0042145,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

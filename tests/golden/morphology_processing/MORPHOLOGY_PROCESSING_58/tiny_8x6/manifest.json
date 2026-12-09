@@ -1,0 +1,34 @@
+{
+ "case": "MORPHOLOGY_PROCESSING:58",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "tiny_8x6_a-617309bd.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "tiny_8x6_in_gray-617309bd.npy",
+  "_in_half_gray": "tiny_8x6_in_half_gray-9ee51a2a.npy"
+ },
+ "outputs": {
+  "Black_Top_Transformed_Video(Using Gray)": {
+   "file": "Black_Top_Transformed_Video_Using_Gray_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Gray_Closed_Video": {
+   "file": "internal_Gray_Closed_Video.npy",
+   "source": "internal",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

@@ -1,0 +1,22 @@
+{
+ "TEMPLATE_MATCHING_1": {
+  "first_call_ms": 12993.036703,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair_color",
+  "median_ms": 0.512926,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "TEMPLATE_MATCHING_2": {
+  "first_call_ms": 6958.856493,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair_color",
+  "median_ms": 0.2475995,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

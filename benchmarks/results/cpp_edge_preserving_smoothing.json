@@ -1,0 +1,42 @@
+{
+ "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_2": {
+  "first_call_ms": 9.26585,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 8.977634,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_4": {
+  "first_call_ms": 74.841812,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 71.70214,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_5": {
+  "first_call_ms": 46.489482,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 45.590965499999996,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ },
+ "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_6": {
+  "first_call_ms": 145.53115,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 145.302456,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

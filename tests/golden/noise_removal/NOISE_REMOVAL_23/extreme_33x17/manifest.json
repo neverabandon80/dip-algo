@@ -1,0 +1,36 @@
+{
+ "case": "NOISE_REMOVAL:23",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "extreme_33x17_a-2a487575.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-2a487575.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-56dafdcb.npy"
+ },
+ "outputs": {
+  "SUSAN_Filtered_Video(Smallest Univalue Segment Assimilating Nucleus)": {
+   "file": "SUSAN_Filtered_Video_Smallest_Univalue_Segment_Assimilating_Nucleus_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "zero_heap:SUSAN_Filtered_Video(Smallest Univalue Segment Assimilating Nucleus)": {
+   "file": "zero_heap_SUSAN_Filtered_Video_Smallest_Univalue_Segment_Assimilating_Nucleus_.npy",
+   "source": "explicit",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {
+  "zero_heap_ok": 1
+ }
+}

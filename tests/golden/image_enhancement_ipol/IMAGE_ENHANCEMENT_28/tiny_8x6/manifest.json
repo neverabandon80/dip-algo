@@ -1,0 +1,36 @@
+{
+ "case": "IMAGE_ENHANCEMENT:28",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "tiny_8x6_a-e778a86e.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "tiny_8x6_in_gray-ad7f5539.npy",
+  "_in_half_gray": "tiny_8x6_in_half_gray-08c5d3d8.npy"
+ },
+ "outputs": {
+  "Color_Balanced_Video(Using Simplest Color Balance)": {
+   "file": "Color_Balanced_Video_Using_Simplest_Color_Balance_.npy",
+   "source": "cvShowImage",
+   "shape": [
+    6,
+    8,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "Color_Enhanced_Video(Using Screened Poisson Equation)": {
+   "file": "Color_Enhanced_Video_Using_Screened_Poisson_Equation_.npy",
+   "source": "cvShowImage",
+   "shape": [
+    6,
+    8,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

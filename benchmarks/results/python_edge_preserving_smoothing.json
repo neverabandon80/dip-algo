@@ -1,0 +1,42 @@
+{
+ "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_2": {
+  "cpp_median_ms": 8.977634,
+  "first_call_ms": 603.1665038317442,
+  "median_ms": 12.127259047701955,
+  "n": 40,
+  "pass": true,
+  "ratio": 1.3508301906384192,
+  "threads": 1,
+  "warmup": 2
+ },
+ "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_4": {
+  "cpp_median_ms": 71.70214,
+  "first_call_ms": 563.2073767483234,
+  "median_ms": 16.905343858525157,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.23577181738962263,
+  "threads": 1,
+  "warmup": 2
+ },
+ "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_5": {
+  "cpp_median_ms": 45.590965499999996,
+  "first_call_ms": 561.3067247904837,
+  "median_ms": 34.45723024196923,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.7557907551216311,
+  "threads": 1,
+  "warmup": 2
+ },
+ "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_6": {
+  "cpp_median_ms": 145.302456,
+  "first_call_ms": 513.8651821762323,
+  "median_ms": 127.73230322636664,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.8790787626216492,
+  "threads": 1,
+  "warmup": 2
+ }
+}

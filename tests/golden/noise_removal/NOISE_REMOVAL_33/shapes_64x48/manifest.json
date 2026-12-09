@@ -1,0 +1,25 @@
+{
+ "case": "NOISE_REMOVAL:33",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "shapes_64x48_a-8744b25f.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-8744b25f.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-18c713e2.npy"
+ },
+ "outputs": {
+  "MidPoint_Filtered_Video": {
+   "file": "MidPoint_Filtered_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

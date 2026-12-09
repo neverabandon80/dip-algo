@@ -1,0 +1,43 @@
+{
+ "case": "COLOR_SPLIT_AND_MERGE:3",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "odd_63x47_a-2bd25b09.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-671404bf.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-273ad309.npy"
+ },
+ "outputs": {
+  "C_Channel_Video(Cyan)": {
+   "file": "C_Channel_Video_Cyan_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "M_Channel_Video(Magenta)": {
+   "file": "M_Channel_Video_Magenta_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "Y_Channel_Video(Yellow)": {
+   "file": "Y_Channel_Video_Yellow_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

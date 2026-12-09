@@ -1,0 +1,26 @@
+{
+ "case": "IMAGE_ENHANCEMENT:6",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "extreme_33x17_a-6795252b.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-68a0374c.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-1383723e.npy"
+ },
+ "outputs": {
+  "Multi-Scale Retinex Color Restored Video": {
+   "file": "Multi-Scale_Retinex_Color_Restored_Video.npy",
+   "source": "cvShowImage",
+   "shape": [
+    17,
+    33,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

@@ -1,0 +1,34 @@
+{
+ "case": "MORPHOLOGY_PROCESSING:57",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "odd_63x47_a-3848f612.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-3848f612.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-d0f19fc4.npy"
+ },
+ "outputs": {
+  "White_Top_Transformed_Video(Using Gray)": {
+   "file": "White_Top_Transformed_Video_Using_Gray_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Gray_Opened_Video": {
+   "file": "internal_Gray_Opened_Video.npy",
+   "source": "internal",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

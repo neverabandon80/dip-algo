@@ -1,0 +1,43 @@
+{
+ "case": "COLOR_SPLIT_AND_MERGE:11",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "shapes_64x48_a-f7470b35.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-ab513efc.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-7b0858f6.npy"
+ },
+ "outputs": {
+  "L_Channel_Video(CIE Space)": {
+   "file": "L_Channel_Video_CIE_Space_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  },
+  "U_Channel_Video(CIE Space)": {
+   "file": "U_Channel_Video_CIE_Space_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  },
+  "V_Channel_Video(CIE Space)": {
+   "file": "V_Channel_Video_CIE_Space_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

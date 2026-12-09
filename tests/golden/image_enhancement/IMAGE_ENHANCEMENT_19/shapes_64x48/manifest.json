@@ -1,0 +1,26 @@
+{
+ "case": "IMAGE_ENHANCEMENT:19",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "shapes_64x48_a-f7470b35.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-ab513efc.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-7b0858f6.npy"
+ },
+ "outputs": {
+  "Lighting Compensated Video(Phil Chen`s Adaptive method)": {
+   "file": "Lighting_Compensated_Video_Phil_Chen_s_Adaptive_method_.npy",
+   "source": "cvShowImage",
+   "shape": [
+    48,
+    64,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

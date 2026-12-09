@@ -1,0 +1,71 @@
+{
+ "case": "CORNER_DETECTION:3",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "odd_63x47_a-2bd25b09.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-671404bf.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-273ad309.npy"
+ },
+ "outputs": {
+  "OAST9_16_Corner_Result": {
+   "file": "OAST9_16_Corner_Result.npy",
+   "source": "cvShowImage",
+   "shape": [
+    47,
+    63,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "oast_corners_all": {
+   "file": "oast_corners_all.npy",
+   "source": "explicit",
+   "shape": [
+    36,
+    2
+   ],
+   "dtype": "int32"
+  },
+  "oast_corners_nms": {
+   "file": "oast_corners_nms.npy",
+   "source": "explicit",
+   "shape": [
+    16,
+    2
+   ],
+   "dtype": "int32"
+  },
+  "oast_num_all": {
+   "file": "oast_num_all.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "oast_num_nms": {
+   "file": "oast_num_nms.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "oast_scores": {
+   "file": "oast_scores.npy",
+   "source": "explicit",
+   "shape": [
+    36,
+    1
+   ],
+   "dtype": "int32"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

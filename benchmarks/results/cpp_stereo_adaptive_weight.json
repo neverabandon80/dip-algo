@@ -1,0 +1,12 @@
+{
+ "STEREO_MATCHING_7": {
+  "first_call_ms": 9318.550701,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair",
+  "median_ms": 9406.7649465,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

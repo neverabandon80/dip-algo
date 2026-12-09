@@ -1,0 +1,26 @@
+{
+ "case": "NOISE_REMOVAL:54",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "shapes_64x48_a-f7470b35.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-ab513efc.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-7b0858f6.npy"
+ },
+ "outputs": {
+  "Adaptive_Sigma_Basic_Vector_Directional_Filtered_Video(Based On Rank)": {
+   "file": "Adaptive_Sigma_Basic_Vector_Directional_Filtered_Video_Based_On_Rank_.npy",
+   "source": "cvShowImage",
+   "shape": [
+    48,
+    64,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

@@ -1,0 +1,73 @@
+{
+ "case": "STEREO_MATCHING:2",
+ "set": "design720",
+ "inputs_kind": "pair",
+ "inputs": {
+  "a": {
+   "gen": "design_pair",
+   "color": false,
+   "part": "a",
+   "sha1": "62757f20b4c7f0ef6d221c27b7d80794e0768a60"
+  },
+  "b": {
+   "gen": "design_pair",
+   "color": false,
+   "part": "b",
+   "sha1": "9970ff6ccd13c4939a787723a210d1b262a7d81d"
+  }
+ },
+ "derived_inputs": {
+  "_in_ref_gray": {
+   "gen": "design_pair",
+   "color": false,
+   "part": "_in_ref_gray",
+   "sha1": "62757f20b4c7f0ef6d221c27b7d80794e0768a60"
+  },
+  "_in_tar_gray": {
+   "gen": "design_pair",
+   "color": false,
+   "part": "_in_tar_gray",
+   "sha1": "9970ff6ccd13c4939a787723a210d1b262a7d81d"
+  }
+ },
+ "outputs": {
+  "zero_init:Disparity Map(Using NCC)": {
+   "file": "zero_init_Disparity_Map_Using_NCC_.npy.gz",
+   "source": "explicit",
+   "shape": [
+    480,
+    720
+   ],
+   "dtype": "uint8"
+  },
+  "zero_init:Matched Image(Corresponding Point: White)": {
+   "file": "zero_init_Matched_Image_Corresponding_Point__White_.npy.gz",
+   "source": "explicit",
+   "shape": [
+    480,
+    720
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Disparity Map(Using NCC)": {
+   "file": "internal_Disparity_Map_Using_NCC_.npy.gz",
+   "source": "internal",
+   "shape": [
+    480,
+    720
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Matched Image(Corresponding Point: White)": {
+   "file": "internal_Matched_Image_Corresponding_Point__White_.npy.gz",
+   "source": "internal",
+   "shape": [
+    480,
+    720
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

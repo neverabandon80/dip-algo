@@ -1,0 +1,53 @@
+{
+ "case": "IMAGE_LABELING:2",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "extreme_33x17_a-6795252b.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-68a0374c.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-1383723e.npy"
+ },
+ "outputs": {
+  "4_Way_Labeling_Bounding_Box": {
+   "file": "4_Way_Labeling_Bounding_Box.npy",
+   "source": "cvShowImage",
+   "shape": [
+    17,
+    33,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "Fixed_Threshold_Binary_Video": {
+   "file": "Fixed_Threshold_Binary_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "blobs": {
+   "file": "blobs.npy",
+   "source": "explicit",
+   "shape": [
+    500,
+    10
+   ],
+   "dtype": "int32"
+  },
+  "return": {
+   "file": "return.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

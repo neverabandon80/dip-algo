@@ -1,0 +1,52 @@
+{
+ "case": "IMAGE_REPRESENTATION:2",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "extreme_33x17_a-2a487575.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-2a487575.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-56dafdcb.npy"
+ },
+ "outputs": {
+  "Extended_Center_Symmetric_LBP_Video": {
+   "file": "Extended_Center_Symmetric_LBP_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "Extended_LBP_Video": {
+   "file": "Extended_LBP_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "Original_LBP_Video": {
+   "file": "Original_LBP_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "Second_Order_Center_Symmetric_LDP_Video": {
+   "file": "Second_Order_Center_Symmetric_LDP_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

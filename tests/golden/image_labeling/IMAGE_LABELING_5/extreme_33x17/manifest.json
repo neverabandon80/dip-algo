@@ -1,0 +1,81 @@
+{
+ "case": "IMAGE_LABELING:5",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "extreme_33x17_a-6795252b.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-68a0374c.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-1383723e.npy"
+ },
+ "outputs": {
+  "1.Blob_Analysis(Scaled)- 1.Ellipse Feature: O(Orientation), A(Aspect Ratio), E(Eccentricity), L(Major Axis), S(Minor Axis), 2.Basic Feature: D(Equivalent Diameter), E(Ellipticity), T(Triangularity), R(Real Area), S(Size), C(Compactness), A(Aspect Ratio)": {
+   "file": "1.Blob_Analysis_Scaled_-_1.Ellipse_Feature__O_Orientation___A_Aspect_Ratio___E_Eccentricity___L_Major_Axis___S_Minor_Axi-5160bf6ccce5ce89.npy",
+   "source": "cvShowImage",
+   "shape": [
+    17,
+    33,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "2.Blob_Analysis(Scaled)- 1.Hu Moment: P1(Phi1), P2(Phi2), P3(Phi3), P4(Phi4), P5(Phi5), P6(Phi6), P7(Phi7), 2.Flusser Affine Moment: I1, I2, I3, I4": {
+   "file": "2.Blob_Analysis_Scaled_-_1.Hu_Moment__P1_Phi1___P2_Phi2___P3_Phi3___P4_Phi4___P5_Phi5___P6_Phi6___P7_Phi7___2.Flusser_Affine_Moment__I1__I2__I3__I4.npy",
+   "source": "cvShowImage",
+   "shape": [
+    17,
+    33,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "Fixed_Threshold_Binary_Video": {
+   "file": "Fixed_Threshold_Binary_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "blob_doubles": {
+   "file": "blob_doubles.npy",
+   "source": "explicit",
+   "shape": [
+    500,
+    2
+   ],
+   "dtype": "float64"
+  },
+  "blob_floats": {
+   "file": "blob_floats.npy",
+   "source": "explicit",
+   "shape": [
+    500,
+    41
+   ],
+   "dtype": "float32"
+  },
+  "blob_ints": {
+   "file": "blob_ints.npy",
+   "source": "explicit",
+   "shape": [
+    500,
+    12
+   ],
+   "dtype": "int32"
+  },
+  "labels": {
+   "file": "labels.npy",
+   "source": "explicit",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "int32"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

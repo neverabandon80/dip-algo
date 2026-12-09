@@ -1,0 +1,32 @@
+{
+ "IMAGE_SHARPENING_1": {
+  "cpp_median_ms": 2.4490689999999997,
+  "first_call_ms": 227.91814804077148,
+  "median_ms": 1.7927479930222034,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.7320120392778658,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_SHARPENING_2": {
+  "cpp_median_ms": 3.2342455,
+  "first_call_ms": 231.66096257045865,
+  "median_ms": 2.013616031035781,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.622592203045743,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_SHARPENING_3": {
+  "cpp_median_ms": 2.710253,
+  "first_call_ms": 227.4099667556584,
+  "median_ms": 2.1593724377453327,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.7967420155038415,
+  "threads": 1,
+  "warmup": 2
+ }
+}

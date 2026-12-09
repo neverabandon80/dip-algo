@@ -1,0 +1,12 @@
+{
+ "HOG_EXTRACTION_1": {
+  "first_call_ms": 27.906024,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair",
+  "median_ms": 13.0101835,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

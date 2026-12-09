@@ -1,0 +1,44 @@
+{
+ "case": "STEREO_MATCHING:7",
+ "set": "synthetic",
+ "inputs_kind": "pair",
+ "inputs": {
+  "a": "pair_odd_65x49_a-48b10b23.npy",
+  "b": "pair_odd_65x49_b-0d705014.npy"
+ },
+ "derived_inputs": {
+  "_in_ref_gray": "pair_odd_65x49_in_ref_gray-48b10b23.npy",
+  "_in_tar_gray": "pair_odd_65x49_in_tar_gray-0d705014.npy"
+ },
+ "outputs": {
+  "internal:Disparity Map": {
+   "file": "internal_Disparity_Map.npy",
+   "source": "internal",
+   "shape": [
+    49,
+    65
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Filled Occlusion Map": {
+   "file": "internal_Filled_Occlusion_Map.npy",
+   "source": "internal",
+   "shape": [
+    49,
+    65
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Occlusion Map": {
+   "file": "internal_Occlusion_Map.npy",
+   "source": "internal",
+   "shape": [
+    49,
+    65
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

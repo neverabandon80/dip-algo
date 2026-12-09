@@ -1,0 +1,22 @@
+{
+ "TEMPLATE_MATCHING_1": {
+  "cpp_median_ms": 0.512926,
+  "first_call_ms": 322.84141704440117,
+  "median_ms": 0.5312860012054443,
+  "n": 40,
+  "pass": true,
+  "ratio": 1.0357946393932933,
+  "threads": 1,
+  "warmup": 2
+ },
+ "TEMPLATE_MATCHING_2": {
+  "cpp_median_ms": 0.2475995,
+  "first_call_ms": 267.9586410522461,
+  "median_ms": 0.272165983915329,
+  "n": 40,
+  "pass": true,
+  "ratio": 1.0992186329751432,
+  "threads": 1,
+  "warmup": 2
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "case": "IMAGE_QUALITY_ASSESSMENT:6",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "shapes_64x48_a-f7470b35.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-ab513efc.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-7b0858f6.npy",
+  "_in_reduced_gray": "shapes_64x48_in_reduced_gray-99097fad.npy"
+ },
+ "outputs": {
+  "Half Size Distorted Video(Add Gaussian Blur)": {
+   "file": "Half_Size_Distorted_Video_Add_Gaussian_Blur_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    24,
+    32
+   ],
+   "dtype": "uint8"
+  },
+  "score": {
+   "file": "score.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "float32"
+  },
+  "zero_heap:edge_dist": {
+   "file": "zero_heap_edge_dist.npy",
+   "source": "explicit",
+   "shape": [
+    24,
+    32
+   ],
+   "dtype": "uint8"
+  },
+  "zero_heap:edge_ref": {
+   "file": "zero_heap_edge_ref.npy",
+   "source": "explicit",
+   "shape": [
+    24,
+    32
+   ],
+   "dtype": "uint8"
+  },
+  "zero_heap:score": {
+   "file": "zero_heap_score.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "float32"
+  },
+  "zero_heap:score_full": {
+   "file": "zero_heap_score_full.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "float32"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

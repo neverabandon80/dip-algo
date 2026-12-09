@@ -1,0 +1,25 @@
+{
+ "case": "EDGE_DETECTION:8",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "color_64x48_a-a2cc8a80.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "color_64x48_in_gray-0fa9c8e8.npy",
+  "_in_half_gray": "color_64x48_in_half_gray-66089ea4.npy"
+ },
+ "outputs": {
+  "Prewitt_Edge_Video": {
+   "file": "Prewitt_Edge_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

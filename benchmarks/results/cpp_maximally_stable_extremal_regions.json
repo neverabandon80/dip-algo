@@ -1,0 +1,12 @@
+{
+ "MSER_PROCESSING_1": {
+  "first_call_ms": 116.200891,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 56.8525405,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

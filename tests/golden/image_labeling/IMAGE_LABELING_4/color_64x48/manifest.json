@@ -1,0 +1,87 @@
+{
+ "case": "IMAGE_LABELING:4",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "color_64x48_a-a2cc8a80.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "color_64x48_in_gray-0fa9c8e8.npy",
+  "_in_half_gray": "color_64x48_in_half_gray-66089ea4.npy"
+ },
+ "outputs": {
+  "Converted_Binary_From_Label_Video": {
+   "file": "Converted_Binary_From_Label_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  },
+  "Fixed_Threshold_Binary_Video": {
+   "file": "Fixed_Threshold_Binary_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  },
+  "blob_num": {
+   "file": "blob_num.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "labels": {
+   "file": "labels.npy",
+   "source": "explicit",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "int32"
+  },
+  "moments": {
+   "file": "moments.npy",
+   "source": "explicit",
+   "shape": [
+    6,
+    11
+   ],
+   "dtype": "float64"
+  }
+ },
+ "printf": [
+  "Blob Number: 6\n",
+  "Current Blob Number: 1\n",
+  "1.Hu's RST Invariant Moment: phi1 = 0.172371, phi2 = 0.00210524, phi3 = 0, phi4 = 0, phi5 = 0, phi6 = 0, phi7 = 0\n",
+  "2.Flusser's Affine Invariant Moment: I1 = 0.00690163, I2 = 0, I3 = 0, I4 = 0\n",
+  "\n",
+  "Current Blob Number: 2\n",
+  "1.Hu's RST Invariant Moment: phi1 = 0, phi2 = 0, phi3 = 0, phi4 = 0, phi5 = 0, phi6 = 0, phi7 = 0\n",
+  "2.Flusser's Affine Invariant Moment: I1 = 0, I2 = 0, I3 = 0, I4 = 0\n",
+  "\n",
+  "Current Blob Number: 3\n",
+  "1.Hu's RST Invariant Moment: phi1 = 0.125, phi2 = 0.015625, phi3 = 0, phi4 = 0, phi5 = 0, phi6 = 0, phi7 = 0\n",
+  "2.Flusser's Affine Invariant Moment: I1 = 0, I2 = 0, I3 = 0, I4 = 0\n",
+  "\n",
+  "Current Blob Number: 4\n",
+  "1.Hu's RST Invariant Moment: phi1 = 0.125, phi2 = 0.015625, phi3 = 0, phi4 = 0, phi5 = 0, phi6 = 0, phi7 = 0\n",
+  "2.Flusser's Affine Invariant Moment: I1 = 0, I2 = 0, I3 = 0, I4 = 0\n",
+  "\n",
+  "Current Blob Number: 5\n",
+  "1.Hu's RST Invariant Moment: phi1 = 0.492213, phi2 = 0.120434, phi3 = 0.0716603, phi4 = 0.0258401, phi5 = 0.000993033, phi6 = 0.00808773, phi7 = 0.000500296\n",
+  "2.Flusser's Affine Invariant Moment: I1 = 0.0304597, I2 = 5.30327e-07, I3 = -0.000554231, I4 = 0.000156937\n",
+  "\n",
+  "Current Blob Number: 6\n",
+  "1.Hu's RST Invariant Moment: phi1 = 0.25, phi2 = 0.0625, phi3 = 0, phi4 = 0, phi5 = 0, phi6 = 0, phi7 = 0\n",
+  "2.Flusser's Affine Invariant Moment: I1 = 0, I2 = 0, I3 = 0, I4 = 0\n",
+  "\n"
+ ],
+ "values": {}
+}

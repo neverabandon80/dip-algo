@@ -1,0 +1,59 @@
+{
+ "case": "DE_HAZING:1",
+ "set": "design720",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": {
+   "gen": "design_single",
+   "color": true,
+   "part": "a",
+   "sha1": "a323fdbdc1b0dd8aa1b53f432beb214838f5d188"
+  }
+ },
+ "derived_inputs": {
+  "_in_gray": {
+   "gen": "design_single",
+   "color": true,
+   "part": "_in_gray",
+   "sha1": "0f288da51915e22dd6bdcc59efb3dd822872f9f4"
+  },
+  "_in_half_gray": {
+   "gen": "design_single",
+   "color": true,
+   "part": "_in_half_gray",
+   "sha1": "2134b42f79b8eec20c75512c240bfa8f27794f3a"
+  }
+ },
+ "outputs": {
+  "Dehazed_Video": {
+   "file": "Dehazed_Video.npy.gz",
+   "source": "cvShowImage",
+   "shape": [
+    480,
+    720,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Dark Channel": {
+   "file": "internal_Dark_Channel.npy.gz",
+   "source": "internal",
+   "shape": [
+    480,
+    720
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Transmission": {
+   "file": "internal_Transmission.npy.gz",
+   "source": "internal",
+   "shape": [
+    480,
+    720
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

@@ -1,0 +1,153 @@
+{
+ "case": "IMAGE_LABELING:3",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "color_64x48_a-a2cc8a80.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "color_64x48_in_gray-0fa9c8e8.npy",
+  "_in_half_gray": "color_64x48_in_half_gray-66089ea4.npy"
+ },
+ "outputs": {
+  "Converted_Binary_From_Label_Video": {
+   "file": "Converted_Binary_From_Label_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  },
+  "Fixed_Threshold_Binary_Video": {
+   "file": "Fixed_Threshold_Binary_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  },
+  "blob_num": {
+   "file": "blob_num.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "features": {
+   "file": "features.npy",
+   "source": "explicit",
+   "shape": [
+    6,
+    13
+   ],
+   "dtype": "float64"
+  },
+  "labels": {
+   "file": "labels.npy",
+   "source": "explicit",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "int32"
+  }
+ },
+ "printf": [
+  "Blob Number: 6\n",
+  "Current Blob Number: 1\n",
+  "1.Pixel Count: 336\n",
+  "2.Area: 336.000000\n",
+  "3.Aspect Ratio: 1.312500\n",
+  "4.Centroid: (16.500000, 20.000000)\n",
+  "5.Triangularity: 0.745376\n",
+  "6.Ellipticity: 0.917547\n",
+  "7.Ellipse Features\n",
+  "  -> major axis length: 24.248711\n",
+  "  -> minor axis length: 18.475209\n",
+  "  -> aspect ratio: 1.312500\n",
+  "  -> eccentricity: 0.265423\n",
+  "  -> orientation: 0.000000\n",
+  "8.Equivalent Diameter: 20.683532\n",
+  "\n",
+  "Current Blob Number: 2\n",
+  "1.Pixel Count: 1\n",
+  "2.Area: 1.000000\n",
+  "3.Aspect Ratio: 1.000000\n",
+  "4.Centroid: (23.000000, 63.000000)\n",
+  "5.Triangularity: 0.000000\n",
+  "6.Ellipticity: 0.000000\n",
+  "7.Ellipse Features\n",
+  "  -> major axis length: 1.154701\n",
+  "  -> minor axis length: 1.154701\n",
+  "  -> aspect ratio: 1.000000\n",
+  "  -> eccentricity: 0.000000\n",
+  "  -> orientation: 0.000000\n",
+  "8.Equivalent Diameter: 1.128379\n",
+  "\n",
+  "Current Blob Number: 3\n",
+  "1.Pixel Count: 2\n",
+  "2.Area: 2.000000\n",
+  "3.Aspect Ratio: 0.500000\n",
+  "4.Centroid: (26.500000, 62.000000)\n",
+  "5.Triangularity: 0.000000\n",
+  "6.Ellipticity: 0.000000\n",
+  "7.Ellipse Features\n",
+  "  -> major axis length: 2.309401\n",
+  "  -> minor axis length: 1.154701\n",
+  "  -> aspect ratio: 2.000000\n",
+  "  -> eccentricity: 0.600000\n",
+  "  -> orientation: 0.000000\n",
+  "8.Equivalent Diameter: 1.595769\n",
+  "\n",
+  "Current Blob Number: 4\n",
+  "1.Pixel Count: 2\n",
+  "2.Area: 2.000000\n",
+  "3.Aspect Ratio: 2.000000\n",
+  "4.Centroid: (30.000000, 62.500000)\n",
+  "5.Triangularity: 0.000000\n",
+  "6.Ellipticity: 0.000000\n",
+  "7.Ellipse Features\n",
+  "  -> major axis length: 2.309401\n",
+  "  -> minor axis length: 1.154701\n",
+  "  -> aspect ratio: 2.000000\n",
+  "  -> eccentricity: 0.600000\n",
+  "  -> orientation: 0.000000\n",
+  "8.Equivalent Diameter: 1.595769\n",
+  "\n",
+  "Current Blob Number: 5\n",
+  "1.Pixel Count: 46\n",
+  "2.Area: 50.000000\n",
+  "3.Aspect Ratio: 0.562500\n",
+  "4.Centroid: (41.630435, 61.065217)\n",
+  "5.Triangularity: 0.303984\n",
+  "6.Ellipticity: 0.207900\n",
+  "7.Ellipse Features\n",
+  "  -> major axis length: 17.611844\n",
+  "  -> minor axis length: 7.399868\n",
+  "  -> aspect ratio: 2.380021\n",
+  "  -> eccentricity: 0.699903\n",
+  "  -> orientation: 1.350042\n",
+  "8.Equivalent Diameter: 7.653040\n",
+  "\n",
+  "Current Blob Number: 6\n",
+  "1.Pixel Count: 2\n",
+  "2.Area: 2.250000\n",
+  "3.Aspect Ratio: 1.000000\n",
+  "4.Centroid: (35.500000, 57.500000)\n",
+  "5.Triangularity: 0.000000\n",
+  "6.Ellipticity: 0.000000\n",
+  "7.Ellipse Features\n",
+  "  -> major axis length: 3.055050\n",
+  "  -> minor axis length: 1.154701\n",
+  "  -> aspect ratio: 2.645751\n",
+  "  -> eccentricity: 0.750000\n",
+  "  -> orientation: 0.785398\n",
+  "8.Equivalent Diameter: 1.595769\n",
+  "\n"
+ ],
+ "values": {}
+}

@@ -1,0 +1,25 @@
+{
+ "case": "IMAGE_REPRESENTATION:11",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "tiny_8x6_a-e778a86e.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "tiny_8x6_in_gray-ad7f5539.npy",
+  "_in_half_gray": "tiny_8x6_in_half_gray-08c5d3d8.npy"
+ },
+ "outputs": {
+  "values": {
+   "file": "values.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    3
+   ],
+   "dtype": "float64"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

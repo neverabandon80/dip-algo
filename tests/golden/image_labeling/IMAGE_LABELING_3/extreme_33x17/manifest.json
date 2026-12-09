@@ -1,0 +1,78 @@
+{
+ "case": "IMAGE_LABELING:3",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "extreme_33x17_a-2a487575.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-2a487575.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-56dafdcb.npy"
+ },
+ "outputs": {
+  "Converted_Binary_From_Label_Video": {
+   "file": "Converted_Binary_From_Label_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "Fixed_Threshold_Binary_Video": {
+   "file": "Fixed_Threshold_Binary_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "blob_num": {
+   "file": "blob_num.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "features": {
+   "file": "features.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    13
+   ],
+   "dtype": "float64"
+  },
+  "labels": {
+   "file": "labels.npy",
+   "source": "explicit",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "int32"
+  }
+ },
+ "printf": [
+  "Blob Number: 1\n",
+  "Current Blob Number: 1\n",
+  "1.Pixel Count: 276\n",
+  "2.Area: 276.000000\n",
+  "3.Aspect Ratio: 2.200000\n",
+  "4.Centroid: (8.956522, 14.442029)\n",
+  "5.Triangularity: 0.372452\n",
+  "6.Ellipticity: 0.254727\n",
+  "7.Ellipse Features\n",
+  "  -> major axis length: 40.198848\n",
+  "  -> minor axis length: 17.366398\n",
+  "  -> aspect ratio: 2.314749\n",
+  "  -> eccentricity: 0.685439\n",
+  "  -> orientation: -0.000940\n",
+  "8.Equivalent Diameter: 18.746043\n",
+  "\n"
+ ],
+ "values": {}
+}

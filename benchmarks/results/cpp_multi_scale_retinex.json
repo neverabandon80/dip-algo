@@ -1,0 +1,12 @@
+{
+ "IMAGE_ENHANCEMENT_6": {
+  "first_call_ms": 141.849141,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 136.8304525,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "case": "OPTICAL_FLOW:1",
+ "set": "synthetic",
+ "inputs_kind": "pair",
+ "inputs": {
+  "a": "pair_odd_65x49_a-48b10b23.npy",
+  "b": "pair_odd_65x49_b-0d705014.npy"
+ },
+ "derived_inputs": {
+  "_in_ref_gray": "pair_odd_65x49_in_ref_gray-48b10b23.npy",
+  "_in_tar_gray": "pair_odd_65x49_in_tar_gray-0d705014.npy"
+ },
+ "outputs": {
+  "U": {
+   "file": "U.npy",
+   "source": "explicit",
+   "shape": [
+    49,
+    65
+   ],
+   "dtype": "float64"
+  },
+  "V": {
+   "file": "V.npy",
+   "source": "explicit",
+   "shape": [
+    49,
+    65
+   ],
+   "dtype": "float64"
+  },
+  "internal:Horizontal Component Image": {
+   "file": "internal_Horizontal_Component_Image.npy",
+   "source": "internal",
+   "shape": [
+    49,
+    65
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Vertical Component Image": {
+   "file": "internal_Vertical_Component_Image.npy",
+   "source": "internal",
+   "shape": [
+    49,
+    65
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

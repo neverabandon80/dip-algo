@@ -1,0 +1,43 @@
+{
+ "case": "COLOR_SPLIT_AND_MERGE:19",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "tiny_8x6_a-e778a86e.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "tiny_8x6_in_gray-ad7f5539.npy",
+  "_in_half_gray": "tiny_8x6_in_half_gray-08c5d3d8.npy"
+ },
+ "outputs": {
+  "Angle_A_Channel_Video(Spherical Coordinate Transform)": {
+   "file": "Angle_A_Channel_Video_Spherical_Coordinate_Transform_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  },
+  "Angle_B_Channel_Video(Spherical Coordinate Transform)": {
+   "file": "Angle_B_Channel_Video_Spherical_Coordinate_Transform_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  },
+  "L_Channel_Video(Spherical Coordinate Transform)": {
+   "file": "L_Channel_Video_Spherical_Coordinate_Transform_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

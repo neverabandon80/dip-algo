@@ -1,0 +1,45 @@
+{
+ "case": "TEMPLATE_MATCHING:1",
+ "set": "synthetic",
+ "inputs_kind": "pair_color",
+ "inputs": {
+  "a": "pair_96x72_a-7bc46bf6.npy",
+  "b": "pair_96x72_b-89a8fcc2.npy"
+ },
+ "derived_inputs": {
+  "_in_ref_gray": "pair_96x72_in_ref_gray-8b05ea85.npy",
+  "_in_tar_gray": "pair_96x72_in_tar_gray-fa71b889.npy"
+ },
+ "outputs": {
+  "match": {
+   "file": "match.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    3
+   ],
+   "dtype": "float32"
+  },
+  "match_crop": {
+   "file": "match_crop.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    3
+   ],
+   "dtype": "float32"
+  },
+  "internal:NCC Result": {
+   "file": "internal_NCC_Result.npy",
+   "source": "internal",
+   "shape": [
+    72,
+    96,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

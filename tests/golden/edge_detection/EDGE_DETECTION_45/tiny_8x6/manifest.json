@@ -1,0 +1,34 @@
+{
+ "case": "EDGE_DETECTION:45",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "tiny_8x6_a-617309bd.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "tiny_8x6_in_gray-617309bd.npy",
+  "_in_half_gray": "tiny_8x6_in_half_gray-9ee51a2a.npy"
+ },
+ "outputs": {
+  "Pure_Sobel_Thresholded_Horizontal_Edge_Video(Enhance Horizontal Direction)": {
+   "file": "Pure_Sobel_Thresholded_Horizontal_Edge_Video_Enhance_Horizontal_Direction_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  },
+  "Sobel_Thresholded_Horizontal_Edge_Video": {
+   "file": "Sobel_Thresholded_Horizontal_Edge_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

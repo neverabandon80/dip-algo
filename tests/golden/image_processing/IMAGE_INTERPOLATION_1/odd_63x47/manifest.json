@@ -1,0 +1,25 @@
+{
+ "case": "IMAGE_INTERPOLATION:1",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "odd_63x47_a-3848f612.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-3848f612.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-d0f19fc4.npy"
+ },
+ "outputs": {
+  "internal:Resized_Video(Using Nearest Neighbor)": {
+   "file": "internal_Resized_Video_Using_Nearest_Neighbor_.npy",
+   "source": "internal",
+   "shape": [
+    94,
+    126
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

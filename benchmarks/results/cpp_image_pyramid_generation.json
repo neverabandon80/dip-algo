@@ -1,0 +1,12 @@
+{
+ "IMAGE_PYRAMID_GENERATION_1": {
+  "first_call_ms": 0.504866,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 0.1198415,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

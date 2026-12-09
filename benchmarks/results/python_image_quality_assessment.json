@@ -1,0 +1,72 @@
+{
+ "IMAGE_QUALITY_ASSESSMENT_1": {
+  "cpp_median_ms": 0.824005,
+  "first_call_ms": 629.6558827161789,
+  "median_ms": 0.5065340083092451,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.6147220081301025,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_QUALITY_ASSESSMENT_2": {
+  "cpp_median_ms": 0.753738,
+  "first_call_ms": 654.4771040789783,
+  "median_ms": 0.4350936505943537,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.5772478641044417,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_QUALITY_ASSESSMENT_3": {
+  "cpp_median_ms": 0.7846265,
+  "first_call_ms": 654.4842282310128,
+  "median_ms": 0.4431535489857197,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.5647955415547649,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_QUALITY_ASSESSMENT_4": {
+  "cpp_median_ms": 0.99526,
+  "first_call_ms": 768.3377610519528,
+  "median_ms": 0.719406409189105,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.7228326358831914,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_QUALITY_ASSESSMENT_5": {
+  "cpp_median_ms": 0.8136705,
+  "first_call_ms": 713.5278438217938,
+  "median_ms": 0.5265669897198677,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.6471501544173811,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_QUALITY_ASSESSMENT_6": {
+  "cpp_median_ms": 1.8904055,
+  "first_call_ms": 894.578283187002,
+  "median_ms": 1.3999445363879204,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.7405525091774862,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_QUALITY_ASSESSMENT_7": {
+  "cpp_median_ms": 0.952183,
+  "first_call_ms": 712.4904226511717,
+  "median_ms": 0.633633928373456,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.6654539393934317,
+  "threads": 1,
+  "warmup": 2
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "case": "MORPHOLOGY_PROCESSING:52",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "tiny_8x6_a-617309bd.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "tiny_8x6_in_gray-617309bd.npy",
+  "_in_half_gray": "tiny_8x6_in_half_gray-9ee51a2a.npy"
+ },
+ "outputs": {
+  "Morphology_1by5_Vertical_Eroded_Video(Using Binary)": {
+   "file": "Morphology_1by5_Vertical_Eroded_Video_Using_Binary_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    6,
+    8
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

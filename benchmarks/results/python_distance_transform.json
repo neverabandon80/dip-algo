@@ -1,0 +1,12 @@
+{
+ "DISTANCE_TRANSFORM_1": {
+  "cpp_median_ms": 5.3510895000000005,
+  "first_call_ms": 752.9266360215843,
+  "median_ms": 4.7796620056033134,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.8932128691929584,
+  "threads": 1,
+  "warmup": 2
+ }
+}

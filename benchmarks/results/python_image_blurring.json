@@ -1,0 +1,42 @@
+{
+ "IMAGE_BLURRING_1": {
+  "cpp_median_ms": 2.3338655,
+  "first_call_ms": 227.3536929860711,
+  "median_ms": 1.806318061426282,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.7739597939239781,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_BLURRING_2": {
+  "cpp_median_ms": 5.977472000000001,
+  "first_call_ms": 233.6415504105389,
+  "median_ms": 5.034069297835231,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.842173630898686,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_BLURRING_3": {
+  "cpp_median_ms": 2.318782,
+  "first_call_ms": 227.1960461512208,
+  "median_ms": 1.7436845228075981,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.7519829474299861,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_BLURRING_4": {
+  "cpp_median_ms": 0.32992,
+  "first_call_ms": 202.84786680713296,
+  "median_ms": 0.050700968131422997,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.1536765522897157,
+  "threads": 1,
+  "warmup": 2
+ }
+}

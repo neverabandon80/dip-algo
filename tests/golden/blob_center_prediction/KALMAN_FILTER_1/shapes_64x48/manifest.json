@@ -1,0 +1,92 @@
+{
+ "case": "KALMAN_FILTER:1",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "shapes_64x48_a-f7470b35.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-ab513efc.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-7b0858f6.npy"
+ },
+ "outputs": {
+  "predict_image_frame2": {
+   "file": "predict_image_frame2.npy",
+   "source": "explicit",
+   "shape": [
+    48,
+    64,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "predict_image_frame3": {
+   "file": "predict_image_frame3.npy",
+   "source": "explicit",
+   "shape": [
+    48,
+    64,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "predictions_frame1": {
+   "file": "predictions_frame1.npy",
+   "source": "explicit",
+   "shape": [
+    3,
+    5
+   ],
+   "dtype": "float64"
+  },
+  "predictions_frame2": {
+   "file": "predictions_frame2.npy",
+   "source": "explicit",
+   "shape": [
+    3,
+    5
+   ],
+   "dtype": "float64"
+  },
+  "predictions_frame3": {
+   "file": "predictions_frame3.npy",
+   "source": "explicit",
+   "shape": [
+    3,
+    5
+   ],
+   "dtype": "float64"
+  },
+  "internal:Fixed_Threshold_Binary_Video": {
+   "file": "internal_Fixed_Threshold_Binary_Video.npy",
+   "source": "internal",
+   "shape": [
+    48,
+    64
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Labeling_Bounding_Box_And_Center_Point": {
+   "file": "internal_Labeling_Bounding_Box_And_Center_Point.npy",
+   "source": "internal",
+   "shape": [
+    48,
+    64,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "internal:Simple_Kalman_Predict_Point": {
+   "file": "internal_Simple_Kalman_Predict_Point.npy",
+   "source": "internal",
+   "shape": [
+    48,
+    64,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

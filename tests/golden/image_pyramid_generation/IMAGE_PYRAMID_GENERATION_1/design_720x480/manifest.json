@@ -1,0 +1,67 @@
+{
+ "case": "IMAGE_PYRAMID_GENERATION:1",
+ "set": "design720",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": {
+   "gen": "design_single",
+   "color": false,
+   "part": "a",
+   "sha1": "f42f7a7a631db6df49862fade09720c985ced6f6"
+  }
+ },
+ "derived_inputs": {
+  "_in_gray": {
+   "gen": "design_single",
+   "color": false,
+   "part": "_in_gray",
+   "sha1": "f42f7a7a631db6df49862fade09720c985ced6f6"
+  },
+  "_in_half_gray": {
+   "gen": "design_single",
+   "color": false,
+   "part": "_in_half_gray",
+   "sha1": "3d9b5463418e500bee8d04ae242e40f28bcae85f"
+  }
+ },
+ "outputs": {
+  "Level_0_Pyramid_Video": {
+   "file": "Level_0_Pyramid_Video.npy.gz",
+   "source": "DisplayImage",
+   "shape": [
+    480,
+    720
+   ],
+   "dtype": "uint8"
+  },
+  "Level_1_Pyramid_Video": {
+   "file": "Level_1_Pyramid_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    240,
+    360
+   ],
+   "dtype": "uint8"
+  },
+  "Level_2_Pyramid_Video": {
+   "file": "Level_2_Pyramid_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    120,
+    180
+   ],
+   "dtype": "uint8"
+  },
+  "Level_3_Pyramid_Video": {
+   "file": "Level_3_Pyramid_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    60,
+    90
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

@@ -1,0 +1,26 @@
+{
+ "case": "COLOR_CONSTANCY:2",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "shapes_64x48_a-f7470b35.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-ab513efc.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-7b0858f6.npy"
+ },
+ "outputs": {
+  "internal:Color Constancy Video(Using Shades Of Gray)": {
+   "file": "internal_Color_Constancy_Video_Using_Shades_Of_Gray_.npy",
+   "source": "internal",
+   "shape": [
+    48,
+    64,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

@@ -1,0 +1,22 @@
+{
+ "IMAGE_QUALITY_ASSESSMENT_8": {
+  "cpp_median_ms": 38.180516,
+  "first_call_ms": 1545.642556156963,
+  "median_ms": 12.359502259641886,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.3237122897878564,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_QUALITY_ASSESSMENT_9": {
+  "cpp_median_ms": 52.218518,
+  "first_call_ms": 1747.0328570343554,
+  "median_ms": 16.34255307726562,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.3129647049206877,
+  "threads": 1,
+  "warmup": 2
+ }
+}

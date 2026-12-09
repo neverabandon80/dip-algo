@@ -1,0 +1,59 @@
+{
+ "case": "IMAGE_QUALITY_ASSESSMENT:4",
+ "set": "design720",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": {
+   "gen": "design_single",
+   "color": true,
+   "part": "a",
+   "sha1": "a323fdbdc1b0dd8aa1b53f432beb214838f5d188"
+  }
+ },
+ "derived_inputs": {
+  "_in_gray": {
+   "gen": "design_single",
+   "color": true,
+   "part": "_in_gray",
+   "sha1": "0f288da51915e22dd6bdcc59efb3dd822872f9f4"
+  },
+  "_in_half_gray": {
+   "gen": "design_single",
+   "color": true,
+   "part": "_in_half_gray",
+   "sha1": "2134b42f79b8eec20c75512c240bfa8f27794f3a"
+  },
+  "_in_reduced_gray": "design_720x480_in_reduced_gray-c104ee0c.npy"
+ },
+ "outputs": {
+  "Half Size Distorted Video(Add Gaussian Blur)": {
+   "file": "Half_Size_Distorted_Video_Add_Gaussian_Blur_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    240,
+    360
+   ],
+   "dtype": "uint8"
+  },
+  "score": {
+   "file": "score.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "float32"
+  },
+  "score_full": {
+   "file": "score_full.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "float32"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

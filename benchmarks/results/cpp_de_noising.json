@@ -1,0 +1,12 @@
+{
+ "DE_NOISING_1": {
+  "first_call_ms": 2418.935559,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single",
+  "median_ms": 2238.8777785,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

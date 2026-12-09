@@ -1,0 +1,26 @@
+{
+ "case": "NOISE_REMOVAL:47",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "shapes_64x48_a-f7470b35.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-ab513efc.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-7b0858f6.npy"
+ },
+ "outputs": {
+  "Adaptive_Center_Weighted_Vector_Median_Filtered_Video": {
+   "file": "Adaptive_Center_Weighted_Vector_Median_Filtered_Video.npy",
+   "source": "cvShowImage",
+   "shape": [
+    48,
+    64,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

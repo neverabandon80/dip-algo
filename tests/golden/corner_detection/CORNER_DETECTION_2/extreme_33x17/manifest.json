@@ -1,0 +1,71 @@
+{
+ "case": "CORNER_DETECTION:2",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "extreme_33x17_a-6795252b.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-68a0374c.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-1383723e.npy"
+ },
+ "outputs": {
+  "FAST_9_Corner_Result": {
+   "file": "FAST_9_Corner_Result.npy",
+   "source": "cvShowImage",
+   "shape": [
+    17,
+    33,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "fast_corners_all": {
+   "file": "fast_corners_all.npy",
+   "source": "explicit",
+   "shape": [
+    15,
+    2
+   ],
+   "dtype": "int32"
+  },
+  "fast_corners_nms": {
+   "file": "fast_corners_nms.npy",
+   "source": "explicit",
+   "shape": [
+    5,
+    2
+   ],
+   "dtype": "int32"
+  },
+  "fast_num_all": {
+   "file": "fast_num_all.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "fast_num_nms": {
+   "file": "fast_num_nms.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "fast_scores": {
+   "file": "fast_scores.npy",
+   "source": "explicit",
+   "shape": [
+    15,
+    1
+   ],
+   "dtype": "int32"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

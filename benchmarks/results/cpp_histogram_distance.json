@@ -1,0 +1,12 @@
+{
+ "IMAGE_QUALITY_ASSESSMENT_10": {
+  "first_call_ms": 9.185577,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "single_color",
+  "median_ms": 1.169264,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "case": "IMAGE_ENHANCEMENT:25",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "odd_63x47_a-3848f612.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-3848f612.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-d0f19fc4.npy",
+  "_in_reduced_gray": "odd_63x47_in_reduced_gray-e241eb0f.npy"
+ },
+ "outputs": {
+  "Non_Uniform_Corrected_Video(Using Midway Equalization)": {
+   "file": "Non_Uniform_Corrected_Video_Using_Midway_Equalization_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    23,
+    31
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

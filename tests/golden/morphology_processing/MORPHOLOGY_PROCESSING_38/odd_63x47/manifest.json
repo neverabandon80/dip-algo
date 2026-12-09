@@ -1,0 +1,25 @@
+{
+ "case": "MORPHOLOGY_PROCESSING:38",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "odd_63x47_a-3848f612.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-3848f612.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-d0f19fc4.npy"
+ },
+ "outputs": {
+  "Morphology_5by5_Diamond_Opened_Video(Using Binary)": {
+   "file": "Morphology_5by5_Diamond_Opened_Video_Using_Binary_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    47,
+    63
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

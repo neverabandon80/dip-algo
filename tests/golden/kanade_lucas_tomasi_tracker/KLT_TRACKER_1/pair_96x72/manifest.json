@@ -1,0 +1,73 @@
+{
+ "case": "KLT_TRACKER:1",
+ "set": "synthetic",
+ "inputs_kind": "pair_color",
+ "inputs": {
+  "a": "pair_96x72_a-7bc46bf6.npy",
+  "b": "pair_96x72_b-89a8fcc2.npy"
+ },
+ "derived_inputs": {
+  "_in_ref_gray": "pair_96x72_in_ref_gray-8b05ea85.npy",
+  "_in_tar_gray": "pair_96x72_in_tar_gray-fa71b889.npy"
+ },
+ "outputs": {
+  "val1": {
+   "file": "val1.npy",
+   "source": "explicit",
+   "shape": [
+    100,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "val2": {
+   "file": "val2.npy",
+   "source": "explicit",
+   "shape": [
+    100,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "xy1": {
+   "file": "xy1.npy",
+   "source": "explicit",
+   "shape": [
+    100,
+    2
+   ],
+   "dtype": "float32"
+  },
+  "xy2": {
+   "file": "xy2.npy",
+   "source": "explicit",
+   "shape": [
+    100,
+    2
+   ],
+   "dtype": "float32"
+  },
+  "internal:..\\TestImage\\KLTTracker\\feat1.bmp": {
+   "file": "internal_.._TestImage_KLTTracker_feat1.bmp.npy",
+   "source": "internal",
+   "shape": [
+    72,
+    96,
+    3
+   ],
+   "dtype": "uint8"
+  },
+  "internal:..\\TestImage\\KLTTracker\\feat2.bmp": {
+   "file": "internal_.._TestImage_KLTTracker_feat2.bmp.npy",
+   "source": "internal",
+   "shape": [
+    72,
+    96,
+    3
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

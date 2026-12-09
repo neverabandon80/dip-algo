@@ -1,0 +1,26 @@
+{
+ "case": "DE_NOISING:1",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "shapes_64x48_a-8744b25f.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "shapes_64x48_in_gray-8744b25f.npy",
+  "_in_half_gray": "shapes_64x48_in_half_gray-18c713e2.npy",
+  "_in_reduced_gray": "shapes_64x48_in_reduced_gray-d342198d.npy"
+ },
+ "outputs": {
+  "DeNoised_Video(Using DCT)": {
+   "file": "DeNoised_Video_Using_DCT_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    24,
+    32
+   ],
+   "dtype": "uint8"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

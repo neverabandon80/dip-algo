@@ -1,0 +1,67 @@
+{
+ "case": "IMAGE_LABELING:4",
+ "set": "synthetic",
+ "inputs_kind": "single",
+ "inputs": {
+  "a": "extreme_33x17_a-2a487575.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "extreme_33x17_in_gray-2a487575.npy",
+  "_in_half_gray": "extreme_33x17_in_half_gray-56dafdcb.npy"
+ },
+ "outputs": {
+  "Converted_Binary_From_Label_Video": {
+   "file": "Converted_Binary_From_Label_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "Fixed_Threshold_Binary_Video": {
+   "file": "Fixed_Threshold_Binary_Video.npy",
+   "source": "DisplayImage",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "uint8"
+  },
+  "blob_num": {
+   "file": "blob_num.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    1
+   ],
+   "dtype": "int32"
+  },
+  "labels": {
+   "file": "labels.npy",
+   "source": "explicit",
+   "shape": [
+    17,
+    33
+   ],
+   "dtype": "int32"
+  },
+  "moments": {
+   "file": "moments.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    11
+   ],
+   "dtype": "float64"
+  }
+ },
+ "printf": [
+  "Blob Number: 1\n",
+  "Current Blob Number: 1\n",
+  "1.Hu's RST Invariant Moment: phi1 = 0.433621, phi2 = 0.0885865, phi3 = 0.000932957, phi4 = 0.000920376, phi5 = 8.52851e-07, phi6 = 0.000273709, phi7 = -4.25104e-09\n",
+  "2.Flusser's Affine Invariant Moment: I1 = 0.0248603, I2 = 1.30756e-12, I3 = -1.15351e-07, I4 = 3.09413e-07\n",
+  "\n"
+ ],
+ "values": {}
+}

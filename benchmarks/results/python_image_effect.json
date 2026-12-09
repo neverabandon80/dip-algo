@@ -1,0 +1,102 @@
+{
+ "IMAGE_EFFECT_1": {
+  "cpp_median_ms": 4.8056965,
+  "first_call_ms": 346.5599250048399,
+  "median_ms": 1.3109352439641953,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.27278777258701115,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_EFFECT_11": {
+  "cpp_median_ms": 7.307826,
+  "first_call_ms": 262.1320700272918,
+  "median_ms": 1.3666360173374414,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.1870099284434853,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_EFFECT_2": {
+  "cpp_median_ms": 0.380606,
+  "first_call_ms": 201.63825992494822,
+  "median_ms": 0.09039649739861488,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.2375067586917045,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_EFFECT_3": {
+  "cpp_median_ms": 6.012307,
+  "first_call_ms": 457.59055903181434,
+  "median_ms": 5.624401615932584,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.935481440973088,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_EFFECT_4": {
+  "cpp_median_ms": 1.386451,
+  "first_call_ms": 183.14254470169544,
+  "median_ms": 1.4045974239706993,
+  "n": 40,
+  "pass": true,
+  "ratio": 1.0130883990640125,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_EFFECT_5": {
+  "cpp_median_ms": 1.318051,
+  "first_call_ms": 224.81320099905133,
+  "median_ms": 1.2465084437280893,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.9457209498935089,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_EFFECT_6": {
+  "cpp_median_ms": 2.1103975,
+  "first_call_ms": 221.8307377770543,
+  "median_ms": 0.6961070466786623,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.32984641361575834,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_EFFECT_7": {
+  "cpp_median_ms": 2.2726545,
+  "first_call_ms": 226.01098800078034,
+  "median_ms": 0.6996484007686377,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.3078551538602272,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_EFFECT_8": {
+  "cpp_median_ms": 2.1658074999999997,
+  "first_call_ms": 220.67836811766028,
+  "median_ms": 0.6878266576677561,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.3175843918112557,
+  "threads": 1,
+  "warmup": 2
+ },
+ "IMAGE_EFFECT_9": {
+  "cpp_median_ms": 0.1932565,
+  "first_call_ms": 0.11654989793896675,
+  "median_ms": 0.10636099614202976,
+  "n": 40,
+  "pass": true,
+  "ratio": 0.5503618048657083,
+  "threads": 1,
+  "warmup": 2
+ }
+}

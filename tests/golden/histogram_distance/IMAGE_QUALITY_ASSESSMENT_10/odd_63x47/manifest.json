@@ -1,0 +1,44 @@
+{
+ "case": "IMAGE_QUALITY_ASSESSMENT:10",
+ "set": "synthetic",
+ "inputs_kind": "single_color",
+ "inputs": {
+  "a": "odd_63x47_a-2bd25b09.npy"
+ },
+ "derived_inputs": {
+  "_in_gray": "odd_63x47_in_gray-671404bf.npy",
+  "_in_half_gray": "odd_63x47_in_half_gray-273ad309.npy",
+  "_in_reduced_gray": "odd_63x47_in_reduced_gray-80a354d5.npy"
+ },
+ "outputs": {
+  "Half Size Distorted Video(Add Gaussian Blur)": {
+   "file": "Half_Size_Distorted_Video_Add_Gaussian_Blur_.npy",
+   "source": "DisplayImage",
+   "shape": [
+    23,
+    31
+   ],
+   "dtype": "uint8"
+  },
+  "score": {
+   "file": "score.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    7
+   ],
+   "dtype": "float64"
+  },
+  "score_full": {
+   "file": "score_full.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    7
+   ],
+   "dtype": "float64"
+  }
+ },
+ "printf": [],
+ "values": {}
+}

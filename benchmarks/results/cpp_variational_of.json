@@ -1,0 +1,12 @@
+{
+ "OPTICAL_FLOW_2": {
+  "first_call_ms": 217.481234,
+  "input": "720x480 synthetic (benchmarks/synthetic_inputs.py)",
+  "inputs_kind": "pair_color",
+  "median_ms": 104.646603,
+  "n": 40,
+  "opencv": "5.1.0",
+  "threads": 1,
+  "warmup": 2
+ }
+}

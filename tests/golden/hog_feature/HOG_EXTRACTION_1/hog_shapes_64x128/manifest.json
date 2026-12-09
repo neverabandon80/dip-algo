@@ -1,0 +1,26 @@
+{
+ "case": "HOG_EXTRACTION:1",
+ "set": "synthetic",
+ "inputs_kind": "pair",
+ "inputs": {
+  "a": "hog_shapes_64x128_a-3fc3a95b.npy",
+  "b": "hog_shapes_64x128_b-719a7db3.npy"
+ },
+ "derived_inputs": {
+  "_in_ref_gray": "hog_shapes_64x128_in_ref_gray-3fc3a95b.npy",
+  "_in_tar_gray": "hog_shapes_64x128_in_tar_gray-719a7db3.npy"
+ },
+ "outputs": {
+  "hog_feature": {
+   "file": "hog_feature.npy",
+   "source": "explicit",
+   "shape": [
+    1,
+    3780
+   ],
+   "dtype": "float32"
+  }
+ },
+ "printf": [],
+ "values": {}
+}
