@@ -1,6 +1,6 @@
 # Morphology
 
-`dip_algo.morphology.morphology_processing` · [All algorithms](../../README.md#algorithms)
+`dip_algo.morphology.morphology_processing` · [All algorithms](../../README.en.md#algorithms)
 
 Gray morphology with a 3x3 window, binary morphology with twelve fixed structuring elements, and top-hat transforms. The binary functions expect an image of 0 and 255.
 

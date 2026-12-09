@@ -1,6 +1,6 @@
 # Corner detection
 
-`dip_algo.edges_features.corner_detection` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.corner_detection` · [All algorithms](../../README.en.md#algorithms)
 
 A pixel is a corner if 9 neighboring pixels on a circle of 16 pixels are all brighter than the center plus a threshold, or all darker than the center minus the threshold. Every corner gets a score, and corners with a better neighbor are removed.
 

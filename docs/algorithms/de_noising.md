@@ -1,6 +1,6 @@
 # DCT denoising
 
-`dip_algo.filtering.de_noising` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.de_noising` · [All algorithms](../../README.en.md#algorithms)
 
 A 16x16 window slides over every position. Small DCT coefficients of each patch are set to 0, the patch is transformed back, and overlapping patches are averaged.
 

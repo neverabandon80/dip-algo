@@ -1,6 +1,6 @@
 # MSER
 
-`dip_algo.edges_features.maximally_stable_extremal_regions` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.maximally_stable_extremal_regions` · [All algorithms](../../README.en.md#algorithms)
 
 Finds regions whose area hardly changes over a range of thresholds, for dark and for bright regions, with the linear-time algorithm, and draws an ellipse for each region.
 

@@ -1,6 +1,6 @@
 # Variational optical flow
 
-`dip_algo.motion_stereo.variational_of` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.variational_of` · [All algorithms](../../README.en.md#algorithms)
 
 Computes a flow vector for every pixel with the combined local-global model, solved by Gauss-Seidel relaxation in a multigrid cycle. It also draws the flow as arrows and as colors.
 

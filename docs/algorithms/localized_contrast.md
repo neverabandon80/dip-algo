@@ -1,6 +1,6 @@
 # Localized contrast enhancement
 
-`dip_algo.enhancement.localized_contrast` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.localized_contrast` · [All algorithms](../../README.en.md#algorithms)
 
 Propagates local minimum and maximum maps over the image and stretches every pixel within its local range.
 

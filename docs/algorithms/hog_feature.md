@@ -1,6 +1,6 @@
 # HOG feature
 
-`dip_algo.edges_features.hog_feature` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.hog_feature` · [All algorithms](../../README.en.md#algorithms)
 
 Computes the gradient orientation histogram of every cell through integral images, normalizes blocks of cells, and returns the concatenated descriptor.
 

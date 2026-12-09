@@ -1,6 +1,6 @@
 # Image sharpening
 
-`dip_algo.filtering.image_sharpening` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.image_sharpening` · [All algorithms](../../README.en.md#algorithms)
 
 Sharpens a gray image with fixed 3x3 masks, or by adding or subtracting a blurred copy.
 

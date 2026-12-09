@@ -1,6 +1,6 @@
 # Basic image processing
 
-`dip_algo.basic.image_processing` · [All algorithms](../../README.md#algorithms)
+`dip_algo.basic.image_processing` · [All algorithms](../../README.en.md#algorithms)
 
 Small utilities on gray images that other programs need first.
 

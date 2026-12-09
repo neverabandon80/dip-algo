@@ -1,6 +1,6 @@
 # Template matching
 
-`dip_algo.edges_features.template_matching` · [All algorithms](../../README.md#algorithms)
+`dip_algo.edges_features.template_matching` · [All algorithms](../../README.en.md#algorithms)
 
 Compares the template with every position of the image and returns the position with the highest correlation.
 

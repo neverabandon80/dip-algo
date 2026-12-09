@@ -1,6 +1,6 @@
 # Edge-preserving smoothing
 
-`dip_algo.filtering.edge_preserving_smoothing` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.edge_preserving_smoothing` · [All algorithms](../../README.en.md#algorithms)
 
 Kuwahara and Nagao-Matsuyama output the mean of the sub-window with the smallest variance; the bilateral filter weights neighbors by distance and by gray-level difference.
 

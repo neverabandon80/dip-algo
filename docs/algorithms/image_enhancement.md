@@ -1,6 +1,6 @@
 # Image enhancement
 
-`dip_algo.enhancement.image_enhancement` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.image_enhancement` · [All algorithms](../../README.en.md#algorithms)
 
 Histogram equalization, stretching and specification, point operations such as gamma and log, and two lighting compensations for color images.
 

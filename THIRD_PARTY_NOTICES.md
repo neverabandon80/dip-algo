@@ -1,6 +1,6 @@
 # Third-party notices
 
-dip-algo is licensed under GPL-3.0-only (see [LICENSE](LICENSE)). Some modules are Python ports of code derived from the projects below. All of it was modified: it was translated to Python, and only the parts this package uses were ported. Modules not listed here have no known third-party code. Modules are named without their subpackage; the full import path is `dip_algo.<subpackage>.<module>` (the [algorithm tables](README.md#algorithms) are grouped by subpackage).
+dip-algo is licensed under GPL-3.0-only (see [LICENSE](LICENSE)). Some modules are Python ports of code derived from the projects below. All of it was modified: it was translated to Python, and only the parts this package uses were ported. Modules not listed here have no known third-party code. Modules are named without their subpackage; the full import path is `dip_algo.<subpackage>.<module>` (the [algorithm tables](README.en.md#algorithms) are grouped by subpackage).
 
 ## GPL and LGPL code
 

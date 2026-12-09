@@ -1,6 +1,6 @@
 # CLAHE
 
-`dip_algo.enhancement.clahe` · [All algorithms](../../README.md#algorithms)
+`dip_algo.enhancement.clahe` · [All algorithms](../../README.en.md#algorithms)
 
 The image is divided into tiles. Every tile gets its own clipped, equalized gray-level mapping, and the mappings of neighboring tiles are interpolated bilinearly.
 

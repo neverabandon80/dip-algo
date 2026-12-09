@@ -1,6 +1,6 @@
 # Noise removal
 
-`dip_algo.filtering.noise_removal` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.noise_removal` · [All algorithms](../../README.en.md#algorithms)
 
 Median, mean, Gaussian, rank-order and adaptive filters for gray images, vector filters for color images, and generators that add Gaussian, impulse, Poisson and other noise.
 

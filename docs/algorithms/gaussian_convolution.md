@@ -1,6 +1,6 @@
 # Gaussian convolution survey
 
-`dip_algo.filtering.gaussian_convolution` · [All algorithms](../../README.md#algorithms)
+`dip_algo.filtering.gaussian_convolution` · [All algorithms](../../README.en.md#algorithms)
 
 Eight algorithms that approximate the same Gaussian blur: FIR filtering, repeated box and extended box filters, stacked integral images, three recursive filters and the DCT.
 

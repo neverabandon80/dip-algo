@@ -1,6 +1,6 @@
 # Stereo matching (adaptive weights)
 
-`dip_algo.motion_stereo.stereo_adaptive_weight` · [All algorithms](../../README.md#algorithms)
+`dip_algo.motion_stereo.stereo_adaptive_weight` · [All algorithms](../../README.en.md#algorithms)
 
 Compares patches of the two images with weights that decrease with the distance and the color difference to the patch center, so that patches follow object borders.
 

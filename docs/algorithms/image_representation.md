@@ -1,6 +1,6 @@
 # Global gray statistics
 
-`dip_algo.metrics.image_representation` · [All algorithms](../../README.md#algorithms)
+`dip_algo.metrics.image_representation` · [All algorithms](../../README.en.md#algorithms)
 
 Global gray statistics: the mean, standard deviation, minimum, maximum, sum and pixel ratios of all pixels of a gray image. The module keeps the name of the original class (ImageRepresentation); it contains no image representation or feature code.
 
