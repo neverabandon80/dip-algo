@@ -23,16 +23,9 @@ import math
 import numpy as np
 from numba import njit
 
-from .._c import as_gray
+from .._c import nonempty_gray as _gray
 
 F32 = np.float32
-
-
-def _gray(image) -> np.ndarray:
-    src = as_gray(image)
-    if src.size == 0:
-        raise ValueError("image must not be empty")
-    return src
 
 
 def get_global_avg_in_image(image: np.ndarray) -> np.float32:

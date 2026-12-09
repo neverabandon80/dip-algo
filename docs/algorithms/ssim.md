@@ -60,6 +60,8 @@ The port reproduces the original program, including behavior that may look like 
   (possibly negative) number of window positions: 0, or NaN when that number is 0.
 * Multi-scale SSIM returns infinity when the image is too small (with the default five scales
   and 11x11 window: smaller than 176 pixels in either direction).
+* The structure term (`CalculateStructure`) receives the two variances where its parameters
+  are standard deviations. It only tests them for zero, so this does not change the result.
 
 ## Differences and limits
 

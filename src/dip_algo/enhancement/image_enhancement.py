@@ -63,7 +63,7 @@ from typing import Literal
 import numpy as np
 from numba import njit
 
-from .._c import as_bgr, as_gray
+from .._c import as_bgr, f2i32 as _f2i32, f2u8 as _f2u8, nonempty_gray as _gray, sat_uchar_i as _sat_i
 
 F32 = np.float32
 _CHAR_255 = 127  # (char)255.0f as constant-folded by the reference build (GCC)
@@ -117,26 +117,6 @@ class ImageEnhancementConfig:
 
 # ------------------------------------------------------------------ C conversions and tables
 @njit(cache=True)
-def _f2i32(x):
-    """C ``(int)x`` as ``cvttss2si``/``cvttsd2si`` (NaN, out of range -> INT_MIN)."""
-    if x > -2147483649.0 and x < 2147483648.0:
-        return np.int64(int(x))
-    return np.int64(-2147483648)
-
-
-@njit(cache=True)
-def _sat_i(v):
-    """``SAT_UCHAR(v)`` of an ``int``."""
-    return np.uint8(0) if v < 0 else np.uint8(255) if v > 255 else np.uint8(v)
-
-
-@njit(cache=True)
-def _f2u8(x):
-    """C ``(unsigned char)x`` of a float/double."""
-    return np.uint8(_f2i32(x) & 0xFF)
-
-
-@njit(cache=True)
 def _hist(src):
     hist = np.zeros(256, np.int64)
     h, w = src.shape
@@ -166,13 +146,6 @@ def _min_max(src):
             lo = min(lo, v)
             hi = max(hi, v)
     return np.int64(lo), np.int64(hi)
-
-
-def _gray(image) -> np.ndarray:
-    src = as_gray(image)
-    if src.size == 0:
-        raise ValueError("image must not be empty")
-    return src
 
 
 # ------------------------------------------------------------------ case 3, 4 normalization
