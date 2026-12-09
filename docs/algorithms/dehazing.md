@@ -93,3 +93,7 @@ The port reproduces the original program, including behavior that may look like 
 Cited in the comments of the original program:
 
 * Single Image Haze Removal Using Dark Channel Prior, CVPR 2009 (http://research.microsoft.com/en-us/um/people/jiansun/papers/dehaze_cvpr2009.pdf)
+
+## License
+
+This module contains code derived from other projects. See [THIRD_PARTY_NOTICES](../../THIRD_PARTY_NOTICES.md).

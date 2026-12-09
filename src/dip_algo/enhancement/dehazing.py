@@ -1,5 +1,9 @@
 """Single-image dehazing with the dark channel prior (port of ``Dehazing``).
 
+License notes: the atmospheric light uses ``_k_channel_max`` of
+:mod:`dip_algo.color.color_constancy`, which is derived from m19404 ColorConstancy (pi19404),
+GPL-3.0-or-later.
+
 Reference: K. He, J. Sun, X. Tang, "Single Image Haze Removal Using Dark Channel Prior",
 CVPR 2009. The original is OpenCV C API code (``cvSplit``, ``cvMinMaxLoc`` over patch
 ROIs, ``cvGet2D``/``cvSet2D``); every step is reproduced with Numba loops that keep the

@@ -13,6 +13,7 @@ Distributed here under version 3 of the GNU General Public License.
 | `color_split_and_merge` | Kender HSI, l1l2l3, normalized RGB, I1I2I3, SCT | Fourier 0.8 | Copyright (C) 2008, M. Emre Celebi | GPL-2.0-or-later | https://sourceforge.net/projects/fourier-ipal/ |
 | `corner_detection` | all (this row: OAST 9-16; `oast9_16_detect_corner_nms` is a wrapper of detect → NMS, same call order as agastDemo demo.cc) | agastDemo | Copyright (C) 2010 Elmar Mair | GPL-3.0-or-later | https://sourceforge.net/projects/agast/ |
 | `de_noising` | all | IPOL ys-dct | Copyright (c) 2010, Guoshen Yu, Guillermo Sapiro | GPL-3.0-or-later | https://www.ipol.im/pub/art/2011/ys-dct/ |
+| `dehazing` | atmospheric light through `color_constancy._k_channel_max` (per-channel maximum from `maxRGB::process`; the dark channel prior steps are not from this source) | m19404 ColorConstancy | Copyright (C) 2012 by pi19404 | GPL-3.0-or-later | https://github.com/pi19404/m19404/tree/master/ColorConstancy |
 | `distance_transform` | all | dt | Copyright (C) 2006 Pedro Felzenszwalb | GPL-2.0-or-later | https://cs.brown.edu/people/pfelzens/dt/ |
 | `edge_detection` | `run_classic_edge_detectors` | IPOL 2015/35 | Copyright (c) 2011-2013, Haldo Sponton; Copyright (c) 2011-2013, Juan Cardelino | GPL-3.0-or-later | https://www.ipol.im/pub/art/2015/35/ |
 | `edge_detection` | `run_adaptive_edge_detection` | parnham/plugins | Dan Parnham | GPL-3.0 | https://github.com/parnham/plugins |
