@@ -203,7 +203,7 @@ pip install -e ".[test]"
 pytest
 ```
 
-The expected result is 3955 passed, 4 skipped and 8 xfailed. The 8 expected failures are the four cases mentioned above, each with two memory layouts. The 4 skipped tests are fixed-behavior golden tests that have no data yet.
+The expected result is 4001 passed and 8 xfailed. The 8 expected failures are the four cases mentioned above, each with two memory layouts.
 
 ## License
 

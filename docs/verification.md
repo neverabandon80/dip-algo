@@ -12,7 +12,7 @@ How the port was compared with the original C++ program, and the results. Measur
 
 A case is one menu entry of the original program, an input set one case with one input. The input set that raises `ValueError` is not counted in the outputs. No comparison uses a tolerance.
 
-The test suite (`pytest`) gives 3955 passed, 4 skipped and 8 xfailed, including 385 tests of the command line interface.
+The test suite (`pytest`) gives 4001 passed and 8 xfailed, including 385 tests of the command line interface.
 
 ## Method
 

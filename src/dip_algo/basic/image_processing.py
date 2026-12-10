@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 from numba import njit
 
-from .._c import as_gray
+from .._c import Compat, as_gray, check_compat
 
 _COEF_BITS = 11
 _COEF_SCALE = 1 << _COEF_BITS
@@ -83,7 +83,7 @@ def _ifloor(v):
 
 
 @njit(cache=True)
-def _resize_bilinear_cv(src, dst_w, dst_h):
+def _resize_bilinear_cv(src, dst_w, dst_h, fixed):
     src_h, src_w = src.shape
     x_scale = np.float32(src_w) / np.float32(dst_w)
     y_scale = np.float32(src_h) / np.float32(dst_h)
@@ -99,6 +99,10 @@ def _resize_bilinear_cv(src, dst_w, dst_h):
         fx = np.float32((dx + 0.5) * x_scale - 0.5)
         sx = _ifloor(fx)
         fx = np.float32(fx - np.float32(sx))  # C: float -= int stays float
+        if fixed and sx < 0:
+            # Fixed: clamp at the left edge as OpenCV does (the original reads row[-1]).
+            sx = 0
+            fx = np.float32(0.0)
         if sx + 1 >= src_w:
             x_max = min(x_max, dx)
             fx = np.float32(0.0)
@@ -142,10 +146,18 @@ def _resize_bilinear_cv(src, dst_w, dst_h):
             prev0, prev1 = ya, yb
             for i in range(dst_w):
                 hw_a[i] = hw_b[i]
-            # Original copies only dst_w (not src_w) samples of the new row; the rest of
-            # row_b keeps values of the previously loaded row (reproduced on purpose).
-            for i in range(dst_w):
-                row_b[i] = src[yb, i]
+            if fixed:
+                for i in range(src_w):
+                    row_b[i] = src[yb, i]
+            else:
+                # Original copies dst_w (not src_w) samples starting at row yb of the flat
+                # image: when shrinking, the rest of row_b keeps values of the previously
+                # loaded row; when enlarging, it reads on into the next rows. Reads past the
+                # end of the image (undefined in the original) give 0 here.
+                flat = src.ravel()
+                start = yb * src_w
+                for i in range(dst_w):
+                    row_b[i] = flat[start + i] if start + i < flat.size else 0
             _height_weight(row_b, hw_b, x_max, dst_w, dx2sx, xw)
             compute = True
         elif ya == prev0 and yb == prev1:
@@ -169,12 +181,12 @@ def _height_weight(row, out, x_max, dst_w, dx2sx, xw):
         dx += 1
 
 
-def resize_image_using_bilinear_cv(image: np.ndarray, width: int, height: int) -> np.ndarray:
+def resize_image_using_bilinear_cv(image: np.ndarray, width: int, height: int, *,
+                                   compat: Compat = "original") -> np.ndarray:
     """Fixed-point bilinear resize modeled on OpenCV's ``INTER_LINEAR`` (11-bit weights).
 
-    Reproduces the original exactly, including its row-cache behavior: when two
-    consecutive output rows share a source row, only ``width`` samples of the next
-    source row are reloaded (see docs/algorithms/image_processing.md).
+    By default it reproduces the original, including its row-cache behavior and the reads
+    outside a source row when enlarging; ``compat="fixed"`` corrects both (see Compat).
 
     The original's static tables limit it to input and output widths up to 720 and output
     heights up to 480; the port has no such limit.
@@ -183,6 +195,22 @@ def resize_image_using_bilinear_cv(image: np.ndarray, width: int, height: int) -
         image: uint8 gray image (H, W).
         width: Width of the output in pixels.
         height: Height of the output in pixels.
+        compat: ``"original"`` (default, behavior of the original) or ``"fixed"`` (corrected
+            behavior, see Compat).
+
+    Compat:
+        ``"original"`` reproduces the original. When two consecutive output rows share a
+        source row, it reloads only ``width`` samples of the next source row: when
+        shrinking, columns from ``width`` on are interpolated with a stale row; when
+        enlarging, the copy runs on into the following image rows (past the end of the
+        image it reads 0 here; the original reads outside its buffer). When enlarging, the
+        first output columns read the sample left of the row buffer (``row[-1]``; here
+        the last entry of the row buffer).
+
+        ``"fixed"`` reloads the whole source row and, as OpenCV does, uses source column 0
+        with weight 1 where the sample position is left of column 0. The arithmetic is
+        otherwise the original's (11-bit weights, the same rounding).
     """
+    check_compat(compat)
     src = as_gray(image)
-    return _resize_bilinear_cv(src, int(width), int(height))
+    return _resize_bilinear_cv(src, int(width), int(height), compat == "fixed")

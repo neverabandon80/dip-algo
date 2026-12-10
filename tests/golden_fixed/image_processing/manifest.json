@@ -1,0 +1,63 @@
+{
+  "module": "dip_algo.basic.image_processing",
+  "evidence": [
+    "test_hand_shrink_reloads_whole_row",
+    "test_hand_enlarge_left_edge",
+    "test_hand_enlarge_vertical",
+    "test_same_definition"
+  ],
+  "items": [
+    {
+      "function": "resize_image_using_bilinear_cv",
+      "inputs": {
+        "image": "shapes_64x48_in_gray-8744b25f.npy"
+      },
+      "args": {
+        "width": 48,
+        "height": 36
+      },
+      "outputs": [
+        "bilinear_cv_shapes_64x48_to_48x36.npy"
+      ]
+    },
+    {
+      "function": "resize_image_using_bilinear_cv",
+      "inputs": {
+        "image": "odd_63x47_in_gray-3848f612.npy"
+      },
+      "args": {
+        "width": 47,
+        "height": 35
+      },
+      "outputs": [
+        "bilinear_cv_odd_63x47_to_47x35.npy"
+      ]
+    },
+    {
+      "function": "resize_image_using_bilinear_cv",
+      "inputs": {
+        "image": "tiny_8x6_in_gray-617309bd.npy"
+      },
+      "args": {
+        "width": 16,
+        "height": 12
+      },
+      "outputs": [
+        "bilinear_cv_tiny_8x6_to_16x12.npy"
+      ]
+    },
+    {
+      "function": "resize_image_using_bilinear_cv",
+      "inputs": {
+        "image": "extreme_33x17_in_gray-2a487575.npy"
+      },
+      "args": {
+        "width": 70,
+        "height": 37
+      },
+      "outputs": [
+        "bilinear_cv_extreme_33x17_to_70x37.npy"
+      ]
+    }
+  ]
+}

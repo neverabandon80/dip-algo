@@ -20,9 +20,8 @@ A case is one menu entry of the original program. Every function is documented i
 
 **`make_half_size_image_using_mean`**: For odd sizes the last row/column is ignored (output is (H//2, W//2)).
 
-**`resize_image_using_bilinear_cv`**: Reproduces the original exactly, including its row-cache behavior: when two
-consecutive output rows share a source row, only `width` samples of the next
-source row are reloaded (see docs/algorithms/image_processing.md).
+**`resize_image_using_bilinear_cv`**: By default it reproduces the original, including its row-cache behavior and the reads
+outside a source row when enlarging; `compat="fixed"` corrects both (see Compat).
 
 The original's static tables limit it to input and output widths up to 720 and output
 heights up to 480; the port has no such limit.
@@ -54,6 +53,7 @@ print(roi.shape, half.shape, resized.shape)
 | `resize_image_using_nearest_neighbor` | `height` | int | required | Height of the output in pixels. |
 | `resize_image_using_bilinear_cv` | `width` | int | required | Width of the output in pixels. |
 | `resize_image_using_bilinear_cv` | `height` | int | required | Height of the output in pixels. |
+| `resize_image_using_bilinear_cv` | `compat` | Compat | `'original'` | `"original"` (default, behavior of the original) or `"fixed"` (corrected behavior, see Compat). |
 
 ## Details
 
@@ -62,6 +62,18 @@ original code. Inputs are uint8 gray images of shape (H, W).
 
 `ROISelector` (interactive mouse ROI selection, driver case ROI_EXTRACTION:3) is not
 ported: it is a GUI loop, not an algorithm.
+
+## Original vs fixed
+
+These functions keep the behavior of the original by default. `compat="fixed"` gives the corrected behavior. The corrections are checked by hand-computed small inputs and by an independent evaluation of the same definition (tests/fixed).
+
+| Function | `compat="original"` (default) | `compat="fixed"` |
+|---|---|---|
+| `resize_image_using_bilinear_cv` | Reproduces the original. When two consecutive output rows share a source row, it reloads only `width` samples of the next source row: when shrinking, columns from `width` on are interpolated with a stale row; when enlarging, the copy runs on into the following image rows (past the end of the image it reads 0 here; the original reads outside its buffer). When enlarging, the first output columns read the sample left of the row buffer (`row[-1]`; here the last entry of the row buffer). | Reloads the whole source row and, as OpenCV does, uses source column 0 with weight 1 where the sample position is left of column 0. The arithmetic is otherwise the original's (11-bit weights, the same rounding). |
+
+## Notes
+
+* **Change in 0.2.** `resize_image_using_bilinear_cv` (default `compat="original"`): when enlarging, values that 0.1 read from outside the input buffer are now defined as 0. All other default results are unchanged.
 
 ## Verification and speed
 
