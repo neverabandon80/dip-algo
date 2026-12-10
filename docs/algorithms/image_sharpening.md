@@ -39,7 +39,10 @@ cv2.imwrite("result.png", make_sharpening_image(image, method=0))
 | Function | Argument | Type | Default | Meaning |
 |---|---|---|---|---|
 | `make_sharpening_image` | `method` | one of [0, 1, 2, 3, 4, 5] | `0` | Kernel index 0..5 (0: 1/-2/5 kernel, 1: 4-neighbor Laplacian + 5, 2: 8-neighbor + 9, 3: contrast kernel with -7 center, 4 and 5: softened 4-neighbor kernels divided by 6 and 4). |
+| `make_sharpening_image` | `compat` | Compat | `'original'` | `"original"` (default, behavior of the original) or `"fixed"` (corrected behavior, see Compat). |
+| `run_high_boost_filtering` | `compat` | Compat | `'original'` | `"original"` (default, behavior of the original) or `"fixed"` (corrected behavior, see Compat). |
 | `run_unsharpening_filtering` | `method` | one of [0, 1, 2] | `0` | Blur mask size selector, 0 = 3x3, 1 = 5x5, 2 = 7x7. |
+| `run_unsharpening_filtering` | `compat` | Compat | `'original'` | `"original"` (default, behavior of the original) or `"fixed"` (corrected behavior, see Compat). |
 
 "Header comment" in a description means that the meaning comes from a comment of the original program; "from code" means that it was read from the code.
 
@@ -59,6 +62,16 @@ on purpose:
   so the result is always in [128, 255].
 * Unsharp: the pixels the blur did not write are 0 in the zero-initialized temporary
   buffer, so there the "difference" is the original pixel itself.
+
+## Original vs fixed
+
+These functions keep the behavior of the original by default. `compat="fixed"` gives the corrected behavior. The corrections are checked by hand-computed small inputs and by an independent evaluation of the same definition (tests/fixed).
+
+| Function | `compat="original"` (default) | `compat="fixed"` |
+|---|---|---|
+| `make_sharpening_image` | Shifts the output up-left by one pixel and skips the last row and column of windows (see `filtering.image_blurring.run_convolution_for_blur`). | Stores the result at the window center and computes every window that fits. |
+| `run_high_boost_filtering` | Puts the weight `(9 * alpha - 1) / 9` at the bottom-right of the mask (all other weights `-alpha / 9`), shifts the output up-left by one pixel, skips the last row and column of windows and adds 128 to every pixel, also to the border it did not compute. | Uses the high-boost mask `A * f - (3x3 mean of f)`: `(9 * alpha - 1) / 9` at the center and `-1 / 9` elsewhere. It stores the result at the window center, computes every window that fits and adds 128 only where it computed; the one-pixel border stays 0. The other weights differ from the original only when `alpha != 1`. |
+| `run_unsharpening_filtering` | Subtracts the box blur of `"original"` (shifted up-left, see `filtering.image_blurring.make_blurring_image`); where the blur was not computed it subtracts 0, and it adds 128 to every pixel. | Subtracts the centered blur of `compat="fixed"` and adds 128 only where the blur was computed; the border where the n x n window does not fit is 0 in both outputs. |
 
 ## Verification and speed
 

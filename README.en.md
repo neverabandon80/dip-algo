@@ -203,7 +203,7 @@ pip install -e ".[test]"
 pytest
 ```
 
-The expected result is 4001 passed and 8 xfailed. The 8 expected failures are the four cases mentioned above, each with two memory layouts.
+The expected result is 4089 passed and 8 xfailed. The 8 expected failures are the four cases mentioned above, each with two memory layouts.
 
 ## License
 
