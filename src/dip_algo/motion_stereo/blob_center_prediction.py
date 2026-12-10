@@ -45,7 +45,8 @@ Original quirks reproduced on purpose (marked "Original quirk" in the code):
 * ``assert(N <= MAX_PREDICTION_BLOB_NUM)`` aborts the original after drawing the boxes; this port raises
   ``ValueError`` (no partial result).
 * The label buffer ``mLabelImg`` is allocated for ``VIDEO_WIDTH * VIDEO_HEIGHT``
-  (720 * 480) pixels; larger frames overflow it (undefined behavior) -> ``ValueError``.
+  (720 * 480) pixels, so larger frames overflow it in the original; the port has no size
+  limit.
 """
 from __future__ import annotations
 
@@ -60,8 +61,6 @@ from .._c import as_bgr, as_gray
 from ..segmentation.image_binarization import run_fixed_thresholding
 from ..segmentation.image_labeling import run_8way_labeling
 
-# AlgoSetting.h: mLabelImg is allocated for VIDEO_WIDTH*VIDEO_HEIGHT pixels.
-_VIDEO_WIDTH, _VIDEO_HEIGHT = 720, 480
 # Local constant of PredictBlobCenterUsingKalman.
 # CV_RGB(0, 255, 0) / CV_RGB(255, 0, 0) as BGR scalars.
 _GREEN = (0, 255, 0, 0)
@@ -239,7 +238,7 @@ def predict_blob_center_using_kalman(image: np.ndarray, cur_show_image: np.ndarr
     Kalman filters (``PredictBlobCenterUsingKalman``).
 
     Args:
-        image: uint8 gray frame (H, W), H * W <= 720 * 480.
+        image: uint8 gray frame (H, W).
         cur_show_image: uint8 BGR (H, W, 3) image the boxes and centers are drawn on
             (the driver passes the color input frame). Not modified.
         predict_show_image: uint8 BGR (H, W, 3) image the predicted centers are drawn on
@@ -253,9 +252,9 @@ def predict_blob_center_using_kalman(image: np.ndarray, cur_show_image: np.ndarr
         predict_show_image, blobs, predictions)``.
 
     Raises:
-        ValueError: Image shapes differ, the frame is larger than 720 * 480 pixels, more
-            than ``MAX_PREDICTION_BLOB_NUM`` blobs were labeled (the original asserts) or
-            the state does not have ``MAX_PREDICTION_BLOB_NUM`` filters.
+        ValueError: Image shapes differ, more than ``MAX_PREDICTION_BLOB_NUM`` blobs were
+            labeled (the original asserts) or the state does not have
+            ``MAX_PREDICTION_BLOB_NUM`` filters.
     """
     cfg = config or BlobCenterPredictionConfig()
     src = as_gray(image)
@@ -264,9 +263,6 @@ def predict_blob_center_using_kalman(image: np.ndarray, cur_show_image: np.ndarr
     h, w = src.shape
     if cur.shape[:2] != (h, w) or pred.shape[:2] != (h, w):
         raise ValueError(f"show images must be {h}x{w}, got {cur.shape[:2]} and {pred.shape[:2]}")
-    if w * h > _VIDEO_WIDTH * _VIDEO_HEIGHT:
-        raise ValueError(f"frame of {w}x{h} pixels overflows the {_VIDEO_WIDTH}x{_VIDEO_HEIGHT} label buffer "
-                         "(undefined behavior in the original)")
     if state is None:
         state = BlobCenterPredictionState.fresh(cfg)
     if state.x0.shape != (cfg.MAX_PREDICTION_BLOB_NUM, 2, 2) or state.x0.dtype != np.float64:

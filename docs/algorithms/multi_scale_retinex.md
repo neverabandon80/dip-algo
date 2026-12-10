@@ -46,8 +46,8 @@ The port reproduces the original program, including behavior that may look like 
 
 ## Differences and limits
 
-Images with more than 720 * 480 pixels overflow the original's fixed buffers and
-raise `ValueError`.
+The original's fixed buffers hold 720 * 480 pixels, so larger images overflow
+them; this port has no size limit.
 
 ## Implementation
 

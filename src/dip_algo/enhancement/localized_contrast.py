@@ -16,8 +16,8 @@ Original behavior reproduced on purpose: the local average map is never initiali
 image (the original assigns another map twice), so the local average is always 0; pixels whose
 local minimum and maximum coincide divide by zero and become 0.
 
-Difference: images with more than 720 * 480 pixels overflow the original's fixed buffers and
-raise ``ValueError``.
+Difference: the original's fixed buffers hold 720 * 480 pixels, so larger images overflow
+them; this port has no size limit.
 """
 from __future__ import annotations
 
@@ -29,7 +29,6 @@ from numba import njit
 from .._c import as_gray
 
 F32 = np.float32
-_MAX_PIXELS = 720 * 480
 
 
 @dataclass
@@ -130,7 +129,7 @@ def run_contrast_enhancement_using_localized_contrast_manipulation(
     """Local contrast enhancement with propagated minimum/maximum maps (case 2).
 
     Args:
-        image: uint8 gray image (H, W), at most 720 * 480 pixels (fixed work buffers).
+        image: uint8 gray image (H, W), not empty.
         config: Propagation and clipping parameters.
 
     Returns:
@@ -138,6 +137,6 @@ def run_contrast_enhancement_using_localized_contrast_manipulation(
     """
     cfg = config or LocalizedContrastConfig()
     src = as_gray(image)
-    if not 0 < src.size <= _MAX_PIXELS:
-        raise ValueError(f"1 to {_MAX_PIXELS} pixels are supported, got {src.shape[1]}x{src.shape[0]}")
+    if src.size == 0:
+        raise ValueError("image must not be empty")
     return _k_contrast(src, F32(cfg.CONDUCTIVITY_FACTOR), F32(cfg.RESISTANCE_FACTOR))

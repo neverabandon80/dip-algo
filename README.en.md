@@ -71,7 +71,7 @@ Results made with the command line by `examples/make_gallery.py`. More in [docs/
 |---|---|---|---|---|---|
 | [Image effects](docs/algorithms/image_effect.md) | Emboss, dithering, mosaic, mirror, jitter and other effects | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 10/10 (b) | 0.32 (0.19-1.01) |
 | [Basic image processing](docs/algorithms/image_processing.md) | ROI extraction, half-size reduction and two resize methods | own | NumPy, Numba | 4/4 | 0.34 (0.12-1.20) |
-| [Image pyramid](docs/algorithms/image_pyramid_generation.md) | 4-level pyramid by 2x2 averaging (720x480 input only) | own | Numba | 1/1 | 0.22 |
+| [Image pyramid](docs/algorithms/image_pyramid_generation.md) | 4-level pyramid by 2x2 averaging | own | Numba | 1/1 | 0.22 |
 
 ### Color conversion and color constancy (`dip_algo.color`)
 
@@ -98,7 +98,7 @@ Results made with the command line by `examples/make_gallery.py`. More in [docs/
 | Algorithm | Description | Source | Implementation | Equal cases | Speed ratio |
 |---|---|---|---|---|---|
 | [CLAHE](docs/algorithms/clahe.md) | Contrast limited adaptive histogram equalization | [third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 1.28 |
-| [Dehazing](docs/algorithms/dehazing.md) | Single-image haze removal with the dark channel prior (720x480 input only) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.02 |
+| [Dehazing](docs/algorithms/dehazing.md) | Single-image haze removal with the dark channel prior | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.02 |
 | [Image enhancement](docs/algorithms/image_enhancement.md) | Histogram methods, gamma, log, sharpening and lighting compensation (18 methods) | [partly third-party](THIRD_PARTY_NOTICES.md) | Numba | 18/18 | 0.53 (0.03-1.98) |
 | [Image enhancement (IPOL)](docs/algorithms/image_enhancement_ipol.md) | Color balance, retinex, Poisson and curvature-motion enhancement (11 methods) | [third-party](THIRD_PARTY_NOTICES.md) | Numba, numpy.fft | 10/11 (d) | 0.39 (0.00-1.72) |
 | [Localized contrast enhancement](docs/algorithms/localized_contrast.md) | Contrast enhancement from local minimum and maximum maps | own | Numba | 1/1 | 0.62 |
@@ -190,7 +190,7 @@ A C++ build with other compiler options would give other ratios.
 
 * **First call**: Numba compiles a function when it is called for the first time. In the benchmark this took up to 5 seconds. The compiled code is cached for later runs.
 * **Not included**: some algorithms of the original collection are not included for licensing reasons. The interactive selection of a region with the mouse is not included either.
-* **Image size**: `dehazing` and `image_pyramid_generation` accept only 720x480 images, because the original works only with that size. Some other functions accept at most 720x480 pixels.
+* **Image size**: because of fixed 720x480 work buffers, some algorithms of the original (`dehazing`, `image_pyramid_generation` and others) work only with 720x480 images or with at most 720x480 pixels. The port has no such limit. Results at sizes the original does not support are not compared with it.
 * **Reduced input**: the original program halves the image before some algorithms. The port does not; pass an image that is already reduced to get the same result. This applies to `de_noising`, `gaussian_convolution`, `exact_gaussian`, `image_quality_assessment`, `ssim`, `histogram_distance` and the midway equalization of `image_enhancement_ipol`.
 * **Errors**: where a debug build of the original stops at an assertion, the port raises `ValueError`.
 * **Random numbers**: functions that add noise or jitter reproduce `rand()` of Linux (glibc) with seed 1 by default. A Windows build of the original gives other values.
@@ -203,7 +203,7 @@ pip install -e ".[test]"
 pytest
 ```
 
-The expected result is 3910 passed and 8 xfailed. The 8 expected failures are the four cases mentioned above, each with two memory layouts.
+The expected result is 3954 passed, 4 skipped and 8 xfailed. The 8 expected failures are the four cases mentioned above, each with two memory layouts. The 4 skipped tests are fixed-behavior golden tests that have no data yet.
 
 ## License
 

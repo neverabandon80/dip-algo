@@ -16,15 +16,20 @@ Original quirks reproduced on purpose (marked "Original quirk" in the comments):
 * Sampled function: the "column" pass indexes the row-major buffer as ``x*height + y``,
   so it actually transforms ``width`` consecutive runs of ``height`` pixels of the flat
   buffer (the image reinterpreted as a (width, height) array), not image columns.
+  The result is therefore not the distance transform of the image, at 720x480 as well.
+  Compared with a brute-force evaluation of the definition (normalized in the same way):
+  17.2% of the pixels differ for a 720x480 binary image (dark shapes, largest difference
+  240), 96.4% for a 720x480 image with 1% isolated zeros and 85-89% for random binary images
+  of 7x5, 16x9 and 33x17. The same 1D transform applied to real columns gives no difference.
 * Sampled function: the min/max search is ``if (v >= max) max = v; else if (v < min)
   min = v;`` starting from ``min = 100000, max = -100000``. A pixel that is a new
   maximum is never considered for the minimum, so the minimum can be missed (it stays
   100000 for a non-decreasing scan, e.g. a constant image). The normalization then uses
   these values; out-of-range results go through ``SAT_UCHAR``.
 
-Size limits: the sampled-function work buffers are allocated for ``VIDEO_WIDTH x
-VIDEO_HEIGHT`` (720x480 pixels, 1D buffer of max(720, 480) entries), so larger inputs
-overflow them in the original and raise ``ValueError`` here.
+Difference from the original: its sampled-function work buffers are allocated for
+``VIDEO_WIDTH x VIDEO_HEIGHT`` (720x480 pixels, 1D buffer of max(720, 480) entries), so larger
+inputs overflow them. This port allocates them for the input size and has no size limit.
 """
 from __future__ import annotations
 
@@ -35,8 +40,6 @@ from .._c import as_gray
 
 F32 = np.float32
 
-# AlgoSetting.h: work buffers of the sampled-function transform.
-_VIDEO_WIDTH, _VIDEO_HEIGHT = 720, 480
 # DistanceTranformConfig.h: INF = 1E20 (double), stored into float arrays.
 _INF = F32(1e20)
 
@@ -148,17 +151,12 @@ def run_distance_transform_using_sampled_function(src: np.ndarray) -> np.ndarray
         uint8 (H, W) normalized distance image.
 
     Raises:
-        ValueError: if ``src`` is not a non-empty uint8 2D array, if H or W exceeds 720
-            or H*W exceeds 720*480 (the original's fixed work buffers).
+        ValueError: if ``src`` is not a non-empty uint8 2D array.
     """
     src = as_gray(src, "src")
     h, w = src.shape
     if h < 1 or w < 1:
         raise ValueError("src must not be empty")
-    if max(h, w) > max(_VIDEO_WIDTH, _VIDEO_HEIGHT) or h * w > _VIDEO_WIDTH * _VIDEO_HEIGHT:
-        raise ValueError(
-            f"src {w}x{h} overflows the original's work buffers "
-            f"(max side {max(_VIDEO_WIDTH, _VIDEO_HEIGHT)}, max {_VIDEO_WIDTH}*{_VIDEO_HEIGHT} pixels)")
     out = np.zeros((h, w), np.uint8)
     _sampled_function_dt(src, out)
     return out

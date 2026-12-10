@@ -170,9 +170,10 @@ The port reproduces the original program, including behavior that may look like 
   is not compared by the tests.
 * `run_adaptive_edge_detection` does not overwrite its input (outputs are returned,
   arguments are not written).
-* Conditions under which the original asserts, overflows its fixed 720x480 work buffers or
-  reads/writes outside its buffers raise `ValueError`: more than 720 * 480 pixels for
-  Nevatia-Babu and the fast DoG, images smaller than `kernel size - 1` for the classic
+* No size limit from the original's fixed 720x480 work buffers (Nevatia-Babu and the fast
+  DoG): the port sizes them from the input.
+* Conditions under which the original asserts or reads/writes outside its buffers raise
+  `ValueError`: images smaller than `kernel size - 1` for the classic
   detectors with reflection padding, the sizes listed in
   `run_adaptive_edge_detection`, `COMPASS_TYPE` / `LINE_DEGREE_TYPE` / `method`
   outside the asserted ranges, and even or non-positive kernel sizes.

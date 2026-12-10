@@ -37,10 +37,6 @@ def test_argument_validation():
     with pytest.raises(ValueError):
         sd.run_fast_saliency_detection_using_maximum_symmetric_surround(np.zeros((4, 4), np.uint8))
     with pytest.raises(ValueError):
-        sd.run_fast_saliency_detection_using_maximum_symmetric_surround(np.zeros((10, 721, 3), np.uint8))
-    with pytest.raises(ValueError):
-        sd.run_fast_saliency_detection_using_frequency_domain_analysis(np.zeros((481, 720, 3), np.uint8))
-    with pytest.raises(ValueError):
         sd.run_salient_region_detection_using_vsfs(np.zeros((8, 8, 3), np.uint8), sd.SaliencyDetectionConfig(SCALE_NUMBER=7))
 
 

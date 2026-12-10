@@ -116,10 +116,11 @@ Differences from the original (intentional):
   copies it to the output; this port works on a copy and returns it (outputs are
   returned, arguments are not written). The Wiener filters,
   which filter their argument in place in the original, likewise return new arrays.
-* Conditions under which the original asserts, exits, divides by zero, overflows its fixed
-  buffers or reads outside them raise ``ValueError``: images above 720 * 480 pixels for the
-  3x3/5x5 Gaussian (``mHxConvolution``), widths above 1444 / 1442 for the 5x5 / 3x3
-  Wiener ring buffers, images smaller than ``2r + 1`` for the constant-time median
+* No size limit from the original's fixed buffers: the 3x3/5x5 Gaussian work buffer
+  (``mHxConvolution``, 720 * 480 pixels) and the Wiener ring buffers (sized for 720 columns,
+  enough for widths up to 1444 / 1442) are sized from the input here.
+* Conditions under which the original asserts, exits, divides by zero or reads outside its
+  buffers raise ``ValueError``: images smaller than ``2r + 1`` for the constant-time median
   (assert), smaller than 3x3 for the robust diffusion (uninitialized gradient buffer),
   ``W < win_size <= H`` for the running median (reads past the image), invalid SDROM
   thresholds / LUM, sigma, ABVDF ``k`` / center-weight ``lambda`` values (the original
@@ -141,8 +142,6 @@ from .._c import as_bgr, as_gray
 from .._glibc_rand import GlibcRand
 from .._glibc_rand import rand_next as _rand_next
 
-# AlgoSetting.h: VIDEO_WIDTH x VIDEO_HEIGHT, the size of the constructor's work buffers.
-_VIDEO_WIDTH, _VIDEO_HEIGHT = 720, 480
 # NoiseRemovalConfig.h: "#define RAND_MAX 0x7fff" replaces glibc's RAND_MAX (2^31 - 1)
 # while glibc rand() still returns values up to 2^31 - 1.
 _RAND_MAX_MACRO = 0x7FFF
@@ -375,13 +374,6 @@ def _odd_window(name: str, value: int) -> int:
     if value < 1 or value % 2 == 0:
         raise ValueError(f"{name} must be a positive odd number, got {value}")
     return value
-
-
-def _check_video_buffer(src: np.ndarray, what: str) -> None:
-    h, w = src.shape[:2]
-    if h * w > _VIDEO_WIDTH * _VIDEO_HEIGHT:
-        raise ValueError(f"{what}: {w}x{h} exceeds the original's fixed {_VIDEO_WIDTH}x{_VIDEO_HEIGHT} "
-                         f"work buffer (it would write past it)")
 
 
 # ------------------------------------------------------------------ C conversion helpers
@@ -2462,14 +2454,12 @@ def run_3by3_gaussian_filtering(image: np.ndarray) -> np.ndarray:
     renormalized), result ``sum >> 4``.
 
     Args:
-        image: uint8 gray image (H, W), at most 720 * 480 pixels (the original's fixed
-            work buffer; ``ValueError`` otherwise).
+        image: uint8 gray image (H, W).
 
     Returns:
         uint8 (H, W) filtered image.
     """
     src, res = _gray_out(image)
-    _check_video_buffer(src, "run_3by3_gaussian_filtering")
     _k_fast_gauss(src, np.array([1, 2, 1], np.int32), np.int32(16), res)
     return res
 
@@ -2481,14 +2471,12 @@ def run_5by5_gaussian_filtering(image: np.ndarray) -> np.ndarray:
     ``sum / 144``.
 
     Args:
-        image: uint8 gray image (H, W), at most 720 * 480 pixels (``ValueError``
-            otherwise).
+        image: uint8 gray image (H, W).
 
     Returns:
         uint8 (H, W) filtered image.
     """
     src, res = _gray_out(image)
-    _check_video_buffer(src, "run_5by5_gaussian_filtering")
     _k_fast_gauss(src, np.array([1, 3, 4, 3, 1], np.int32), np.int32(144), res)
     return res
 
@@ -3752,16 +3740,12 @@ def run_5by5_wiener_filtering(image: np.ndarray) -> np.ndarray:
     the gray plane); this function returns a new array.
 
     Args:
-        image: uint8 gray image (H, W) with ``W <= 1444`` (the original's ring buffers are
-            sized for 720 columns with spare room; wider images overflow them ->
-            ``ValueError``).
+        image: uint8 gray image (H, W).
 
     Returns:
         uint8 (H, W) filtered image.
     """
     img = as_gray(image).copy()
-    if img.shape[1] > 1444:
-        raise ValueError(f"image width {img.shape[1]} > 1444 overflows the original's 5x5 Wiener buffers")
     if img.size:            # empty image: nothing is written (the original's border reads would hit an empty buffer)
         _k_wiener(img, 5)
     return img
@@ -3774,15 +3758,12 @@ def run_3by3_wiener_filtering(image: np.ndarray) -> np.ndarray:
     lacks the ``* vn3`` factor of the 5x5 variant (reproduced).
 
     Args:
-        image: uint8 gray image (H, W) with ``W <= 1442`` (``ValueError`` otherwise, buffer
-            overflow in the original).
+        image: uint8 gray image (H, W).
 
     Returns:
         uint8 (H, W) filtered image.
     """
     img = as_gray(image).copy()
-    if img.shape[1] > 1442:
-        raise ValueError(f"image width {img.shape[1]} > 1442 overflows the original's 3x3 Wiener buffers")
     if img.size:            # empty image: nothing is written (the original's border reads would hit an empty buffer)
         _k_wiener(img, 3)
     return img

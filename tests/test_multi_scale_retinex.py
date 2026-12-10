@@ -19,6 +19,4 @@ def test_golden(case, in_dir, layout):
 
 def test_errors():
     with pytest.raises(ValueError):
-        mr.run_multi_scale_retinex(np.zeros((481, 720, 3), np.uint8))
-    with pytest.raises(ValueError):
         mr.run_multi_scale_retinex(np.zeros((8, 8, 3), np.uint8), mr.MultiScaleRetinexConfig(NSCALES=9))

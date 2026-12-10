@@ -348,10 +348,11 @@ The port reproduces the original program, including behavior that may look like 
   copies it to the output; this port works on a copy and returns it (outputs are
   returned, arguments are not written). The Wiener filters,
   which filter their argument in place in the original, likewise return new arrays.
-* Conditions under which the original asserts, exits, divides by zero, overflows its fixed
-  buffers or reads outside them raise `ValueError`: images above 720 * 480 pixels for the
-  3x3/5x5 Gaussian (`mHxConvolution`), widths above 1444 / 1442 for the 5x5 / 3x3
-  Wiener ring buffers, images smaller than `2r + 1` for the constant-time median
+* No size limit from the original's fixed buffers: the 3x3/5x5 Gaussian work buffer
+  (`mHxConvolution`, 720 * 480 pixels) and the Wiener ring buffers (sized for 720 columns,
+  enough for widths up to 1444 / 1442) are sized from the input here.
+* Conditions under which the original asserts, exits, divides by zero or reads outside its
+  buffers raise `ValueError`: images smaller than `2r + 1` for the constant-time median
   (assert), smaller than 3x3 for the robust diffusion (uninitialized gradient buffer),
   `W < win_size <= H` for the running median (reads past the image), invalid SDROM
   thresholds / LUM, sigma, ABVDF `k` / center-weight `lambda` values (the original

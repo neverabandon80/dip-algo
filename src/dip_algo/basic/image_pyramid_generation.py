@@ -4,14 +4,12 @@
 of the gray input, each further level averages 2x2 blocks of the previous one
 (``(a + b + c + d) >> 2``, no Gaussian filtering). Numba loop mirroring the C code.
 
-Size restriction (original behavior): the pyramid level sizes are fixed in the
-constructor from ``VIDEO_WIDTH x VIDEO_HEIGHT`` (720x480), not from the input.
-``MakeBasicImagePyramid`` always ``memcpy``s 720*480 bytes from the source buffer and
-treats it as 720 pixels wide. A smaller input therefore makes the original read past
-the end of the source buffer (segfault on the small synthetic inputs, heap garbage in
-the output on the larger test images), and a larger one would be reinterpreted with the
-wrong row stride. Only 720x480 input gives a meaningful result, so this port raises
-``ValueError`` for any other size.
+Difference from the original: the original fixes the level sizes in the constructor from
+``VIDEO_WIDTH x VIDEO_HEIGHT`` (720x480) and always ``memcpy``s 720*480 bytes from the
+source, so only 720x480 input gives a meaningful result (smaller inputs read past the source
+buffer, larger ones are read with the wrong row stride). This port takes the level sizes from
+the input: level ``k`` is ``(H >> k, W >> k)``. For 720x480 input the result is the
+original's.
 """
 from __future__ import annotations
 
@@ -19,9 +17,6 @@ import numpy as np
 from numba import njit
 
 from .._c import as_gray
-
-# AlgoSetting.h: the pyramid sizes are derived from VIDEO_WIDTH x VIDEO_HEIGHT.
-_VIDEO_WIDTH, _VIDEO_HEIGHT = 720, 480
 
 # ImagePyramidGenerationConfig.h (a structural constant, not a tunable parameter).
 MAX_PYRAMID_LEVEL_NUMBER = 4
@@ -55,25 +50,18 @@ def make_half_size_image_for_pyramid(src: np.ndarray) -> np.ndarray:
 
 
 def make_basic_image_pyramid(gray: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """``MakeBasicImagePyramid``: build the 4-level pyramid of a 720x480 gray image.
+    """``MakeBasicImagePyramid``: build the 4-level pyramid of a gray image.
 
     Args:
-        gray: uint8 (480, 720) gray image.
+        gray: uint8 (H, W) gray image.
 
     Returns:
-        ``(level0, level1, level2, level3)``: uint8 images of 720x480, 360x240, 180x120
-        and 90x60 pixels; level 0 is a copy of the input, every further level is the
-        2x2 block average of the previous level.
-
-    Raises:
-        ValueError: if the input is not a uint8 (480, 720) array (the original level
-            sizes are fixed to 720x480, see the module docstring).
+        ``(level0, level1, level2, level3)``: uint8 images of ``(H >> k, W >> k)`` pixels
+        (720x480, 360x240, 180x120 and 90x60 for 720x480 input); level 0 is a copy of the
+        input, every further level is the 2x2 block average of the previous level (an odd
+        last row/column is ignored).
     """
     gray = as_gray(gray, "gray")
-    if gray.shape != (_VIDEO_HEIGHT, _VIDEO_WIDTH):
-        raise ValueError(
-            f"gray must be {_VIDEO_WIDTH}x{_VIDEO_HEIGHT} (the original pyramid has fixed "
-            f"720x480 levels), got {gray.shape[1]}x{gray.shape[0]}")
     levels = [gray.copy()]
     for _ in range(1, MAX_PYRAMID_LEVEL_NUMBER):
         levels.append(make_half_size_image_for_pyramid(levels[-1]))

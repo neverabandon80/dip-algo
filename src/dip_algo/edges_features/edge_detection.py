@@ -93,9 +93,10 @@ Differences from the original (intentional):
   is not compared by the tests.
 * :func:`run_adaptive_edge_detection` does not overwrite its input (outputs are returned,
   arguments are not written).
-* Conditions under which the original asserts, overflows its fixed 720x480 work buffers or
-  reads/writes outside its buffers raise ``ValueError``: more than 720 * 480 pixels for
-  Nevatia-Babu and the fast DoG, images smaller than ``kernel size - 1`` for the classic
+* No size limit from the original's fixed 720x480 work buffers (Nevatia-Babu and the fast
+  DoG): the port sizes them from the input.
+* Conditions under which the original asserts or reads/writes outside its buffers raise
+  ``ValueError``: images smaller than ``kernel size - 1`` for the classic
   detectors with reflection padding, the sizes listed in
   :func:`run_adaptive_edge_detection`, ``COMPASS_TYPE`` / ``LINE_DEGREE_TYPE`` / ``method``
   outside the asserted ranges, and even or non-positive kernel sizes.
@@ -112,8 +113,6 @@ from numba import njit
 from .._c import as_gray, f2i32 as _f2i32, f2u8 as _f2u8, sat_uchar_i as _sat_i
 
 F32 = np.float32
-# AlgoSetting.h: VIDEO_WIDTH x VIDEO_HEIGHT, the size of the constructor's work buffers.
-_VIDEO_WIDTH, _VIDEO_HEIGHT = 720, 480
 _DOG_PI = 3.141592                   # EdgeDetectionConfig.h DOG_PI
 
 
@@ -183,13 +182,6 @@ class EdgeDetectionConfig:
 
 def _cfg(config: EdgeDetectionConfig | None) -> EdgeDetectionConfig:
     return config if config is not None else EdgeDetectionConfig()
-
-
-def _check_video_buffer(src: np.ndarray, what: str) -> None:
-    h, w = src.shape
-    if h * w > _VIDEO_WIDTH * _VIDEO_HEIGHT:
-        raise ValueError(f"{what}: {w}x{h} exceeds the original's fixed {_VIDEO_WIDTH}x{_VIDEO_HEIGHT} "
-                         f"work buffer (it would write past it)")
 
 
 # ------------------------------------------------------------------ C conversion helpers
@@ -295,13 +287,12 @@ def run_nevatia_edge_detection(image: np.ndarray) -> np.ndarray:
     scaled by 0.01, C ``float``), normalized to 0..255 by the interior minimum/maximum.
 
     Args:
-        image: uint8 gray image (H, W), at most 720 * 480 pixels (fixed work buffer).
+        image: uint8 gray image (H, W).
 
     Returns:
         uint8 (H, W) edge magnitude; all zero when the interior is constant.
     """
     src = as_gray(image)
-    _check_video_buffer(src, "run_nevatia_edge_detection")
     out = np.zeros(src.shape, np.uint8)
     _k_nevatia(src, _NEVATIA_MASKS, out)
     return out
@@ -826,10 +817,9 @@ def run_edge_detection_using_fast_dog(image: np.ndarray) -> np.ndarray:
     skip taps outside the image, difference saturated to 0..255.
 
     Args:
-        image: uint8 gray image (H, W), at most 720 * 480 pixels (fixed work buffers).
+        image: uint8 gray image (H, W).
     """
     src = as_gray(image)
-    _check_video_buffer(src, "run_edge_detection_using_fast_dog")
     out = np.zeros(src.shape, np.uint8)
     _k_fast_dog(src, out)
     return out

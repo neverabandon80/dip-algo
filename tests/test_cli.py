@@ -210,9 +210,9 @@ def test_errors(tmp_path, capsys):
     cv2.imwrite(str(tmp_path / "a.png"), syn.single_inputs(False)["shapes_64x48"])
     for out in ("o.unknown", "missing_dir/o.png"):
         assert cli.main(["image_binarization.run_otsu", str(tmp_path / "a.png"), "-o", str(tmp_path / out)]) == 1
-    # ValueError of the function (720x480 only)
-    assert cli.main(["dehazing.run_dehzing_using_dark_channel_prior", str(tmp_path / "a.png"),
-                     "-o", str(tmp_path / "o.png")]) == 1
+    # ValueError of the function (transmission factor of 0 or less)
+    assert cli.main(["dehazing.run_dehazing_using_dark_channel_prior", str(tmp_path / "a.png"),
+                     "-o", str(tmp_path / "o.png"), "--t-min", "0"]) == 1
     with pytest.raises(SystemExit) as e:  # value outside the allowed ones
         cli.main(["image_effect.make_mirrored_image", str(tmp_path / "a.png"), "-o", str(tmp_path / "o.png"),
                   "--method", "7"])

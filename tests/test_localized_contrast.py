@@ -21,6 +21,6 @@ def test_golden(case, in_dir, layout):
     check_outputs(got, in_dir, man)
 
 
-def test_size_limit():
+def test_empty_image():
     with pytest.raises(ValueError):
-        lc.run_contrast_enhancement_using_localized_contrast_manipulation(np.zeros((481, 720), np.uint8))
+        lc.run_contrast_enhancement_using_localized_contrast_manipulation(np.zeros((0, 5), np.uint8))

@@ -71,9 +71,6 @@ _FLT_MAX = F32(3.4028234663852886e38)
 _DBL_EPSILON = 2.220446049250313e-16
 _DBL_MAX = 1.7976931348623157e308
 
-# AlgoSetting.h: member work buffers are allocated for VIDEO_WIDTH columns.
-_VIDEO_WIDTH = 720
-
 OBJECT, BACKGROUND = 255, 0
 
 
@@ -1615,19 +1612,16 @@ def run_thresholding_using_local_mean(image: np.ndarray, use_inverse: Literal[0,
     8-bit inputs, so int64 is used.
 
     Args:
-        image: uint8 gray image (H, W), at most 720 pixels wide.
+        image: uint8 gray image (H, W) (the original's 720-entry column-sum buffer limits
+            it to 720 pixels wide; the port has no limit).
         use_inverse: 1 inverts the result.
 
     Returns:
         uint8 binary image (H, W).
 
-    Raises:
-        ValueError: If the width exceeds the original's 720-entry column-sum buffer.
     """
     img = as_gray(image)
     h, w = img.shape
-    if w > _VIDEO_WIDTH:
-        raise ValueError(f"run_thresholding_using_local_mean: width {w} exceeds the original's {_VIDEO_WIDTH}-column buffer")
     log_w = 4
     while log_w < 8 and (1 << log_w) < ((w + 7) >> 3):
         log_w += 1

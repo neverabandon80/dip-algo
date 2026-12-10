@@ -71,7 +71,7 @@ dip-algo variational_of.run_variational_optical_flow frame1.png frame2.png -o fl
 |---|---|---|---|---|---|
 | [image_effect](docs/algorithms/image_effect.md) | 엠보싱, 디더링, 모자이크, 반전, 지터 등의 효과 | [일부 외부](THIRD_PARTY_NOTICES.md) | Numba | 10/10 (b) | 0.32 (0.19-1.01) |
 | [image_processing](docs/algorithms/image_processing.md) | ROI 추출, 절반 축소, 크기 변경 2종 | 원 작성자 | NumPy, Numba | 4/4 | 0.34 (0.12-1.20) |
-| [image_pyramid_generation](docs/algorithms/image_pyramid_generation.md) | 2x2 평균으로 만드는 4단계 피라미드(720x480 전용) | 원 작성자 | Numba | 1/1 | 0.22 |
+| [image_pyramid_generation](docs/algorithms/image_pyramid_generation.md) | 2x2 평균으로 만드는 4단계 피라미드 | 원 작성자 | Numba | 1/1 | 0.22 |
 
 ### 색 변환과 색 항상성 (`dip_algo.color`)
 
@@ -98,7 +98,7 @@ dip-algo variational_of.run_variational_optical_flow frame1.png frame2.png -o fl
 | 알고리즘 | 설명 | 출처 | 구현 | 일치한 case | 속도 비율 |
 |---|---|---|---|---|---|
 | [clahe](docs/algorithms/clahe.md) | 대비 제한 적응 히스토그램 평활화(CLAHE) | [외부](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 1.28 |
-| [dehazing](docs/algorithms/dehazing.md) | 어두운 채널 사전 지식을 이용한 안개 제거(720x480 전용) | [일부 외부](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.02 |
+| [dehazing](docs/algorithms/dehazing.md) | 어두운 채널 사전 지식을 이용한 안개 제거 | [일부 외부](THIRD_PARTY_NOTICES.md) | Numba | 1/1 | 0.02 |
 | [image_enhancement](docs/algorithms/image_enhancement.md) | 히스토그램 기법, 감마, 로그, 선명화, 조명 보정(18종) | [일부 외부](THIRD_PARTY_NOTICES.md) | Numba | 18/18 | 0.53 (0.03-1.98) |
 | [image_enhancement_ipol](docs/algorithms/image_enhancement_ipol.md) | 색 균형, 레티넥스, 포아송, 곡률 운동 기반 개선(11종) | [외부](THIRD_PARTY_NOTICES.md) | Numba, numpy.fft | 10/11 (d) | 0.39 (0.00-1.72) |
 | [localized_contrast](docs/algorithms/localized_contrast.md) | 국소 최소·최대 맵을 이용한 대비 개선 | 원 작성자 | Numba | 1/1 | 0.62 |
@@ -190,7 +190,7 @@ C++ 컴파일 옵션을 바꾸면 비율도 달라집니다.
 
 * **첫 호출**: Numba는 함수를 처음 호출할 때 컴파일합니다. 벤치마크에서는 최대 5초가 걸렸습니다. 컴파일한 코드는 캐시에 남아 다음 실행부터 쓰입니다.
 * **포함하지 않은 것**: 라이선스 사유로 원본의 일부 알고리즘은 포함하지 않았습니다. 마우스로 영역을 고르는 대화형 기능도 포함하지 않았습니다.
-* **영상 크기**: `dehazing`과 `image_pyramid_generation`은 원본이 720x480에서만 동작하므로 720x480 영상만 받습니다. 최대 720x480픽셀까지만 받는 함수도 있습니다.
+* **영상 크기**: 원본은 고정된 720x480 작업 버퍼 때문에 일부 알고리즘(`dehazing`, `image_pyramid_generation` 등)이 720x480 또는 최대 720x480픽셀에서만 동작합니다. Python 코드는 이 제한이 없습니다. 원본이 동작하지 않는 크기의 결과는 원본과 비교하지 않았습니다.
 * **축소한 입력**: 원본 프로그램은 일부 알고리즘을 실행하기 전에 영상을 절반으로 줄입니다. Python 코드는 줄이지 않으므로, 같은 결과를 얻으려면 이미 줄인 영상을 넣어야 합니다. `de_noising`, `gaussian_convolution`, `exact_gaussian`, `image_quality_assessment`, `ssim`, `histogram_distance`, 그리고 `image_enhancement_ipol`의 미드웨이 평활화가 여기에 해당합니다.
 * **오류**: 원본의 디버그 빌드가 assert로 멈추는 조건에서는 `ValueError`를 냅니다.
 * **난수**: 잡음이나 지터를 더하는 함수는 Linux(glibc)의 `rand()`를 재현하며 기본 시드는 1입니다. Windows에서 빌드한 원본과는 값이 다릅니다.
@@ -203,7 +203,7 @@ pip install -e ".[test]"
 pytest
 ```
 
-3910 passed, 8 xfailed가 나와야 합니다. 예상된 실패 8개는 위의 네 case를 메모리 배치 두 가지로 각각 실행한 것입니다.
+3954 passed, 4 skipped, 8 xfailed가 나와야 합니다. 예상된 실패 8개는 위의 네 case를 메모리 배치 두 가지로 각각 실행한 것입니다. 건너뛰는 4개는 아직 데이터가 없는 수정본 골든 테스트입니다.
 
 ## 라이선스
 

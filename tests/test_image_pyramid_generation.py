@@ -37,10 +37,6 @@ def test_half_size_truncating_average():
     np.testing.assert_array_equal(ipg.make_half_size_image_for_pyramid(src), [[1, 254]])
 
 
-def test_rejects_other_sizes():
-    with pytest.raises(ValueError):
-        ipg.make_basic_image_pyramid(np.zeros((48, 64), np.uint8))
-    with pytest.raises(ValueError):
-        ipg.make_basic_image_pyramid(np.zeros((481, 720), np.uint8))
+def test_rejects_color():
     with pytest.raises(ValueError):
         ipg.make_basic_image_pyramid(np.zeros((480, 720, 3), np.uint8))

@@ -138,10 +138,6 @@ def test_rejects_wrong_inputs():
         bcp.predict_blob_center_using_kalman(g, c, np.zeros((8, 9, 3), np.uint8))
     with pytest.raises(ValueError):
         bcp.predict_blob_center_using_kalman(c, c, c)
-    big = np.zeros((481, 720), np.uint8)
-    with pytest.raises(ValueError, match="label buffer"):
-        bcp.predict_blob_center_using_kalman(big, np.zeros(big.shape + (3,), np.uint8),
-                                             np.zeros(big.shape + (3,), np.uint8))
     with pytest.raises(ValueError, match="state"):
         bcp.predict_blob_center_using_kalman(g, c, c, bcp.BlobCenterPredictionState(np.zeros((10, 2, 2))))
 
