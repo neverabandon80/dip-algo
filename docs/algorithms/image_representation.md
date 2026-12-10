@@ -60,8 +60,8 @@ original.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_REPRESENTATION:10 | 5/5 | 0.581 | 0.433 | 0.75 | 224 |
-| IMAGE_REPRESENTATION:11 | 5/5 | 0.614 | 0.112 | 0.18 | 0 |
+| IMAGE_REPRESENTATION:10 | 5/5 | 0.581 | 0.456 | 0.78 | 237 |
+| IMAGE_REPRESENTATION:11 | 5/5 | 0.614 | 0.113 | 0.18 | 0 |
 | IMAGE_REPRESENTATION:12 | 5/5 | 0.239 | 0.027 | 0.11 | 0 |
 | IMAGE_REPRESENTATION:13 | 5/5 | 0.264 | 0.048 | 0.18 | 0 |
 

@@ -1,11 +1,11 @@
 {
  "OPTICAL_FLOW_2": {
   "cpp_median_ms": 104.646603,
-  "first_call_ms": 2910.688530188054,
-  "median_ms": 75.52667241543531,
+  "first_call_ms": 2895.7981332205236,
+  "median_ms": 80.24849509820342,
   "n": 40,
   "pass": true,
-  "ratio": 0.7217307609635003,
+  "ratio": 0.7668523659406643,
   "threads": 1,
   "warmup": 2
  }

@@ -1,41 +1,41 @@
 {
  "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_2": {
   "cpp_median_ms": 8.977634,
-  "first_call_ms": 603.1665038317442,
-  "median_ms": 12.127259047701955,
+  "first_call_ms": 646.7951778322458,
+  "median_ms": 12.744984589517117,
   "n": 40,
   "pass": true,
-  "ratio": 1.3508301906384192,
+  "ratio": 1.4196373554008903,
   "threads": 1,
   "warmup": 2
  },
  "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_4": {
   "cpp_median_ms": 71.70214,
-  "first_call_ms": 563.2073767483234,
-  "median_ms": 16.905343858525157,
+  "first_call_ms": 574.673606082797,
+  "median_ms": 16.97199186310172,
   "n": 40,
   "pass": true,
-  "ratio": 0.23577181738962263,
+  "ratio": 0.2367013294596468,
   "threads": 1,
   "warmup": 2
  },
  "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_5": {
   "cpp_median_ms": 45.590965499999996,
-  "first_call_ms": 561.3067247904837,
-  "median_ms": 34.45723024196923,
+  "first_call_ms": 580.0988059490919,
+  "median_ms": 34.97209935449064,
   "n": 40,
   "pass": true,
-  "ratio": 0.7557907551216311,
+  "ratio": 0.767083981901867,
   "threads": 1,
   "warmup": 2
  },
  "EDGE_PRESERVING_AND_INTENSITY_SMOOTHING_6": {
   "cpp_median_ms": 145.302456,
-  "first_call_ms": 513.8651821762323,
-  "median_ms": 127.73230322636664,
+  "first_call_ms": 520.3537959605455,
+  "median_ms": 127.99528101459146,
   "n": 40,
   "pass": true,
-  "ratio": 0.8790787626216492,
+  "ratio": 0.8808886273373896,
   "threads": 1,
   "warmup": 2
  }

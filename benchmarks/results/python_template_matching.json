@@ -1,21 +1,21 @@
 {
  "TEMPLATE_MATCHING_1": {
   "cpp_median_ms": 0.512926,
-  "first_call_ms": 322.84141704440117,
-  "median_ms": 0.5312860012054443,
+  "first_call_ms": 337.17380790039897,
+  "median_ms": 0.5192593671381474,
   "n": 40,
   "pass": true,
-  "ratio": 1.0357946393932933,
+  "ratio": 1.0123475260332824,
   "threads": 1,
   "warmup": 2
  },
  "TEMPLATE_MATCHING_2": {
   "cpp_median_ms": 0.2475995,
-  "first_call_ms": 267.9586410522461,
-  "median_ms": 0.272165983915329,
+  "first_call_ms": 276.8957787193358,
+  "median_ms": 0.286763533949852,
   "n": 40,
   "pass": true,
-  "ratio": 1.0992186329751432,
+  "ratio": 1.1581749314915901,
   "threads": 1,
   "warmup": 2
  }

@@ -1,11 +1,11 @@
 {
  "KLT_TRACKER_1": {
   "cpp_median_ms": 68.937944,
-  "first_call_ms": 1920.425924938172,
-  "median_ms": 23.26701837591827,
+  "first_call_ms": 1941.3322838954628,
+  "median_ms": 22.71019550971687,
   "n": 40,
   "pass": true,
-  "ratio": 0.33750670568182695,
+  "ratio": 0.3294295447760506,
   "threads": 1,
   "warmup": 2
  }

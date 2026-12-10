@@ -84,13 +84,13 @@ dependent; no fastmath). No OpenCV.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_QUALITY_ASSESSMENT:1 | 5/5 | 0.824 | 0.507 | 0.61 | 630 |
-| IMAGE_QUALITY_ASSESSMENT:2 | 5/5 | 0.754 | 0.435 | 0.58 | 654 |
-| IMAGE_QUALITY_ASSESSMENT:3 | 5/5 | 0.785 | 0.443 | 0.56 | 654 |
-| IMAGE_QUALITY_ASSESSMENT:4 | 5/5 | 0.995 | 0.719 | 0.72 | 768 |
-| IMAGE_QUALITY_ASSESSMENT:5 | 5/5 | 0.814 | 0.527 | 0.65 | 714 |
-| IMAGE_QUALITY_ASSESSMENT:6 | 5/5 (c) | 1.890 | 1.400 | 0.74 | 895 |
-| IMAGE_QUALITY_ASSESSMENT:7 | 5/5 | 0.952 | 0.634 | 0.67 | 712 |
+| IMAGE_QUALITY_ASSESSMENT:1 | 5/5 | 0.824 | 0.534 | 0.65 | 670 |
+| IMAGE_QUALITY_ASSESSMENT:2 | 5/5 | 0.754 | 0.441 | 0.58 | 658 |
+| IMAGE_QUALITY_ASSESSMENT:3 | 5/5 | 0.785 | 0.442 | 0.56 | 659 |
+| IMAGE_QUALITY_ASSESSMENT:4 | 5/5 | 0.995 | 0.754 | 0.76 | 790 |
+| IMAGE_QUALITY_ASSESSMENT:5 | 5/5 | 0.814 | 0.529 | 0.65 | 731 |
+| IMAGE_QUALITY_ASSESSMENT:6 | 5/5 (c) | 1.890 | 1.443 | 0.76 | 918 |
+| IMAGE_QUALITY_ASSESSMENT:7 | 5/5 | 0.952 | 0.641 | 0.67 | 721 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

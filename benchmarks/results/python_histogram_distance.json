@@ -1,11 +1,11 @@
 {
  "IMAGE_QUALITY_ASSESSMENT_10": {
   "cpp_median_ms": 1.169264,
-  "first_call_ms": 1051.1349900625646,
-  "median_ms": 0.8955888915807009,
+  "first_call_ms": 1198.085003066808,
+  "median_ms": 0.956214964389801,
   "n": 40,
   "pass": true,
-  "ratio": 0.7659424146990763,
+  "ratio": 0.8177921875554203,
   "threads": 1,
   "warmup": 2
  }

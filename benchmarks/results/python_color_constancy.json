@@ -1,31 +1,31 @@
 {
  "COLOR_CONSTANCY_1": {
   "cpp_median_ms": 8.026061,
-  "first_call_ms": 390.4350590892136,
-  "median_ms": 6.917449412867427,
+  "first_call_ms": 404.50942935422063,
+  "median_ms": 7.169298594817519,
   "n": 40,
   "pass": true,
-  "ratio": 0.861873515896207,
+  "ratio": 0.8932524428630082,
   "threads": 1,
   "warmup": 2
  },
  "COLOR_CONSTANCY_2": {
   "cpp_median_ms": 8.130363,
-  "first_call_ms": 382.8075942583382,
-  "median_ms": 6.862095091491938,
+  "first_call_ms": 417.09977108985186,
+  "median_ms": 7.128726923838258,
   "n": 40,
   "pass": true,
-  "ratio": 0.8440084522046479,
+  "ratio": 0.8768030312838748,
   "threads": 1,
   "warmup": 2
  },
  "COLOR_CONSTANCY_3": {
   "cpp_median_ms": 1.9857399999999998,
-  "first_call_ms": 378.9575221017003,
-  "median_ms": 0.9445964824408293,
+  "first_call_ms": 398.9692581817508,
+  "median_ms": 0.9624774102121592,
   "n": 40,
   "pass": true,
-  "ratio": 0.47568991028071617,
+  "ratio": 0.48469457744325,
   "threads": 1,
   "warmup": 2
  }

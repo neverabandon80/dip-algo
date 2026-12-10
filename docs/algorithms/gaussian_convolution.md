@@ -68,7 +68,7 @@ last bits, which the uint8 results round away unless a value ties at x.5.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_REPRESENTATION:23 | 5/5 | 10.194 | 7.903 | 0.78 | 2262 |
+| IMAGE_REPRESENTATION:23 | 5/5 | 10.194 | 8.553 | 0.84 | 2464 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

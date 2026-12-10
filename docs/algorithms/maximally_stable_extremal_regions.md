@@ -107,7 +107,7 @@ with Python `math.cos`/`math.sin` (glibc libm, as called by the original) for th
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| MSER_PROCESSING:1 | 5/5 | 56.853 | 41.137 | 0.72 | 1873 |
+| MSER_PROCESSING:1 | 5/5 | 56.853 | 34.076 | 0.60 | 1930 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

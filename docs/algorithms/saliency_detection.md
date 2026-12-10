@@ -70,9 +70,9 @@ Numba would otherwise promote mixed float32/literal arithmetic to float64.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| SALIENCY_DETECTION:1 | 1/1 | 12.669 | 6.672 | 0.53 | 767 |
-| SALIENCY_DETECTION:3 | 4/4 | 31.361 | 13.663 | 0.44 | 1473 |
-| SALIENCY_DETECTION:4 | 4/4 | 29.016 | 12.035 | 0.41 | 1212 |
+| SALIENCY_DETECTION:1 | 1/1 | 12.669 | 6.936 | 0.55 | 788 |
+| SALIENCY_DETECTION:3 | 4/4 | 31.361 | 13.908 | 0.44 | 1492 |
+| SALIENCY_DETECTION:4 | 4/4 | 29.016 | 12.236 | 0.42 | 1170 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

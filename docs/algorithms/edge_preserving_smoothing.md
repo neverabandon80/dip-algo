@@ -114,10 +114,10 @@ exists in the original, so no cv2 is used.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:2 | 5/5 | 8.978 | 12.127 | 1.35 | 603 |
-| EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:4 | 5/5 | 71.702 | 16.905 | 0.24 | 563 |
-| EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:5 | 5/5 | 45.591 | 34.457 | 0.76 | 561 |
-| EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:6 | 5/5 | 145.302 | 127.732 | 0.88 | 514 |
+| EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:2 | 5/5 | 8.978 | 12.745 | 1.42 | 647 |
+| EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:4 | 5/5 | 71.702 | 16.972 | 0.24 | 575 |
+| EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:5 | 5/5 | 45.591 | 34.972 | 0.77 | 580 |
+| EDGE_PRESERVING_AND_INTENSITY_SMOOTHING:6 | 5/5 | 145.302 | 127.995 | 0.88 | 520 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

@@ -47,6 +47,6 @@ original's.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_PYRAMID_GENERATION:1 | 1/1 | 0.120 | 0.026 | 0.22 | 175 |
+| IMAGE_PYRAMID_GENERATION:1 | 1/1 | 0.120 | 0.028 | 0.23 | 188 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.

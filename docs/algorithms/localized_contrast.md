@@ -55,7 +55,7 @@ division).
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_ENHANCEMENT:2 | 5/5 | 17.016 | 10.508 | 0.62 | 1213 |
+| IMAGE_ENHANCEMENT:2 | 5/5 | 17.016 | 10.596 | 0.62 | 1243 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

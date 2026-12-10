@@ -1,11 +1,11 @@
 {
  "IMAGE_ENHANCEMENT_1": {
   "cpp_median_ms": 1.50793,
-  "first_call_ms": 952.4008529260755,
-  "median_ms": 1.9272554200142622,
+  "first_call_ms": 976.6768594272435,
+  "median_ms": 1.9713486544787884,
   "n": 40,
   "pass": true,
-  "ratio": 1.27808016288174,
+  "ratio": 1.3073210656189533,
   "threads": 1,
   "warmup": 2
  }

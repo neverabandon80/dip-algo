@@ -1,11 +1,11 @@
 {
  "STEREO_MATCHING_7": {
   "cpp_median_ms": 9406.7649465,
-  "first_call_ms": 3021.746253129095,
-  "median_ms": 1264.074620557949,
+  "first_call_ms": 3064.347127918154,
+  "median_ms": 1261.6382299456745,
   "n": 40,
   "pass": true,
-  "ratio": 0.1343793140093584,
+  "ratio": 0.13412030991750204,
   "threads": 1,
   "warmup": 2
  }

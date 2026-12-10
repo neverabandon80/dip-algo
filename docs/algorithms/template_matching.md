@@ -60,8 +60,8 @@ parameters, so there is no Config dataclass.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| TEMPLATE_MATCHING:1 | 2/2 | 0.513 | 0.531 | 1.04 | 323 |
-| TEMPLATE_MATCHING:2 | 2/2 | 0.248 | 0.272 | 1.10 | 268 |
+| TEMPLATE_MATCHING:1 | 2/2 | 0.513 | 0.519 | 1.01 | 337 |
+| TEMPLATE_MATCHING:2 | 2/2 | 0.248 | 0.287 | 1.16 | 277 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

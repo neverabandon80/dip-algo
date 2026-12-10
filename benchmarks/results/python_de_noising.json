@@ -1,11 +1,11 @@
 {
  "DE_NOISING_1": {
   "cpp_median_ms": 2238.8777785,
-  "first_call_ms": 1522.5702091120183,
-  "median_ms": 440.6792111694813,
+  "first_call_ms": 1539.5668633282185,
+  "median_ms": 443.9387561287731,
   "n": 40,
   "pass": true,
-  "ratio": 0.19683040110600716,
+  "ratio": 0.19828628449124297,
   "threads": 1,
   "warmup": 2
  }

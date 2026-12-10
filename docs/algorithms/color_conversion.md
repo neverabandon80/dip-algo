@@ -67,19 +67,19 @@ promote mixed float32/int or float32/literal arithmetic to float64.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| COLOR_CONVERSION:1 | 4/4 | 0.715 | 0.391 | 0.55 | 268 |
-| COLOR_CONVERSION:2 | 4/4 | 0.992 | 1.219 | 1.23 | 2 |
-| COLOR_CONVERSION:4 | 4/4 | 4.834 | 3.901 | 0.81 | 382 |
-| COLOR_CONVERSION:5 | 4/4 | 4.928 | 4.130 | 0.84 | 383 |
-| COLOR_CONVERSION:6 | 4/4 | 6.705 | 3.927 | 0.59 | 364 |
-| COLOR_CONVERSION:7 | 4/4 | 0.577 | 0.313 | 0.54 | 0 |
-| COLOR_CONVERSION:8 | 4/4 | 0.924 | 0.810 | 0.88 | 265 |
-| COLOR_CONVERSION:9 | 4/4 | 2.497 | 1.725 | 0.69 | 380 |
-| COLOR_CONVERSION:10 | 4/4 | 2.089 | 1.830 | 0.88 | 329 |
-| COLOR_CONVERSION:11 | 4/4 | 2.072 | 1.508 | 0.73 | 2 |
-| COLOR_CONVERSION:12 | 4/4 | 3.330 | 2.456 | 0.74 | 372 |
-| COLOR_CONVERSION:13 | 4/4 | 3.533 | 2.687 | 0.76 | 325 |
-| COLOR_CONVERSION:14 | 4/4 | 2.071 | 1.787 | 0.86 | 321 |
+| COLOR_CONVERSION:1 | 4/4 | 0.715 | 0.394 | 0.55 | 276 |
+| COLOR_CONVERSION:2 | 4/4 | 0.992 | 1.250 | 1.26 | 1 |
+| COLOR_CONVERSION:4 | 4/4 | 4.834 | 4.207 | 0.87 | 410 |
+| COLOR_CONVERSION:5 | 4/4 | 4.928 | 4.315 | 0.88 | 416 |
+| COLOR_CONVERSION:6 | 4/4 | 6.705 | 3.801 | 0.57 | 361 |
+| COLOR_CONVERSION:7 | 4/4 | 0.577 | 0.311 | 0.54 | 0 |
+| COLOR_CONVERSION:8 | 4/4 | 0.924 | 0.832 | 0.90 | 267 |
+| COLOR_CONVERSION:9 | 4/4 | 2.497 | 1.730 | 0.69 | 386 |
+| COLOR_CONVERSION:10 | 4/4 | 2.089 | 1.864 | 0.89 | 349 |
+| COLOR_CONVERSION:11 | 4/4 | 2.072 | 2.994 | 1.44 | 4 |
+| COLOR_CONVERSION:12 | 4/4 | 3.330 | 2.503 | 0.75 | 388 |
+| COLOR_CONVERSION:13 | 4/4 | 3.533 | 2.856 | 0.81 | 360 |
+| COLOR_CONVERSION:14 | 4/4 | 2.071 | 1.779 | 0.86 | 321 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

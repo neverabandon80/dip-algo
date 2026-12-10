@@ -179,30 +179,30 @@ evaluation order; all floating-point accumulations keep the C order. No OpenCV i
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_BINARIZATION:1 | 5/5 | 4.028 | 4.714 | 1.17 | 755 |
-| IMAGE_BINARIZATION:2 | 5/5 | 12.695 | 5.774 | 0.45 | 576 |
-| IMAGE_BINARIZATION:3 | 5/5 | 43.559 | 47.807 | 1.10 | 580 |
-| IMAGE_BINARIZATION:4 | 5/5 | 8.836 | 8.952 | 1.01 | 796 |
-| IMAGE_BINARIZATION:5 | 5/5 | 0.300 | 0.199 | 0.66 | 589 |
-| IMAGE_BINARIZATION:6 | 5/5 | 0.513 | 0.322 | 0.63 | 577 |
-| IMAGE_BINARIZATION:7 | 5/5 | 0.298 | 0.197 | 0.66 | 552 |
-| IMAGE_BINARIZATION:8 | 5/5 | 0.297 | 0.297 | 1.00 | 573 |
-| IMAGE_BINARIZATION:9 | 5/5 | 0.982 | 0.865 | 0.88 | 683 |
-| IMAGE_BINARIZATION:11 | 5/5 | 0.284 | 0.290 | 1.02 | 681 |
-| IMAGE_BINARIZATION:12 | 5/5 | 0.162 | 0.038 | 0.23 | 346 |
-| IMAGE_BINARIZATION:13 | 5/5 | 0.405 | 0.320 | 0.79 | 369 |
-| IMAGE_BINARIZATION:15 | 5/5 | 0.273 | 0.263 | 0.96 | 384 |
-| IMAGE_BINARIZATION:16 | 4/5 (e) | 0.273 | 0.102 | 0.37 | 361 |
-| IMAGE_BINARIZATION:17 | 4/5 (e) | 0.176 | 0.034 | 0.19 | 171 |
-| IMAGE_BINARIZATION:18 | 5/5 | 0.285 | 0.279 | 0.98 | 394 |
-| IMAGE_BINARIZATION:19 | 5/5 | 0.168 | 0.073 | 0.44 | 0 |
-| IMAGE_BINARIZATION:20 | 5/5 | 0.493 | 0.373 | 0.76 | 340 |
+| IMAGE_BINARIZATION:1 | 5/5 | 4.028 | 5.161 | 1.28 | 856 |
+| IMAGE_BINARIZATION:2 | 5/5 | 12.695 | 5.890 | 0.46 | 623 |
+| IMAGE_BINARIZATION:3 | 5/5 | 43.559 | 49.046 | 1.13 | 603 |
+| IMAGE_BINARIZATION:4 | 5/5 | 8.836 | 9.256 | 1.05 | 882 |
+| IMAGE_BINARIZATION:5 | 5/5 | 0.300 | 0.198 | 0.66 | 663 |
+| IMAGE_BINARIZATION:6 | 5/5 | 0.513 | 0.326 | 0.64 | 608 |
+| IMAGE_BINARIZATION:7 | 5/5 | 0.298 | 0.204 | 0.68 | 672 |
+| IMAGE_BINARIZATION:8 | 5/5 | 0.297 | 0.217 | 0.73 | 610 |
+| IMAGE_BINARIZATION:9 | 5/5 | 0.982 | 0.835 | 0.85 | 804 |
+| IMAGE_BINARIZATION:11 | 5/5 | 0.284 | 0.226 | 0.80 | 757 |
+| IMAGE_BINARIZATION:12 | 5/5 | 0.162 | 0.037 | 0.23 | 372 |
+| IMAGE_BINARIZATION:13 | 5/5 | 0.405 | 0.315 | 0.78 | 380 |
+| IMAGE_BINARIZATION:15 | 5/5 | 0.273 | 0.280 | 1.03 | 426 |
+| IMAGE_BINARIZATION:16 | 4/5 (e) | 0.273 | 0.108 | 0.40 | 380 |
+| IMAGE_BINARIZATION:17 | 4/5 (e) | 0.176 | 0.036 | 0.20 | 179 |
+| IMAGE_BINARIZATION:18 | 5/5 | 0.285 | 0.203 | 0.71 | 431 |
+| IMAGE_BINARIZATION:19 | 5/5 | 0.168 | 0.078 | 0.47 | 0 |
+| IMAGE_BINARIZATION:20 | 5/5 | 0.493 | 0.408 | 0.83 | 410 |
 | IMAGE_BINARIZATION:21 | 5/5 | 0.175 | 0.034 | 0.19 | 0 |
-| IMAGE_BINARIZATION:22 | 5/5 | 92.122 | 36.179 | 0.39 | 456 |
-| IMAGE_BINARIZATION:23 | 5/5 | 4.154 | 4.341 | 1.04 | 994 |
-| IMAGE_BINARIZATION:29 | 5/5 | 0.324 | 0.191 | 0.59 | 590 |
-| IMAGE_BINARIZATION:31 | 5/5 | 0.313 | 0.275 | 0.88 | 451 |
-| IMAGE_BINARIZATION:37 | 5/5 | 1.009 | 0.565 | 0.56 | 480 |
+| IMAGE_BINARIZATION:22 | 5/5 | 92.122 | 38.449 | 0.42 | 552 |
+| IMAGE_BINARIZATION:23 | 5/5 | 4.154 | 4.528 | 1.09 | 1077 |
+| IMAGE_BINARIZATION:29 | 5/5 | 0.324 | 0.194 | 0.60 | 658 |
+| IMAGE_BINARIZATION:31 | 5/5 | 0.313 | 0.305 | 0.97 | 570 |
+| IMAGE_BINARIZATION:37 | 5/5 | 1.009 | 0.580 | 0.57 | 552 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

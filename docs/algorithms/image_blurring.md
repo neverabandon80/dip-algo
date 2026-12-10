@@ -81,9 +81,9 @@ These functions keep the behavior of the original by default. `compat="fixed"` g
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_BLURRING:1 | 5/5 | 2.334 | 1.806 | 0.77 | 227 |
-| IMAGE_BLURRING:2 | 5/5 | 5.977 | 5.034 | 0.84 | 234 |
-| IMAGE_BLURRING:3 | 5/5 | 2.319 | 1.744 | 0.75 | 227 |
-| IMAGE_BLURRING:4 | 5/5 | 0.330 | 0.051 | 0.15 | 203 |
+| IMAGE_BLURRING:1 | 5/5 | 2.334 | 1.824 | 0.78 | 268 |
+| IMAGE_BLURRING:2 | 5/5 | 5.977 | 5.306 | 0.89 | 290 |
+| IMAGE_BLURRING:3 | 5/5 | 2.319 | 1.786 | 0.77 | 276 |
+| IMAGE_BLURRING:4 | 5/5 | 0.330 | 0.053 | 0.16 | 217 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.

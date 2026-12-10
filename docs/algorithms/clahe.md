@@ -69,7 +69,7 @@ fastmath). This is the original's implementation, not `cv2.createCLAHE`.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_ENHANCEMENT:1 | 4/4 | 1.508 | 1.927 | 1.28 | 952 |
+| IMAGE_ENHANCEMENT:1 | 4/4 | 1.508 | 1.971 | 1.31 | 977 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

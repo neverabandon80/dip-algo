@@ -1,11 +1,11 @@
 {
  "IMAGE_SEGMENTATION_5": {
   "cpp_median_ms": 43.643713000000005,
-  "first_call_ms": 3203.0227058567107,
-  "median_ms": 31.903083436191082,
+  "first_call_ms": 3190.7854531891644,
+  "median_ms": 31.845191959291697,
   "n": 40,
   "pass": true,
-  "ratio": 0.730989213410671,
+  "ratio": 0.7296627571373612,
   "threads": 1,
   "warmup": 2
  }

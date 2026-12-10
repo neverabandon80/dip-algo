@@ -114,7 +114,7 @@ The port reproduces the original program, including behavior that may look like 
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| OPTICAL_FLOW:2 | 2/2 | 104.647 | 75.527 | 0.72 | 2911 |
+| OPTICAL_FLOW:2 | 2/2 | 104.647 | 80.248 | 0.77 | 2896 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

@@ -78,8 +78,8 @@ of pixels at a time; every pixel still sums its elements in the original order.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_QUALITY_ASSESSMENT:8 | 5/5 | 38.181 | 12.360 | 0.32 | 1546 |
-| IMAGE_QUALITY_ASSESSMENT:9 | 5/5 | 52.219 | 16.343 | 0.31 | 1747 |
+| IMAGE_QUALITY_ASSESSMENT:8 | 5/5 | 38.181 | 12.239 | 0.32 | 1509 |
+| IMAGE_QUALITY_ASSESSMENT:9 | 5/5 | 52.219 | 15.706 | 0.30 | 1709 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

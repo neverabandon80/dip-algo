@@ -1,11 +1,11 @@
 {
  "IMAGE_PYRAMID_GENERATION_1": {
   "cpp_median_ms": 0.1198415,
-  "first_call_ms": 175.451316870749,
-  "median_ms": 0.02645491622388363,
+  "first_call_ms": 187.8373408690095,
+  "median_ms": 0.027606962248682976,
   "n": 40,
   "pass": true,
-  "ratio": 0.22074920811141072,
+  "ratio": 0.23036228892898516,
   "threads": 1,
   "warmup": 2
  }

@@ -83,7 +83,7 @@ the order of features with equal values. Circles are drawn with `cv2.circle`.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| KLT_TRACKER:1 | 3/3 | 68.938 | 23.267 | 0.34 | 1920 |
+| KLT_TRACKER:1 | 3/3 | 68.938 | 22.710 | 0.33 | 1941 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 
