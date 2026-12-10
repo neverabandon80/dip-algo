@@ -1,31 +1,31 @@
 {
  "IMAGE_SHARPENING_1": {
   "cpp_median_ms": 2.4490689999999997,
-  "first_call_ms": 227.91814804077148,
-  "median_ms": 1.7927479930222034,
+  "first_call_ms": 243.39958000928164,
+  "median_ms": 1.7125119920819998,
   "n": 40,
   "pass": true,
-  "ratio": 0.7320120392778658,
+  "ratio": 0.6992502016407051,
   "threads": 1,
   "warmup": 2
  },
  "IMAGE_SHARPENING_2": {
   "cpp_median_ms": 3.2342455,
-  "first_call_ms": 231.66096257045865,
-  "median_ms": 2.013616031035781,
+  "first_call_ms": 257.329311221838,
+  "median_ms": 1.9842875190079212,
   "n": 40,
   "pass": true,
-  "ratio": 0.622592203045743,
+  "ratio": 0.6135240874596319,
   "threads": 1,
   "warmup": 2
  },
  "IMAGE_SHARPENING_3": {
   "cpp_median_ms": 2.710253,
-  "first_call_ms": 227.4099667556584,
-  "median_ms": 2.1593724377453327,
+  "first_call_ms": 244.7302220389247,
+  "median_ms": 2.068246016278863,
   "n": 40,
   "pass": true,
-  "ratio": 0.7967420155038415,
+  "ratio": 0.7631191686823566,
   "threads": 1,
   "warmup": 2
  }

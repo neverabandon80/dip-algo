@@ -123,17 +123,17 @@ buffers instead of copying; the thresholded Laplacian uses selections instead of
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_ENHANCEMENT:22 | 5/5 | 27.163 | 0.405 | 0.01 | 389 |
-| IMAGE_ENHANCEMENT:23 | 5/5 | 0.222 | 0.382 | **1.72** | 743 |
-| IMAGE_ENHANCEMENT:24 | 4/4 | 2.328 | 0.903 | 0.39 | 2072 |
-| IMAGE_ENHANCEMENT:25 | 5/5 | 519.551 | 0.048 | 0.00 | 430 |
-| IMAGE_ENHANCEMENT:26 | 5/5 | 13.491 | 15.480 | 1.15 | 1328 |
-| IMAGE_ENHANCEMENT:27 | 5/5 | 69.507 | 10.399 | 0.15 | 1179 |
-| IMAGE_ENHANCEMENT:28 | 3/4 (e) | 202.522 | 35.337 | 0.17 | 1165 |
-| IMAGE_ENHANCEMENT:29 | 5/5 | 77.316 | 40.342 | 0.52 | 652 |
-| IMAGE_ENHANCEMENT:30 | 5/5 | 179.072 | 166.857 | 0.93 | 810 |
-| IMAGE_ENHANCEMENT:32 | 5/5 | 3800.393 | 1965.531 | 0.52 | 2858 |
-| IMAGE_ENHANCEMENT:34 | 5/5 | 139.925 | 54.668 | 0.39 | 3378 |
+| IMAGE_ENHANCEMENT:22 | 5/5 | 27.163 | 0.396 | 0.01 | 398 |
+| IMAGE_ENHANCEMENT:23 | 5/5 | 0.222 | 0.312 | 1.41 | 838 |
+| IMAGE_ENHANCEMENT:24 | 4/4 | 2.328 | 0.750 | 0.32 | 2192 |
+| IMAGE_ENHANCEMENT:25 | 5/5 | 519.551 | 0.052 | 0.00 | 479 |
+| IMAGE_ENHANCEMENT:26 | 5/5 | 13.491 | 16.089 | 1.19 | 1358 |
+| IMAGE_ENHANCEMENT:27 | 5/5 | 69.507 | 10.457 | 0.15 | 1223 |
+| IMAGE_ENHANCEMENT:28 | 3/4 (e) | 202.522 | 34.956 | 0.17 | 1224 |
+| IMAGE_ENHANCEMENT:29 | 5/5 | 77.316 | 42.099 | 0.54 | 670 |
+| IMAGE_ENHANCEMENT:30 | 5/5 | 179.072 | 163.007 | 0.91 | 818 |
+| IMAGE_ENHANCEMENT:32 | 5/5 | 3800.393 | 2019.673 | 0.53 | 2965 |
+| IMAGE_ENHANCEMENT:34 | 5/5 | 139.925 | 55.186 | 0.39 | 3414 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

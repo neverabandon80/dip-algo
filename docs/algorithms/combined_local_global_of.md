@@ -69,7 +69,7 @@ additions of every pixel and lets the loops be vectorized.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| OPTICAL_FLOW:1 | 3/3 | 328.163 | 243.410 | 0.74 | 3441 |
+| OPTICAL_FLOW:1 | 3/3 | 328.163 | 248.877 | 0.76 | 3546 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

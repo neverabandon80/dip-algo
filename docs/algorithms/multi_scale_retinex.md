@@ -60,7 +60,7 @@ independent, so all values are identical), and `log(pixel + 1)` is tabulated.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_ENHANCEMENT:6 | 4/4 | 136.830 | 79.557 | 0.58 | 1323 |
+| IMAGE_ENHANCEMENT:6 | 4/4 | 136.830 | 78.228 | 0.57 | 1340 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

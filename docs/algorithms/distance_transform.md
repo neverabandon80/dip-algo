@@ -76,7 +76,7 @@ inputs overflow them. This port allocates them for the input size and has no siz
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| DISTANCE_TRANSFORM:1 | 5/5 | 5.351 | 4.780 | 0.89 | 753 |
+| DISTANCE_TRANSFORM:1 | 5/5 | 5.351 | 4.676 | 0.87 | 777 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

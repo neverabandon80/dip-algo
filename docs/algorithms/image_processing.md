@@ -79,9 +79,9 @@ These functions keep the behavior of the original by default. `compat="fixed"` g
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_INTERPOLATION:1 | 5/5 | 7.913 | 3.521 | 0.45 | 4 |
-| IMAGE_INTERPOLATION:2 | 5/5 | 0.241 | 0.288 | 1.20 | 1051 |
-| ROI_EXTRACTION:1 | 5/5 | 0.038 | 0.005 | 0.12 | 0 |
-| ROI_EXTRACTION:2 | 5/5 | 0.267 | 0.063 | 0.23 | 0 |
+| IMAGE_INTERPOLATION:1 | 5/5 | 7.913 | 3.760 | 0.48 | 4 |
+| IMAGE_INTERPOLATION:2 | 5/5 | 0.241 | 0.309 | 1.28 | 1308 |
+| ROI_EXTRACTION:1 | 5/5 | 0.038 | 0.004 | 0.11 | 0 |
+| ROI_EXTRACTION:2 | 5/5 | 0.267 | 0.062 | 0.23 | 0 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.

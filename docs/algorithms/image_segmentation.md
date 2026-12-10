@@ -59,6 +59,6 @@ purpose and marked "Original quirk" in the comments:
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_SEGMENTATION:5 | 4/4 | 43.644 | 31.903 | 0.73 | 3203 |
+| IMAGE_SEGMENTATION:5 | 4/4 | 43.644 | 31.845 | 0.73 | 3191 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.

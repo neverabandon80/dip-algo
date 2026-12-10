@@ -1,11 +1,11 @@
 {
  "DE_HAZING_1": {
   "cpp_median_ms": 446.4124755,
-  "first_call_ms": 895.2647913247347,
-  "median_ms": 10.228064376860857,
+  "first_call_ms": 880.6605809368193,
+  "median_ms": 9.919670643284917,
   "n": 40,
   "pass": true,
-  "ratio": 0.022911690282412047,
+  "ratio": 0.02222086341152201,
   "threads": 1,
   "warmup": 2
  }

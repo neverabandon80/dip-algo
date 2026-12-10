@@ -1,11 +1,11 @@
 {
  "HOG_EXTRACTION_1": {
   "cpp_median_ms": 13.0101835,
-  "first_call_ms": 13.53753311559558,
-  "median_ms": 0.7018181495368481,
+  "first_call_ms": 14.219365082681179,
+  "median_ms": 0.7389073725789785,
   "n": 40,
   "pass": true,
-  "ratio": 0.05394375486993309,
+  "ratio": 0.056794538876333185,
   "threads": 1,
   "warmup": 2
  }

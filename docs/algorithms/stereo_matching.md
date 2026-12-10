@@ -80,12 +80,12 @@ keeps the original's operation order (no fastmath).
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| STEREO_MATCHING:1 | 3/3 | 1487.157 | 219.920 | 0.15 | 825 |
-| STEREO_MATCHING:2 | 3/3 (c) | 244.851 | 54.454 | 0.22 | 1235 |
-| STEREO_MATCHING:3 | 3/3 | 104.056 | 10.639 | 0.10 | 832 |
-| STEREO_MATCHING:4 | 3/3 | 103.657 | 11.181 | 0.11 | 832 |
-| STEREO_MATCHING:5 | 3/3 | 101.503 | 10.027 | 0.10 | 858 |
-| STEREO_MATCHING:6 | 3/3 | 115.787 | 26.877 | 0.23 | 838 |
+| STEREO_MATCHING:1 | 3/3 | 1487.157 | 218.022 | 0.15 | 835 |
+| STEREO_MATCHING:2 | 3/3 (c) | 244.851 | 53.855 | 0.22 | 1216 |
+| STEREO_MATCHING:3 | 3/3 | 104.056 | 11.182 | 0.11 | 864 |
+| STEREO_MATCHING:4 | 3/3 | 103.657 | 11.068 | 0.11 | 858 |
+| STEREO_MATCHING:5 | 3/3 | 101.503 | 10.067 | 0.10 | 867 |
+| STEREO_MATCHING:6 | 3/3 | 115.787 | 27.922 | 0.24 | 881 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

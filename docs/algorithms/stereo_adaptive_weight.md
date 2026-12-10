@@ -63,7 +63,7 @@ lets the loops be vectorized.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| STEREO_MATCHING:7 | 3/3 | 9406.765 | 1264.075 | 0.13 | 3022 |
+| STEREO_MATCHING:7 | 3/3 | 9406.765 | 1261.638 | 0.13 | 3064 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

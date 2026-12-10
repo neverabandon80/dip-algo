@@ -71,9 +71,9 @@ the original.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| COLOR_CONSTANCY:1 | 4/4 | 8.026 | 6.917 | 0.86 | 390 |
-| COLOR_CONSTANCY:2 | 4/4 | 8.130 | 6.862 | 0.84 | 383 |
-| COLOR_CONSTANCY:3 | 4/4 | 1.986 | 0.945 | 0.48 | 379 |
+| COLOR_CONSTANCY:1 | 4/4 | 8.026 | 7.169 | 0.89 | 405 |
+| COLOR_CONSTANCY:2 | 4/4 | 8.130 | 7.129 | 0.88 | 417 |
+| COLOR_CONSTANCY:3 | 4/4 | 1.986 | 0.962 | 0.48 | 399 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

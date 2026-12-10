@@ -162,11 +162,11 @@ The port reproduces the original program, including behavior that may look like 
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_LABELING:1 | 4/4 | 1.466 | 1.305 | 0.89 | 964 |
+| IMAGE_LABELING:1 | 4/4 | 1.466 | 1.318 | 0.90 | 957 |
 | IMAGE_LABELING:2 | 4/4 | 1.53 | 1.84 | 1.20 (b) | 760 |
-| IMAGE_LABELING:3 | 5/5 | 1926.965 | 1881.248 | 0.98 | 3272 |
-| IMAGE_LABELING:4 | 5/5 | 491.472 | 530.088 | 1.08 | 1520 |
-| IMAGE_LABELING:5 | 4/4 | 3.977 | 4.210 | 1.06 | 1885 |
+| IMAGE_LABELING:3 | 5/5 | 1926.965 | 1879.503 | 0.98 | 3201 |
+| IMAGE_LABELING:4 | 5/5 | 491.472 | 527.269 | 1.07 | 1588 |
+| IMAGE_LABELING:5 | 4/4 | 3.977 | 4.498 | 1.13 | 2051 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

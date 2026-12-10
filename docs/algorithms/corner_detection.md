@@ -109,8 +109,8 @@ The port reproduces the original program, including behavior that may look like 
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| CORNER_DETECTION:2 | 3/3 | 0.542 | 0.883 | **1.63** | 1513 |
-| CORNER_DETECTION:3 | 3/3 | 0.530 | 0.639 | 1.21 | 1348 |
+| CORNER_DETECTION:2 | 3/3 | 0.542 | 0.838 | **1.55** | 1485 |
+| CORNER_DETECTION:3 | 3/3 | 0.530 | 0.649 | 1.22 | 1363 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

@@ -77,8 +77,8 @@ These functions keep the behavior of the original by default. `compat="fixed"` g
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_SHARPENING:1 | 5/5 | 2.449 | 1.793 | 0.73 | 228 |
-| IMAGE_SHARPENING:2 | 5/5 | 3.234 | 2.014 | 0.62 | 232 |
-| IMAGE_SHARPENING:3 | 5/5 | 2.710 | 2.159 | 0.80 | 227 |
+| IMAGE_SHARPENING:1 | 5/5 | 2.449 | 1.713 | 0.70 | 243 |
+| IMAGE_SHARPENING:2 | 5/5 | 3.234 | 1.984 | 0.61 | 257 |
+| IMAGE_SHARPENING:3 | 5/5 | 2.710 | 2.068 | 0.76 | 245 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.

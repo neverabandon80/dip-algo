@@ -152,16 +152,16 @@ double as in the original). The original calls no OpenCV function, so no cv2 is 
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_EFFECT:1 | 5/5 | 4.806 | 1.311 | 0.27 | 347 |
-| IMAGE_EFFECT:2 | 5/5 | 0.381 | 0.090 | 0.24 | 202 |
-| IMAGE_EFFECT:3 | 5/5 | 6.012 | 5.624 | 0.94 | 458 |
-| IMAGE_EFFECT:4 | 5/5 | 1.386 | 1.405 | 1.01 | 183 |
-| IMAGE_EFFECT:5 | 5/5 | 1.318 | 1.247 | 0.95 | 225 |
-| IMAGE_EFFECT:6 | 5/5 | 2.110 | 0.696 | 0.33 | 222 |
-| IMAGE_EFFECT:7 | 5/5 | 2.273 | 0.700 | 0.31 | 226 |
-| IMAGE_EFFECT:8 | 5/5 | 2.166 | 0.688 | 0.32 | 221 |
-| IMAGE_EFFECT:9 | 5/5 | 0.193 | 0.106 | 0.55 | 0 |
-| IMAGE_EFFECT:11 | 5/5 (c) | 7.308 | 1.367 | 0.19 | 262 |
+| IMAGE_EFFECT:1 | 5/5 | 4.806 | 1.322 | 0.28 | 377 |
+| IMAGE_EFFECT:2 | 5/5 | 0.381 | 0.167 | 0.44 | 233 |
+| IMAGE_EFFECT:3 | 5/5 | 6.012 | 5.530 | 0.92 | 506 |
+| IMAGE_EFFECT:4 | 5/5 | 1.386 | 1.461 | 1.05 | 205 |
+| IMAGE_EFFECT:5 | 5/5 | 1.318 | 1.283 | 0.97 | 247 |
+| IMAGE_EFFECT:6 | 5/5 | 2.110 | 0.738 | 0.35 | 241 |
+| IMAGE_EFFECT:7 | 5/5 | 2.273 | 0.729 | 0.32 | 233 |
+| IMAGE_EFFECT:8 | 5/5 | 2.166 | 0.734 | 0.34 | 241 |
+| IMAGE_EFFECT:9 | 5/5 | 0.193 | 0.107 | 0.55 | 0 |
+| IMAGE_EFFECT:11 | 5/5 (c) | 7.308 | 1.494 | 0.20 | 280 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

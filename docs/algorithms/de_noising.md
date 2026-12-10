@@ -90,7 +90,7 @@ The patch sums of `Patches2Image` are accumulated in the original patch order.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| DE_NOISING:1 | 4/4 | 2238.878 | 440.679 | 0.20 | 1523 |
+| DE_NOISING:1 | 4/4 | 2238.878 | 443.939 | 0.20 | 1540 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

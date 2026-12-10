@@ -204,37 +204,37 @@ out-of-range -> `INT_MIN`, low byte 0) and the `(unsigned)` cast of `SAT_UCHAR` 
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| EDGE_DETECTION:4 | 5/5 | 27.494 | 19.136 | 0.70 | 770 |
-| EDGE_DETECTION:6 | 5/5 (c) | 2.122 | 2.701 | 1.27 | 353 |
-| EDGE_DETECTION:7 | 5/5 | 0.425 | 0.135 | 0.32 | 222 |
-| EDGE_DETECTION:8 | 5/5 | 0.917 | 0.243 | 0.27 | 250 |
-| EDGE_DETECTION:9 | 5/5 | 0.490 | 0.135 | 0.27 | 222 |
-| EDGE_DETECTION:13 | 5/5 | 1.750 | 0.685 | 0.39 | 395 |
-| EDGE_DETECTION:14 | 5/5 | 1.815 | 0.805 | 0.44 | 417 |
-| EDGE_DETECTION:15 | 5/5 | 13.583 | 3.999 | 0.29 | 455 |
-| EDGE_DETECTION:16 | 5/5 | 41.677 | 2.384 | 0.06 | 245 |
-| EDGE_DETECTION:17 | 5/5 (c) | 3.544 | 3.213 | 0.91 | 262 |
-| EDGE_DETECTION:18 | 5/5 | 1.208 | 0.241 | 0.20 | 699 |
-| EDGE_DETECTION:19 | 5/5 | 1.421 | 0.593 | 0.42 | 279 |
-| EDGE_DETECTION:20 | 5/5 (d) | 1.698 | 1.016 | 0.60 | 718 |
-| EDGE_DETECTION:21 | 5/5 (d) | 3.069 | 1.456 | 0.47 | 686 |
-| EDGE_DETECTION:22 | 5/5 | 1.189 | 0.302 | 0.25 | 288 |
-| EDGE_DETECTION:23 | 5/5 | 0.533 | 0.035 | 0.07 | 279 |
-| EDGE_DETECTION:26 | 4/5 (e) | 136.067 | 83.849 | 0.62 | 4994 |
-| EDGE_DETECTION:27 | 5/5 | 4.109 | 4.843 | 1.18 | 1822 |
-| EDGE_DETECTION:33 | 5/5 | 4.728 | 3.649 | 0.77 | 595 |
-| EDGE_DETECTION:34 | 5/5 | 0.638 | 0.157 | 0.25 | 361 |
-| EDGE_DETECTION:35 | 5/5 | 0.674 | 0.155 | 0.23 | 358 |
-| EDGE_DETECTION:36 | 5/5 | 1.015 | 0.269 | 0.26 | 376 |
-| EDGE_DETECTION:37 | 5/5 (d) | 1.651 | 0.911 | 0.55 | 723 |
-| EDGE_DETECTION:38 | 5/5 (d) | 3.090 | 1.566 | 0.51 | 736 |
-| EDGE_DETECTION:41 | 5/5 | 13.496 | 11.175 | 0.83 | 325 |
-| EDGE_DETECTION:42 | 5/5 | 0.499 | 0.034 | 0.07 | 276 |
-| EDGE_DETECTION:43 | 5/5 | 1.217 | 0.609 | 0.50 | 304 |
-| EDGE_DETECTION:44 | 5/5 | 1.297 | 0.434 | 0.33 | 317 |
-| EDGE_DETECTION:45 | 5/5 | 1.310 | 0.383 | 0.29 | 306 |
-| EDGE_DETECTION:46 | 5/5 | 1.161 | 0.447 | 0.39 | 380 |
-| EDGE_DETECTION:47 | 5/5 | 1.386 | 0.552 | 0.40 | 399 |
+| EDGE_DETECTION:4 | 5/5 | 27.494 | 19.212 | 0.70 | 792 |
+| EDGE_DETECTION:6 | 5/5 (c) | 2.122 | 2.780 | 1.31 | 363 |
+| EDGE_DETECTION:7 | 5/5 | 0.425 | 0.135 | 0.32 | 223 |
+| EDGE_DETECTION:8 | 5/5 | 0.917 | 0.251 | 0.27 | 264 |
+| EDGE_DETECTION:9 | 5/5 | 0.490 | 0.134 | 0.27 | 220 |
+| EDGE_DETECTION:13 | 5/5 | 1.750 | 0.704 | 0.40 | 403 |
+| EDGE_DETECTION:14 | 5/5 | 1.815 | 0.785 | 0.43 | 416 |
+| EDGE_DETECTION:15 | 5/5 | 13.583 | 4.159 | 0.31 | 471 |
+| EDGE_DETECTION:16 | 5/5 | 41.677 | 2.316 | 0.06 | 238 |
+| EDGE_DETECTION:17 | 5/5 (c) | 3.544 | 3.125 | 0.88 | 261 |
+| EDGE_DETECTION:18 | 5/5 | 1.208 | 0.248 | 0.21 | 729 |
+| EDGE_DETECTION:19 | 5/5 | 1.421 | 0.588 | 0.41 | 277 |
+| EDGE_DETECTION:20 | 5/5 (d) | 1.698 | 0.984 | 0.58 | 696 |
+| EDGE_DETECTION:21 | 5/5 (d) | 3.069 | 1.560 | 0.51 | 735 |
+| EDGE_DETECTION:22 | 5/5 | 1.189 | 0.324 | 0.27 | 305 |
+| EDGE_DETECTION:23 | 5/5 | 0.533 | 0.034 | 0.06 | 275 |
+| EDGE_DETECTION:26 | 4/5 (e) | 136.067 | 85.061 | 0.63 | 5121 |
+| EDGE_DETECTION:27 | 5/5 | 4.109 | 4.817 | 1.17 | 1807 |
+| EDGE_DETECTION:33 | 5/5 | 4.728 | 3.600 | 0.76 | 583 |
+| EDGE_DETECTION:34 | 5/5 | 0.638 | 0.166 | 0.26 | 381 |
+| EDGE_DETECTION:35 | 5/5 | 0.674 | 0.164 | 0.24 | 387 |
+| EDGE_DETECTION:36 | 5/5 | 1.015 | 0.263 | 0.26 | 375 |
+| EDGE_DETECTION:37 | 5/5 (d) | 1.651 | 0.918 | 0.56 | 727 |
+| EDGE_DETECTION:38 | 5/5 (d) | 3.090 | 1.534 | 0.50 | 720 |
+| EDGE_DETECTION:41 | 5/5 | 13.496 | 11.121 | 0.82 | 326 |
+| EDGE_DETECTION:42 | 5/5 | 0.499 | 0.035 | 0.07 | 278 |
+| EDGE_DETECTION:43 | 5/5 | 1.217 | 0.379 | 0.31 | 322 |
+| EDGE_DETECTION:44 | 5/5 | 1.297 | 0.443 | 0.34 | 321 |
+| EDGE_DETECTION:45 | 5/5 | 1.310 | 0.650 | 0.50 | 318 |
+| EDGE_DETECTION:46 | 5/5 | 1.161 | 0.473 | 0.41 | 400 |
+| EDGE_DETECTION:47 | 5/5 | 1.386 | 0.663 | 0.48 | 388 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

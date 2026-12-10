@@ -108,24 +108,24 @@ for every pixel (stretching, log, power law, gamma, auto contrast, the per-chann
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_ENHANCEMENT:3 | 5/5 | 0.288 | 0.376 | 1.31 | 686 |
-| IMAGE_ENHANCEMENT:4 | 5/5 | 0.449 | 0.299 | 0.67 | 619 |
-| IMAGE_ENHANCEMENT:5 | 5/5 | 0.222 | 0.440 | **1.98** | 513 |
-| IMAGE_ENHANCEMENT:7 | 5/5 | 0.490 | 0.305 | 0.62 | 600 |
-| IMAGE_ENHANCEMENT:8 | 5/5 | 0.269 | 0.298 | 1.11 | 617 |
-| IMAGE_ENHANCEMENT:9 | 5/5 | 0.563 | 0.142 | 0.25 | 327 |
-| IMAGE_ENHANCEMENT:10 | 5/5 | 0.693 | 0.181 | 0.26 | 518 |
-| IMAGE_ENHANCEMENT:11 | 5/5 | 0.286 | 0.377 | 1.32 | 744 |
-| IMAGE_ENHANCEMENT:12 | 5/5 | 0.307 | 0.371 | 1.21 | 624 |
-| IMAGE_ENHANCEMENT:13 | 5/5 | 1.416 | 0.181 | 0.13 | 522 |
-| IMAGE_ENHANCEMENT:14 | 5/5 | 2.288 | 0.178 | 0.08 | 410 |
-| IMAGE_ENHANCEMENT:15 | 5/5 | 5.669 | 0.170 | 0.03 | 411 |
-| IMAGE_ENHANCEMENT:16 | 5/5 | 0.431 | 0.292 | 0.68 | 704 |
-| IMAGE_ENHANCEMENT:17 | 5/5 | 0.366 | 0.304 | 0.83 | 688 |
-| IMAGE_ENHANCEMENT:18 | 3/3 | 3.654 | 1.592 | 0.44 | 748 |
-| IMAGE_ENHANCEMENT:19 | 4/4 | 7.788 | 1.797 | 0.23 | 862 |
-| IMAGE_ENHANCEMENT:20 | 5/5 | 0.113 | 0.009 | 0.08 | 0 |
-| IMAGE_ENHANCEMENT:31 | 5/5 | 0.507 | 0.173 | 0.34 | 498 |
+| IMAGE_ENHANCEMENT:3 | 5/5 | 0.288 | 0.296 | 1.03 | 763 |
+| IMAGE_ENHANCEMENT:4 | 5/5 | 0.449 | 0.307 | 0.68 | 689 |
+| IMAGE_ENHANCEMENT:5 | 5/5 | 0.222 | 0.310 | 1.40 | 550 |
+| IMAGE_ENHANCEMENT:7 | 5/5 | 0.490 | 0.313 | 0.64 | 663 |
+| IMAGE_ENHANCEMENT:8 | 5/5 | 0.269 | 0.308 | 1.14 | 730 |
+| IMAGE_ENHANCEMENT:9 | 5/5 | 0.563 | 0.149 | 0.26 | 381 |
+| IMAGE_ENHANCEMENT:10 | 5/5 | 0.693 | 0.183 | 0.26 | 542 |
+| IMAGE_ENHANCEMENT:11 | 5/5 | 0.286 | 0.325 | 1.14 | 854 |
+| IMAGE_ENHANCEMENT:12 | 5/5 | 0.307 | 0.455 | 1.48 | 684 |
+| IMAGE_ENHANCEMENT:13 | 5/5 | 1.416 | 0.186 | 0.13 | 576 |
+| IMAGE_ENHANCEMENT:14 | 5/5 | 2.288 | 0.183 | 0.08 | 457 |
+| IMAGE_ENHANCEMENT:15 | 5/5 | 5.669 | 0.188 | 0.03 | 515 |
+| IMAGE_ENHANCEMENT:16 | 5/5 | 0.431 | 0.316 | 0.73 | 791 |
+| IMAGE_ENHANCEMENT:17 | 5/5 | 0.366 | 0.294 | 0.80 | 721 |
+| IMAGE_ENHANCEMENT:18 | 3/3 | 3.654 | 1.631 | 0.45 | 771 |
+| IMAGE_ENHANCEMENT:19 | 4/4 | 7.788 | 1.803 | 0.23 | 910 |
+| IMAGE_ENHANCEMENT:20 | 5/5 | 0.113 | 0.010 | 0.08 | 0 |
+| IMAGE_ENHANCEMENT:31 | 5/5 | 0.507 | 0.255 | 0.50 | 594 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

@@ -48,7 +48,7 @@ discards are omitted. No OpenCV.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_REPRESENTATION:2 | 5/5 | 137.738 | 25.030 | 0.18 | 641 |
+| IMAGE_REPRESENTATION:2 | 5/5 | 137.738 | 26.831 | 0.19 | 687 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

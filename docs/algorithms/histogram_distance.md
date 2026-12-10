@@ -57,7 +57,7 @@ A Numba loop over the 256 bins in `double`, in the original's order. No OpenCV
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| IMAGE_QUALITY_ASSESSMENT:10 | 5/5 | 1.169 | 0.896 | 0.77 | 1051 |
+| IMAGE_QUALITY_ASSESSMENT:10 | 5/5 | 1.169 | 0.956 | 0.82 | 1198 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

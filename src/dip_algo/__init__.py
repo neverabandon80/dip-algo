@@ -5,4 +5,4 @@ own module; inputs and outputs are ``numpy.ndarray`` (uint8 images are (H, W) gr
 (H, W, 3) BGR) and parameters are passed as per-module Config dataclasses.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

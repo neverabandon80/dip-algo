@@ -136,26 +136,26 @@ so no cv2 is used.
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| COLOR_SPLIT_AND_MERGE:1 | 4/4 | 2.460 | 1.644 | 0.67 | 266 |
-| COLOR_SPLIT_AND_MERGE:2 | 4/4 | 10.020 | 8.489 | 0.85 | 333 |
-| COLOR_SPLIT_AND_MERGE:3 | 4/4 | 1.052 | 0.523 | 0.50 | 1 |
-| COLOR_SPLIT_AND_MERGE:4 | 4/4 | 1.436 | 0.602 | 0.42 | 1 |
-| COLOR_SPLIT_AND_MERGE:5 | 4/4 | 6.190 | 4.933 | 0.80 | 324 |
-| COLOR_SPLIT_AND_MERGE:6 | 4/4 | 5.059 | 4.107 | 0.81 | 303 |
-| COLOR_SPLIT_AND_MERGE:7 | 4/4 | 2.003 | 1.273 | 0.64 | 313 |
-| COLOR_SPLIT_AND_MERGE:8 | 4/4 | 1.972 | 1.243 | 0.63 | 300 |
-| COLOR_SPLIT_AND_MERGE:9 | 4/4 | 1.903 | 1.475 | 0.78 | 312 |
-| COLOR_SPLIT_AND_MERGE:10 | 4/4 | 18.202 | 18.576 | 1.02 | 355 |
-| COLOR_SPLIT_AND_MERGE:11 | 4/4 | 12.415 | 11.931 | 0.96 | 377 |
-| COLOR_SPLIT_AND_MERGE:12 | 4/4 | 2.749 | 2.120 | 0.77 | 297 |
-| COLOR_SPLIT_AND_MERGE:13 | 4/4 | 2.080 | 1.153 | 0.55 | 309 |
-| COLOR_SPLIT_AND_MERGE:14 | 4/4 | 1.971 | 1.332 | 0.68 | 312 |
-| COLOR_SPLIT_AND_MERGE:15 | 4/4 | 2.778 | 1.729 | 0.62 | 297 |
-| COLOR_SPLIT_AND_MERGE:16 | 4/4 | 2.463 | 1.463 | 0.59 | 264 |
-| COLOR_SPLIT_AND_MERGE:17 | 4/4 | 8.038 | 7.409 | 0.92 | 366 |
-| COLOR_SPLIT_AND_MERGE:18 | 4/4 | 2.555 | 1.135 | 0.44 | 282 |
-| COLOR_SPLIT_AND_MERGE:19 | 4/4 | 11.439 | 10.496 | 0.92 | 332 |
-| COLOR_SPLIT_AND_MERGE:20 | 4/4 | 2.700 | 2.088 | 0.77 | 311 |
+| COLOR_SPLIT_AND_MERGE:1 | 4/4 | 2.460 | 1.676 | 0.68 | 270 |
+| COLOR_SPLIT_AND_MERGE:2 | 4/4 | 10.020 | 9.610 | 0.96 | 364 |
+| COLOR_SPLIT_AND_MERGE:3 | 4/4 | 1.052 | 0.535 | 0.51 | 1 |
+| COLOR_SPLIT_AND_MERGE:4 | 4/4 | 1.436 | 0.593 | 0.41 | 1 |
+| COLOR_SPLIT_AND_MERGE:5 | 4/4 | 6.190 | 5.062 | 0.82 | 338 |
+| COLOR_SPLIT_AND_MERGE:6 | 4/4 | 5.059 | 4.197 | 0.83 | 317 |
+| COLOR_SPLIT_AND_MERGE:7 | 4/4 | 2.003 | 1.277 | 0.64 | 315 |
+| COLOR_SPLIT_AND_MERGE:8 | 4/4 | 1.972 | 1.290 | 0.65 | 318 |
+| COLOR_SPLIT_AND_MERGE:9 | 4/4 | 1.903 | 1.460 | 0.77 | 310 |
+| COLOR_SPLIT_AND_MERGE:10 | 4/4 | 18.202 | 18.603 | 1.02 | 373 |
+| COLOR_SPLIT_AND_MERGE:11 | 4/4 | 12.415 | 12.399 | 1.00 | 395 |
+| COLOR_SPLIT_AND_MERGE:12 | 4/4 | 2.749 | 2.144 | 0.78 | 308 |
+| COLOR_SPLIT_AND_MERGE:13 | 4/4 | 2.080 | 1.235 | 0.59 | 344 |
+| COLOR_SPLIT_AND_MERGE:14 | 4/4 | 1.971 | 1.339 | 0.68 | 320 |
+| COLOR_SPLIT_AND_MERGE:15 | 4/4 | 2.778 | 1.720 | 0.62 | 299 |
+| COLOR_SPLIT_AND_MERGE:16 | 4/4 | 2.463 | 1.517 | 0.62 | 280 |
+| COLOR_SPLIT_AND_MERGE:17 | 4/4 | 8.038 | 7.462 | 0.93 | 375 |
+| COLOR_SPLIT_AND_MERGE:18 | 4/4 | 2.555 | 1.185 | 0.46 | 303 |
+| COLOR_SPLIT_AND_MERGE:19 | 4/4 | 11.439 | 10.520 | 0.92 | 322 |
+| COLOR_SPLIT_AND_MERGE:20 | 4/4 | 2.700 | 2.081 | 0.77 | 322 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 

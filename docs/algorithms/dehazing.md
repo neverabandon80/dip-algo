@@ -89,7 +89,7 @@ and column, so it accepts any size; for 720x480 input the result is the original
 
 | Case | Equal inputs | C++ ms | Python ms | Ratio (a) | First call ms |
 |---|---|---:|---:|---:|---:|
-| DE_HAZING:1 | 1/1 | 446.412 | 10.228 | 0.02 | 895 |
+| DE_HAZING:1 | 1/1 | 446.412 | 9.920 | 0.02 | 881 |
 
 (a) Ratio = Python time / C++ time; below 1 the port is faster. Median of 40 runs, 720x480 input, one thread. The first call includes Numba compilation. See [verification](../verification.md) for the method.
 
