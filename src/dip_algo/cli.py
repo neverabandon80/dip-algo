@@ -239,7 +239,8 @@ def find_command(name) -> Command | None:
         return None
     new = getattr(getattr(module, function), "deprecated_alias_of", None)
     if new:
-        print(f"dip-algo: {module_name}.{function} is deprecated; use {module_name}.{new}", file=sys.stderr)
+        print(f"dip-algo: {module_name}.{function} is deprecated and will be removed in a future version; "
+              f"use {module_name}.{new}", file=sys.stderr)
         function = new
     return make_command(module, function)
 

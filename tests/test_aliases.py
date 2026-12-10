@@ -24,7 +24,7 @@ def _forget(module):
 def test_alias(category, module):
     new = importlib.import_module(f"dip_algo.{category}.{module}")
     _forget(module)
-    with pytest.warns(DeprecationWarning, match=rf"dip_algo\.{module} is deprecated; import dip_algo\.{category}\.{module}"):
+    with pytest.warns(DeprecationWarning, match=rf"dip_algo\.{module} is deprecated and will be removed in a future version; import dip_algo\.{category}\.{module}"):
         old = importlib.import_module(f"dip_algo.{module}")
     assert old is new
     _forget(module)

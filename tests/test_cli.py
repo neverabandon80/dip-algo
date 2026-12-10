@@ -217,3 +217,14 @@ def test_errors(tmp_path, capsys):
         cli.main(["image_effect.make_mirrored_image", str(tmp_path / "a.png"), "-o", str(tmp_path / "o.png"),
                   "--method", "7"])
     assert e.value.code == 2
+
+
+def test_deprecated_command_name(tmp_path, capsys):
+    cv2.imwrite(str(tmp_path / "a.png"), syn.single_inputs(True)["shapes_64x48"])
+    args = [str(tmp_path / "a.png"), "-o", str(tmp_path / "o.png")]
+    assert cli.main(["dehazing.run_dehzing_using_dark_channel_prior", *args]) == 0
+    assert ("dip-algo: dehazing.run_dehzing_using_dark_channel_prior is deprecated and will be removed in a "
+            "future version; use dehazing.run_dehazing_using_dark_channel_prior") in capsys.readouterr().err
+    old = cv2.imread(str(tmp_path / "o.png"))
+    assert cli.main(["dehazing.run_dehazing_using_dark_channel_prior", *args]) == 0
+    np.testing.assert_array_equal(cv2.imread(str(tmp_path / "o.png")), old)

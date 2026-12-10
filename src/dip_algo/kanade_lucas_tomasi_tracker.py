@@ -1,4 +1,4 @@
-"""Deprecated alias of :mod:`dip_algo.motion_stereo.kanade_lucas_tomasi_tracker`; removed in 0.3."""
+"""Deprecated alias of :mod:`dip_algo.motion_stereo.kanade_lucas_tomasi_tracker`; it will be removed in a future version."""
 import sys
 
 from ._alias import warn_deprecated_alias

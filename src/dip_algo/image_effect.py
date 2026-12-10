@@ -1,4 +1,4 @@
-"""Deprecated alias of :mod:`dip_algo.basic.image_effect`; removed in 0.3."""
+"""Deprecated alias of :mod:`dip_algo.basic.image_effect`; it will be removed in a future version."""
 import sys
 
 from ._alias import warn_deprecated_alias

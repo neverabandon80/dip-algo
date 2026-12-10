@@ -53,7 +53,7 @@ def test_rejects_gray_and_bad_arguments():
 
 def test_deprecated_name():
     img = np.random.default_rng(2).integers(0, 256, (17, 33, 3), dtype=np.uint8)
-    with pytest.warns(DeprecationWarning, match="run_dehazing_using_dark_channel_prior"):
+    with pytest.warns(DeprecationWarning, match="will be removed in a future version; use run_dehazing_using_dark_channel_prior"):
         old = dh.run_dehzing_using_dark_channel_prior(img)
     np.testing.assert_array_equal(old, dh.run_dehazing_using_dark_channel_prior(img))
 

@@ -231,8 +231,9 @@ def run_dehazing_using_dark_channel_prior(image: np.ndarray, config: DehazingCon
 
 
 def run_dehzing_using_dark_channel_prior(image: np.ndarray, config: DehazingConfig | None = None) -> np.ndarray:
-    """Deprecated name of :func:`run_dehazing_using_dark_channel_prior`; removed in 0.3."""
-    warnings.warn("run_dehzing_using_dark_channel_prior is deprecated; use run_dehazing_using_dark_channel_prior",
+    """Deprecated name of :func:`run_dehazing_using_dark_channel_prior`; it will be removed in a future version."""
+    warnings.warn("run_dehzing_using_dark_channel_prior is deprecated and will be removed in a future version; "
+                  "use run_dehazing_using_dark_channel_prior",
                   DeprecationWarning, stacklevel=2)
     return run_dehazing_using_dark_channel_prior(image, config)
 
