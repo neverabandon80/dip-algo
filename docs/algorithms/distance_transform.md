@@ -15,9 +15,9 @@ A case is one menu entry of the original program. Every function is documented i
 ### Function notes
 
 **`run_distance_transform_using_sampled_function`**: The intensity values are the sampled function `f`; the result is
-`sqrt(min_q (f(q) + |p - q|^2))` computed with two separable 1D passes (with the
-original's column-indexing quirk, see the module docstring) and normalized to 0..255
-with the original's min/max search.
+`sqrt(min_q (f(q) + |p - q|^2))` computed with two separable 1D passes (by default with
+the original's column-indexing quirk, see Compat) and normalized to 0..255 with the
+original's min/max search (by default).
 
 ## Example
 
@@ -33,7 +33,11 @@ cv2.imwrite("result.png", run_distance_transform_using_sampled_function(binary))
 
 ## Parameters
 
-None: the functions take only images.
+### Function arguments
+
+| Function | Argument | Type | Default | Meaning |
+|---|---|---|---|---|
+| `run_distance_transform_using_sampled_function` | `compat` | Compat | `'original'` | `"original"` (default, behavior of the original) or `"fixed"` (corrected behavior, see Compat). |
 
 ## Original behavior kept on purpose
 
@@ -46,12 +50,21 @@ The port reproduces the original program, including behavior that may look like 
   Compared with a brute-force evaluation of the definition (normalized in the same way):
   17.2% of the pixels differ for a 720x480 binary image (dark shapes, largest difference
   240), 96.4% for a 720x480 image with 1% isolated zeros and 85-89% for random binary images
-  of 7x5, 16x9 and 33x17. The same 1D transform applied to real columns gives no difference.
+  of 7x5, 16x9 and 33x17. The same 1D transform applied to real columns (`compat="fixed"`)
+  gives no difference.
 * Sampled function: the min/max search is `if (v >= max) max = v; else if (v < min)
   min = v;` starting from `min = 100000, max = -100000`. A pixel that is a new
   maximum is never considered for the minimum, so the minimum can be missed (it stays
   100000 for a non-decreasing scan, e.g. a constant image). The normalization then uses
   these values; out-of-range results go through `SAT_UCHAR`.
+
+## Original vs fixed
+
+These functions keep the behavior of the original by default. `compat="fixed"` gives the corrected behavior. The corrections are checked by hand-computed small inputs and by an independent evaluation of the same definition (tests/fixed).
+
+| Function | `compat="original"` (default) | `compat="fixed"` |
+|---|---|---|
+| `run_distance_transform_using_sampled_function` | Runs the column pass on `width` consecutive runs of `height` pixels of the row-major buffer (the image read as a (width, height) array), so the result is not the distance transform of the image (see below). It also finds the minimum for the normalization with `if (v >= max) max = v; else if (v < min) min = v;`, which never tests a new maximum as the minimum: when the values never decrease in scan order (for example a vertical ramp or a one-row horizontal ramp), the minimum stays 100000 and the scaling is wrong. | Runs the column pass on the image columns, which gives the distance transform of the definition, and normalizes with the true minimum and maximum (a constant result gives 0, the original's `minVar == maxVar` branch). |
 
 ## Differences and limits
 

@@ -18,6 +18,12 @@
   puts the boosted weight at the bottom-right and uses `-A/9` for the other weights; the latter
   differs only when `ALPHA_VAL != 1`); +128 (`ENHANCE_RESULT`) and the unsharp difference are
   applied only where the window fits.
+- `morphology.distance_transform.run_distance_transform_using_sampled_function(..., compat="fixed")`:
+  the column pass runs on the image columns, so the result is the distance transform of the
+  definition (the original reads the row-major buffer as a (width, height) array; checked against
+  a brute-force evaluation), and the normalization uses the true minimum and maximum (the
+  original never tests a new maximum as the minimum, so it misses the minimum when the values
+  never decrease in scan order, e.g. a vertical ramp).
 
 ### Changed
 

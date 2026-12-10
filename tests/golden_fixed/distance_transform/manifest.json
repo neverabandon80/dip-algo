@@ -1,0 +1,41 @@
+{
+  "module": "dip_algo.morphology.distance_transform",
+  "evidence": [
+    "test_brute_force_definition",
+    "test_original_differs_from_the_definition",
+    "test_hand_single_zero",
+    "test_constant_image_is_zero"
+  ],
+  "items": [
+    {
+      "function": "run_distance_transform_using_sampled_function",
+      "inputs": {
+        "src": "extreme_33x17_in_gray-2a487575.npy"
+      },
+      "args": {},
+      "outputs": [
+        "sampled_function_extreme_33x17.npy"
+      ]
+    },
+    {
+      "function": "run_distance_transform_using_sampled_function",
+      "inputs": {
+        "src": "shapes_64x48_in_gray-8744b25f.npy"
+      },
+      "args": {},
+      "outputs": [
+        "sampled_function_shapes_64x48.npy"
+      ]
+    },
+    {
+      "function": "run_distance_transform_using_sampled_function",
+      "inputs": {
+        "src": "odd_63x47_in_gray-3848f612.npy"
+      },
+      "args": {},
+      "outputs": [
+        "sampled_function_odd_63x47.npy"
+      ]
+    }
+  ]
+}
