@@ -215,9 +215,11 @@ def _import(module_name):
     return importlib.import_module(f"{__package__}.{category}.{module_name}")
 
 
-def _public_functions(module):
+def _public_functions(module, aliases=False):
+    """Public functions of a module; deprecated aliases (``deprecated_alias_of``) only on request."""
     return [n for n, f in vars(module).items()
-            if inspect.isfunction(f) and n[0] != "_" and f.__module__ == module.__name__]
+            if inspect.isfunction(f) and n[0] != "_" and f.__module__ == module.__name__
+            and (aliases or not hasattr(f, "deprecated_alias_of"))]
 
 
 def commands(module_name) -> dict[str, Command]:
@@ -233,7 +235,13 @@ def find_command(name) -> Command | None:
     if module_name not in module_names():
         return None
     module = _import(module_name)
-    return make_command(module, function) if function in _public_functions(module) else None
+    if function not in _public_functions(module, aliases=True):
+        return None
+    new = getattr(getattr(module, function), "deprecated_alias_of", None)
+    if new:
+        print(f"dip-algo: {module_name}.{function} is deprecated; use {module_name}.{new}", file=sys.stderr)
+        function = new
+    return make_command(module, function)
 
 
 # ------------------------------------------------------------------------------ parser

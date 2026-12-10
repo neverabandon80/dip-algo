@@ -62,7 +62,3 @@ def test_constant_image_missed_minimum():
 def test_rejects_wrong_inputs():
     with pytest.raises(ValueError):
         dt.run_distance_transform_using_sampled_function(np.zeros((4, 4, 3), np.uint8))
-    with pytest.raises(ValueError):
-        dt.run_distance_transform_using_sampled_function(np.zeros((481, 720), np.uint8))
-    with pytest.raises(ValueError):
-        dt.run_distance_transform_using_sampled_function(np.zeros((1, 721), np.uint8))

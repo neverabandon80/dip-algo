@@ -12,7 +12,9 @@ Estimates the haze from the dark channel (the minimum of the three colors over a
 | `eal` | Estimate the atmospheric light: the maximum of each channel. | DE_HAZING:1 |
 | `et` | Estimate the transmission map. | DE_HAZING:1 |
 | `ej` | Recover the scene radiance. | - |
-| `run_dehzing_using_dark_channel_prior` | Remove haze with the dark channel prior. | DE_HAZING:1 |
+| `run_dehazing_using_dark_channel_prior` | Remove haze with the dark channel prior. | - |
+
+`run_dehzing_using_dark_channel_prior` is a deprecated name of `run_dehazing_using_dark_channel_prior` (it warns and will be removed in 0.3).
 
 A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.enhancement.dehazing.<function>)`).
 
@@ -31,7 +33,7 @@ later combined with.
 **`ej`**: `J = (I - A) / max(t / 255, t_min) + A` per channel in double, rounded half to even
 and saturated to [0, 255] (`cvSet2D` semantics).
 
-**`run_dehzing_using_dark_channel_prior`**: Runs `get_dark_channel`, `eal`, `et` and `ej` in sequence.
+**`run_dehazing_using_dark_channel_prior`**: Runs `get_dark_channel`, `eal`, `et` and `ej` in sequence.
 The intermediate images the original only displays ("Dark Channel",
 "Transmission") are available by calling those functions directly.
 
@@ -39,10 +41,10 @@ The intermediate images the original only displays ("Dark Channel",
 
 ```python
 import cv2
-from dip_algo.enhancement.dehazing import run_dehzing_using_dark_channel_prior
+from dip_algo.enhancement.dehazing import run_dehazing_using_dark_channel_prior
 
-image = cv2.resize(cv2.imread("input.png"), (720, 480))
-result = run_dehzing_using_dark_channel_prior(image)
+image = cv2.imread("input.png")
+result = run_dehazing_using_dark_channel_prior(image)
 cv2.imwrite("result.png", result)
 ```
 
@@ -74,11 +76,14 @@ The port reproduces the original program, including behavior that may look like 
   patch of the previously visited pixel: centered at (i, j-1) for j >= 1, at (i-1, W-1)
   for j == 0 and i >= 1, and at (0, 0) for the first pixel. The dark channel is therefore
   shifted one pixel to the right (and wraps at the row start).
-* The original allocates its work images with the fixed size 720x480 (`VIDEO_WIDTH` x
-  `VIDEO_HEIGHT`) and `cvSplit` asserts on any other size, so only 720x480 input is
-  accepted here (`ValueError` otherwise). In addition the original indexes
-  `imageData` with `width` instead of `widthStep`, which is only correct when the
-  width is a multiple of 4.
+
+## Differences and limits
+
+It allocates its work images with the fixed size 720x480
+(`VIDEO_WIDTH` x `VIDEO_HEIGHT`) and `cvSplit` asserts on any other size; it also
+indexes `imageData` with `width` instead of `widthStep`, which is only correct when the
+width is a multiple of 4. The port sizes its images from the input and indexes them by row
+and column, so it accepts any size; for 720x480 input the result is the original's.
 
 ## Verification and speed
 

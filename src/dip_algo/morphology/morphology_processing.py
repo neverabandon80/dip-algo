@@ -59,10 +59,9 @@ Differences from the original (intentional):
 * ``RunBlackTopHatTransform``/``RunWhiteTopHatTransform`` read one byte past the end of the
   image (see below); that byte is defined as 0 here.
 * ``method`` outside ``0..4`` raises ``ValueError`` (the original asserts).
-* ``W * H > 720 * 480`` raises ``ValueError`` in :func:`run_black_top_hat_transform` and
-  :func:`run_white_top_hat_transform`: the original's member work buffers ``mTempBuf`` and
-  ``mCopySrcImage`` hold ``720 * 480`` bytes and would overflow. The other functions use
-  per-call buffers and accept any size.
+* No size limit in :func:`run_black_top_hat_transform` and :func:`run_white_top_hat_transform`:
+  the original's member work buffers ``mTempBuf`` and ``mCopySrcImage`` hold ``720 * 480``
+  bytes, so larger images overflow them; the port sizes them from the input.
 
 Original behavior reproduced on purpose:
 
@@ -88,9 +87,6 @@ import numpy as np
 from numba import njit
 
 from .._c import as_gray
-
-_MAX_WORK_PIXELS = 720 * 480  # VIDEO_WIDTH * VIDEO_HEIGHT member buffers of the original
-
 
 # ------------------------------------------------------------------ structuring elements
 def _mask(rows: list[str]) -> np.ndarray:
@@ -281,12 +277,6 @@ def run_gray_opening(src: np.ndarray) -> np.ndarray:
 
 
 # ------------------------------------------------------------------ binary top hat (cases 5-6)
-def _check_work_size(src: np.ndarray) -> None:
-    h, w = src.shape
-    if w * h > _MAX_WORK_PIXELS:
-        raise ValueError(f"W * H = {w * h} exceeds the original 720x480 work buffers")
-
-
 def run_black_top_hat_transform(src: np.ndarray) -> np.ndarray:
     """Black top hat of a binary image (``RunBlackTopHatTransform``): ``SAT_UCHAR(closing - src)``.
 
@@ -294,16 +284,12 @@ def run_black_top_hat_transform(src: np.ndarray) -> np.ndarray:
     row wrap-around, see the module docstring). Meant for 0/255 images.
 
     Args:
-        src: (H, W) uint8 binary image, ``W * H <= 720 * 480`` (original work buffers).
+        src: (H, W) uint8 binary image.
 
     Returns:
         (H, W) uint8 black top-hat image. ``src`` is not modified.
-
-    Raises:
-        ValueError: ``W * H > 720 * 480``.
     """
     src = as_gray(src, "src")
-    _check_work_size(src)
     return _top_hat_quirk(src, True)
 
 
@@ -314,16 +300,12 @@ def run_white_top_hat_transform(src: np.ndarray) -> np.ndarray:
     and row wrap-around, see the module docstring). Meant for 0/255 images.
 
     Args:
-        src: (H, W) uint8 binary image, ``W * H <= 720 * 480`` (original work buffers).
+        src: (H, W) uint8 binary image.
 
     Returns:
         (H, W) uint8 white top-hat image. ``src`` is not modified.
-
-    Raises:
-        ValueError: ``W * H > 720 * 480``.
     """
     src = as_gray(src, "src")
-    _check_work_size(src)
     return _top_hat_quirk(src, False)
 
 

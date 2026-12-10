@@ -74,7 +74,8 @@ The port reproduces the original program, including behavior that may look like 
 * `assert(N <= MAX_PREDICTION_BLOB_NUM)` aborts the original after drawing the boxes; this port raises
   `ValueError` (no partial result).
 * The label buffer `mLabelImg` is allocated for `VIDEO_WIDTH * VIDEO_HEIGHT`
-  (720 * 480) pixels; larger frames overflow it (undefined behavior) -> `ValueError`.
+  (720 * 480) pixels, so larger frames overflow it in the original; the port has no size
+  limit.
 
 ## Differences and limits
 

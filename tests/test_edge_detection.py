@@ -272,10 +272,6 @@ def test_small_3x3_outputs_are_zero():
 
 def test_rejects_invalid_arguments():
     with pytest.raises(ValueError):
-        ed.run_nevatia_edge_detection(np.zeros((481, 721), np.uint8))
-    with pytest.raises(ValueError):
-        ed.run_edge_detection_using_fast_dog(np.zeros((480, 721), np.uint8))
-    with pytest.raises(ValueError):
         ed.run_classic_edge_detectors(np.zeros((6, 8), np.uint8))
     ok = ed.run_classic_edge_detectors(np.zeros((6, 8), np.uint8), ed.EdgeDetectionConfig(CLASSIC_PADDING_METHOD=0))
     assert len(ok) == 6 and ok[0].shape == (6, 8)

@@ -19,8 +19,8 @@ Original behavior reproduced on purpose:
 * The backward pass of the recursive filter reads the forward pass without its 3-sample
   offset, so the result is shifted by three pixels.
 
-Difference: images with more than 720 * 480 pixels overflow the original's fixed buffers and
-raise ``ValueError``.
+Difference: the original's fixed buffers hold 720 * 480 pixels, so larger images overflow
+them; this port has no size limit.
 """
 from __future__ import annotations
 
@@ -34,7 +34,6 @@ from numba import njit
 from .._c import as_bgr
 
 F32 = np.float32
-_MAX_PIXELS = 720 * 480
 _MAX_RETINEX_SCALES = 8
 
 
@@ -185,7 +184,7 @@ def run_multi_scale_retinex(image: np.ndarray, config: MultiScaleRetinexConfig |
     """Multi-scale retinex with color restoration (``RunMultiScaleRetinex``, case 6).
 
     Args:
-        image: uint8 BGR image (H, W, 3), at most 720 * 480 pixels (fixed work buffers).
+        image: uint8 BGR image (H, W, 3).
         config: Retinex parameters.
 
     Returns:
@@ -193,8 +192,6 @@ def run_multi_scale_retinex(image: np.ndarray, config: MultiScaleRetinexConfig |
     """
     cfg = config or MultiScaleRetinexConfig()
     src = as_bgr(image)
-    if src.shape[0] * src.shape[1] > _MAX_PIXELS:
-        raise ValueError(f"at most {_MAX_PIXELS} pixels are supported, got {src.shape[1]}x{src.shape[0]}")
     if not 1 <= cfg.NSCALES <= _MAX_RETINEX_SCALES or cfg.SCALES_MODE not in (0, 1, 2):
         raise ValueError("NSCALES must be 1..8 and SCALES_MODE 0, 1 or 2")
     pairs = [_coefs(s) for s in _scales(int(cfg.SCALE), int(cfg.NSCALES), int(cfg.SCALES_MODE))]

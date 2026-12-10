@@ -18,7 +18,7 @@ def _dehazing(i):
     air = dh.eal(i.a)
     trans = dh.et(dark, air)
     return {
-        "Dehazed_Video": dh.run_dehzing_using_dark_channel_prior(i.a),
+        "Dehazed_Video": dh.run_dehazing_using_dark_channel_prior(i.a),
         "internal:Dark Channel": dark,
         "internal:Transmission": trans,
     }
@@ -38,21 +38,29 @@ def test_pipeline_equals_steps():
     img = rng.integers(0, 256, (480, 720, 3), dtype=np.uint8)
     air = dh.eal(img)
     exp = dh.ej(img, air, dh.et(dh.get_dark_channel(img), air))
-    np.testing.assert_array_equal(dh.run_dehzing_using_dark_channel_prior(img), exp)
+    np.testing.assert_array_equal(dh.run_dehazing_using_dark_channel_prior(img), exp)
 
 
-def test_rejects_other_sizes_and_gray():
+def test_rejects_gray_and_bad_arguments():
     with pytest.raises(ValueError):
-        dh.run_dehzing_using_dark_channel_prior(np.zeros((48, 64, 3), np.uint8))
-    with pytest.raises(ValueError):
-        dh.run_dehzing_using_dark_channel_prior(np.zeros((480, 720), np.uint8))
+        dh.run_dehazing_using_dark_channel_prior(np.zeros((480, 720), np.uint8))
     with pytest.raises(ValueError):
         dh.get_dark_channel(np.zeros((480, 720, 3), np.uint8), 0)
+    img = np.zeros((48, 64, 3), np.uint8)
+    with pytest.raises(ValueError, match="transmission"):
+        dh.ej(img, (1.0, 1.0, 1.0), np.zeros((48, 63), np.uint8))
+
+
+def test_deprecated_name():
+    img = np.random.default_rng(2).integers(0, 256, (17, 33, 3), dtype=np.uint8)
+    with pytest.warns(DeprecationWarning, match="run_dehazing_using_dark_channel_prior"):
+        old = dh.run_dehzing_using_dark_channel_prior(img)
+    np.testing.assert_array_equal(old, dh.run_dehazing_using_dark_channel_prior(img))
 
 
 def test_haze_parameters():
     img = np.random.default_rng(0).integers(0, 256, (480, 720, 3), dtype=np.uint8)
-    keep = dh.run_dehzing_using_dark_channel_prior(img, dh.DehazingConfig(W=0.0))
+    keep = dh.run_dehazing_using_dark_channel_prior(img, dh.DehazingConfig(W=0.0))
     np.testing.assert_array_equal(keep, img)  # transmission 1: nothing is removed
     with pytest.raises(ValueError):
-        dh.run_dehzing_using_dark_channel_prior(img, dh.DehazingConfig(T_MIN=0.0))
+        dh.run_dehazing_using_dark_channel_prior(img, dh.DehazingConfig(T_MIN=0.0))

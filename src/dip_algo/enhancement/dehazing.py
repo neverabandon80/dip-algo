@@ -22,14 +22,16 @@ Quirks of the original that are reproduced on purpose:
   patch of the previously visited pixel: centered at (i, j-1) for j >= 1, at (i-1, W-1)
   for j == 0 and i >= 1, and at (0, 0) for the first pixel. The dark channel is therefore
   shifted one pixel to the right (and wraps at the row start).
-* The original allocates its work images with the fixed size 720x480 (``VIDEO_WIDTH`` x
-  ``VIDEO_HEIGHT``) and ``cvSplit`` asserts on any other size, so only 720x480 input is
-  accepted here (``ValueError`` otherwise). In addition the original indexes
-  ``imageData`` with ``width`` instead of ``widthStep``, which is only correct when the
-  width is a multiple of 4.
+
+Difference from the original: it allocates its work images with the fixed size 720x480
+(``VIDEO_WIDTH`` x ``VIDEO_HEIGHT``) and ``cvSplit`` asserts on any other size; it also
+indexes ``imageData`` with ``width`` instead of ``widthStep``, which is only correct when the
+width is a multiple of 4. The port sizes its images from the input and indexes them by row
+and column, so it accepts any size; for 720x480 input the result is the original's.
 """
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 
 import numpy as np
@@ -38,8 +40,7 @@ from numba import njit
 from .._c import as_bgr, as_gray
 from ..color.color_constancy import _k_channel_max
 
-# AlgoSetting.h: VIDEO_WIDTH x VIDEO_HEIGHT, the size of the original's work images.
-_WIDTH, _HEIGHT = 720, 480
+
 @dataclass
 class DehazingConfig:
     """Parameters of ``DehazingConfig.h`` and tunable local constants of ``ET`` and ``EJ``.
@@ -56,14 +57,6 @@ class DehazingConfig:
     PATCH_SIZE: int = 3
     W: float = 0.95
     T_MIN: float = 0.1
-
-
-def _check_size(img: np.ndarray, name: str = "image") -> None:
-    if img.shape[:2] != (_HEIGHT, _WIDTH):
-        raise ValueError(
-            f"{name} must be {_WIDTH}x{_HEIGHT} (the original's fixed work-image size), got "
-            f"{img.shape[1]}x{img.shape[0]}"
-        )
 
 
 # --------------------------------------------------------------------------- kernels
@@ -139,14 +132,13 @@ def get_dark_channel(image: np.ndarray, patch_size: int = DehazingConfig.PATCH_S
     behind the output position (see the module docstring).
 
     Args:
-        image: uint8 BGR image of shape (480, 720, 3).
+        image: uint8 BGR image of shape (H, W, 3).
         patch_size: Patch side length (>= 1).
 
     Returns:
-        uint8 dark channel of shape (480, 720).
+        uint8 dark channel of shape (H, W).
     """
     img = as_bgr(image)
-    _check_size(img)
     if patch_size < 1:
         raise ValueError("patch_size must be >= 1")
     return _k_dark(img, int(patch_size))
@@ -160,13 +152,12 @@ def eal(image: np.ndarray) -> tuple[float, float, float]:
     later combined with.
 
     Args:
-        image: uint8 BGR image of shape (480, 720, 3).
+        image: uint8 BGR image of shape (H, W, 3).
 
     Returns:
         (A_b, A_g, A_r) as floats.
     """
     img = as_bgr(image)
-    _check_size(img)
     m = _k_channel_max(img)
     return float(m[0]), float(m[1]), float(m[2])
 
@@ -177,15 +168,14 @@ def et(dark_channel: np.ndarray, air_light: tuple[float, float, float], w: float
     ``t = (unsigned char)((1 - w * dark / max(A)) * 255)`` computed in double.
 
     Args:
-        dark_channel: uint8 dark channel of shape (480, 720).
+        dark_channel: uint8 dark channel of shape (H, W).
         air_light: Atmospheric light as returned by :func:`eal`.
         w: Share of the haze that is removed.
 
     Returns:
-        uint8 transmission (scaled by 255) of shape (480, 720).
+        uint8 transmission (scaled by 255) of shape (H, W).
     """
     dc = as_gray(dark_channel, "dark_channel")
-    _check_size(dc, "dark_channel")
     a0, a1, a2 = (float(v) for v in air_light)
     al_max = a0 if a0 >= a1 else a1
     al_max = al_max if al_max >= a2 else a2
@@ -200,25 +190,25 @@ def ej(image: np.ndarray, air_light: tuple[float, float, float], transmission: n
     and saturated to [0, 255] (``cvSet2D`` semantics).
 
     Args:
-        image: uint8 BGR hazy image of shape (480, 720, 3).
+        image: uint8 BGR hazy image of shape (H, W, 3).
         air_light: Atmospheric light (BGR order) as returned by :func:`eal`.
-        transmission: uint8 transmission of shape (480, 720) as returned by :func:`et`.
+        transmission: uint8 transmission of shape (H, W) as returned by :func:`et`.
         t_min: Lower bound of the transmission, above 0.
 
     Returns:
-        uint8 BGR dehazed image of shape (480, 720, 3).
+        uint8 BGR dehazed image of shape (H, W, 3).
     """
     img = as_bgr(image)
-    _check_size(img)
     tr = as_gray(transmission, "transmission")
-    _check_size(tr, "transmission")
+    if tr.shape != img.shape[:2]:
+        raise ValueError(f"transmission must have the image size {img.shape[:2]}, got {tr.shape}")
     if not t_min > 0:
         raise ValueError("t_min must be above 0")
     a0, a1, a2 = (float(v) for v in air_light)
     return _k_ej(img, a0, a1, a2, tr, float(t_min))
 
 
-def run_dehzing_using_dark_channel_prior(image: np.ndarray, config: DehazingConfig | None = None) -> np.ndarray:
+def run_dehazing_using_dark_channel_prior(image: np.ndarray, config: DehazingConfig | None = None) -> np.ndarray:
     """Remove haze with the dark channel prior (``RunDehzingUsingDarkChannelPrior``).
 
     Runs :func:`get_dark_channel`, :func:`eal`, :func:`et` and :func:`ej` in sequence.
@@ -226,12 +216,11 @@ def run_dehzing_using_dark_channel_prior(image: np.ndarray, config: DehazingConf
     "Transmission") are available by calling those functions directly.
 
     Args:
-        image: uint8 BGR image of shape (480, 720, 3); other sizes raise ``ValueError``
-            because the original only works with its fixed 720x480 work images.
+        image: uint8 BGR image of shape (H, W, 3).
         config: Parameters (default :class:`DehazingConfig`).
 
     Returns:
-        uint8 BGR dehazed image of shape (480, 720, 3).
+        uint8 BGR dehazed image of shape (H, W, 3).
     """
     cfg = config or DehazingConfig()
     img = as_bgr(image)
@@ -239,3 +228,14 @@ def run_dehzing_using_dark_channel_prior(image: np.ndarray, config: DehazingConf
     air = eal(img)
     trans = et(dark, air, cfg.W)
     return ej(img, air, trans, cfg.T_MIN)
+
+
+def run_dehzing_using_dark_channel_prior(image: np.ndarray, config: DehazingConfig | None = None) -> np.ndarray:
+    """Deprecated name of :func:`run_dehazing_using_dark_channel_prior`; removed in 0.3."""
+    warnings.warn("run_dehzing_using_dark_channel_prior is deprecated; use run_dehazing_using_dark_channel_prior",
+                  DeprecationWarning, stacklevel=2)
+    return run_dehazing_using_dark_channel_prior(image, config)
+
+
+# Lets the CLI and the docs list only the new name (dip-algo still runs the old one, with a warning).
+run_dehzing_using_dark_channel_prior.deprecated_alias_of = "run_dehazing_using_dark_channel_prior"

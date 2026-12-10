@@ -24,8 +24,8 @@ mean of the surrounding window (excluding the center pixel) gives an on-center
 normalized per polarity and finally on + off is normalized to 0..255.
 
 The original keeps 720x480 work images, so it only runs on 720x480 input (other
-sizes fail in `cvCvtColor`); the port behaves as if those images had the input
-size, which reproduces the original exactly at 720x480.
+sizes fail in `cvCvtColor`); the port sizes them from the input, which reproduces
+the original exactly at 720x480.
 
 **`run_fast_saliency_detection_using_maximum_symmetric_surround`**: Single-precision Lab conversion with the original's rounded constants, a 3x3
 [1 2 1] smoothing, and for each pixel the squared Lab distance between the smoothed

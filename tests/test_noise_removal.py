@@ -281,23 +281,6 @@ def test_uniform_noise_literal():
     np.testing.assert_array_equal(nr.add_uniform_noise_to_image(img), exp)
 
 
-def test_wiener_width_limits():
-    nr.run_5by5_wiener_filtering(np.zeros((2, 1444), np.uint8))
-    nr.run_3by3_wiener_filtering(np.zeros((2, 1442), np.uint8))
-    with pytest.raises(ValueError):
-        nr.run_5by5_wiener_filtering(np.zeros((2, 1445), np.uint8))
-    with pytest.raises(ValueError):
-        nr.run_3by3_wiener_filtering(np.zeros((2, 1443), np.uint8))
-
-
-def test_video_buffer_limit():
-    nr.run_3by3_gaussian_filtering(np.zeros((480, 720), np.uint8))
-    with pytest.raises(ValueError):
-        nr.run_3by3_gaussian_filtering(np.zeros((481, 720), np.uint8))
-    with pytest.raises(ValueError):
-        nr.run_5by5_gaussian_filtering(np.zeros((480, 721), np.uint8))
-
-
 def test_invalid_parameters():
     g = np.zeros((10, 10), np.uint8)
     c = np.zeros((10, 10, 3), np.uint8)

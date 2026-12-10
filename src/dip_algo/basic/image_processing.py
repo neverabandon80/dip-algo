@@ -13,9 +13,6 @@ from numba import njit
 
 from .._c import as_gray
 
-# ImageProcessing.cpp: fixed-size static tables of the bilinear "CV-like" resize.
-_MAX_WIDTH = 720
-_MAX_HEIGHT = 480
 _COEF_BITS = 11
 _COEF_SCALE = 1 << _COEF_BITS
 
@@ -90,10 +87,12 @@ def _resize_bilinear_cv(src, dst_w, dst_h):
     src_h, src_w = src.shape
     x_scale = np.float32(src_w) / np.float32(dst_w)
     y_scale = np.float32(src_h) / np.float32(dst_h)
-    dx2sx = np.zeros(_MAX_WIDTH, np.int32)
-    dy2sy = np.zeros(_MAX_HEIGHT, np.int32)
-    xw = np.zeros(_MAX_WIDTH * 2, np.int16)
-    yw = np.zeros(_MAX_HEIGHT * 2, np.int16)
+    # The original's tables and row buffers are static 720/480-entry arrays; here they
+    # have the sizes this call needs (same values wherever the original reads them).
+    dx2sx = np.zeros(dst_w, np.int32)
+    dy2sy = np.zeros(dst_h, np.int32)
+    xw = np.zeros(dst_w * 2, np.int16)
+    yw = np.zeros(dst_h * 2, np.int16)
     # ComputeResizeParam
     x_max = dst_w
     for dx in range(dst_w):
@@ -116,10 +115,11 @@ def _resize_bilinear_cv(src, dst_w, dst_h):
         yw[dy * 2 + 1] = np.int16(fy * _COEF_SCALE)
 
     dst = np.zeros((dst_h, dst_w), np.uint8)
-    row_a = np.zeros(_MAX_WIDTH, np.uint8)
-    row_b = np.zeros(_MAX_WIDTH, np.uint8)
-    hw_a = np.zeros(_MAX_WIDTH, np.int64)  # unsigned int in the original (never negative here)
-    hw_b = np.zeros(_MAX_WIDTH, np.int64)
+    row_len = max(src_w, dst_w)
+    row_a = np.zeros(row_len, np.uint8)
+    row_b = np.zeros(row_len, np.uint8)
+    hw_a = np.zeros(dst_w, np.int64)  # unsigned int in the original (never negative here)
+    hw_b = np.zeros(dst_w, np.int64)
     prev0, prev1 = -1, -1
 
     for dy in range(dst_h):
@@ -176,16 +176,13 @@ def resize_image_using_bilinear_cv(image: np.ndarray, width: int, height: int) -
     consecutive output rows share a source row, only ``width`` samples of the next
     source row are reloaded (see docs/algorithms/image_processing.md).
 
+    The original's static tables limit it to input and output widths up to 720 and output
+    heights up to 480; the port has no such limit.
+
     Args:
         image: uint8 gray image (H, W).
         width: Width of the output in pixels.
         height: Height of the output in pixels.
-
-    Raises:
-        ValueError: if the input is wider than 720 or the output taller than 480 (the
-            original uses fixed 720/480-entry tables).
     """
     src = as_gray(image)
-    if src.shape[1] > _MAX_WIDTH or width > _MAX_WIDTH or height > _MAX_HEIGHT:
-        raise ValueError("resize_image_using_bilinear_cv supports widths <= 720 and heights <= 480")
     return _resize_bilinear_cv(src, int(width), int(height))

@@ -24,6 +24,9 @@ A case is one menu entry of the original program. Every function is documented i
 consecutive output rows share a source row, only `width` samples of the next
 source row are reloaded (see docs/algorithms/image_processing.md).
 
+The original's static tables limit it to input and output widths up to 720 and output
+heights up to 480; the port has no such limit.
+
 ## Example
 
 ```python

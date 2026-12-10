@@ -30,9 +30,6 @@ from .._c import as_bgr, as_gray
 
 F32 = np.float32
 
-# Fixed work-buffer size of the original (AlgoSetting.h VIDEO_WIDTH x VIDEO_HEIGHT).
-_VIDEO_WIDTH, _VIDEO_HEIGHT = 720, 480
-
 # Neighborhood radius per scale used by RunSalientRegionDetectionUsingVSFs.
 _NEIGHBORHOODS = np.array([3 * 4, 3 * 4 * 2, 3 * 4 * 2 * 2, 7 * 4, 7 * 4 * 2, 7 * 4 * 2 * 2], np.int64)
 
@@ -169,8 +166,8 @@ def run_salient_region_detection_using_vsfs(
     normalized per polarity and finally on + off is normalized to 0..255.
 
     The original keeps 720x480 work images, so it only runs on 720x480 input (other
-    sizes fail in ``cvCvtColor``); the port behaves as if those images had the input
-    size, which reproduces the original exactly at 720x480.
+    sizes fail in ``cvCvtColor``); the port sizes them from the input, which reproduces
+    the original exactly at 720x480.
 
     Args:
         image: uint8 (H, W, 3) BGR or (H, W) gray image, at least 2x2.
@@ -347,16 +344,13 @@ def run_fast_saliency_detection_using_maximum_symmetric_surround(image: np.ndarr
     (from float integral images). Min/max normalized to 0..255 with rounding.
 
     Args:
-        image: uint8 (H, W, 3) BGR image, at most 720 wide and 480 high (the original's
-            fixed work buffers).
+        image: uint8 (H, W, 3) BGR image (the original's fixed work buffers limit it to
+            720 wide and 480 high; the port has no limit).
 
     Returns:
         uint8 (H, W) saliency map.
     """
     img = as_bgr(image)
-    h, w = img.shape[:2]
-    if w > _VIDEO_WIDTH or h > _VIDEO_HEIGHT:
-        raise ValueError(f"image larger than the original's {_VIDEO_WIDTH}x{_VIDEO_HEIGHT} buffers: {w}x{h}")
     return _k_mss(img)
 
 
@@ -395,14 +389,11 @@ def run_fast_saliency_detection_using_frequency_domain_analysis(image: np.ndarra
     sequentially in float), min/max normalized to 0..255 with rounding.
 
     Args:
-        image: uint8 (H, W, 3) BGR image with at most 720*480 pixels (the original's
-            fixed work buffers).
+        image: uint8 (H, W, 3) BGR image (the original's fixed work buffers limit it to
+            720*480 pixels; the port has no limit).
 
     Returns:
         uint8 (H, W) saliency map.
     """
     img = as_bgr(image)
-    h, w = img.shape[:2]
-    if w * h > _VIDEO_WIDTH * _VIDEO_HEIGHT:
-        raise ValueError(f"image has more pixels than the original's {_VIDEO_WIDTH}x{_VIDEO_HEIGHT} buffers: {w}x{h}")
     return _k_ft(img)

@@ -200,7 +200,7 @@ def main() -> None:
         [("DCT denoising", publish(one("de_noising.run_de_noising_using_dct", inp["half_noisy"], out="dct.png"), "dct_denoising"))])
 
     row("dehazing", [i("haze", "input")],
-        [("dark channel prior", publish(one("dehazing.run_dehzing_using_dark_channel_prior", inp["haze"], out="dehaze.png"), "dehazing"))])
+        [("dark channel prior", publish(one("dehazing.run_dehazing_using_dark_channel_prior", inp["haze"], out="dehaze.png"), "dehazing"))])
 
     row("distance_transform", [("binary input (negative + Otsu of the object photo)", rel(inp["object_binary"]))],
         [("distance transform", publish(one("distance_transform.run_distance_transform_using_sampled_function", inp["object_binary"], out="dt.png"), "distance_transform"))])

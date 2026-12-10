@@ -73,8 +73,6 @@ def test_rejects_wrong_inputs():
     with pytest.raises(ValueError):
         ib.run_otsu(np.zeros((4, 4, 3), np.uint8))
     with pytest.raises(ValueError):
-        ib.run_thresholding_using_local_mean(np.zeros((4, 721), np.uint8))
-    with pytest.raises(ValueError):
         ib.run_thresholding_using_savakis(np.zeros((8, 8), np.uint8), 3, 9)
 
 

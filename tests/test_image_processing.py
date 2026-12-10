@@ -37,6 +37,3 @@ def test_half_size_matches_driver_preprocessing(case, in_dir, layout):
     np.testing.assert_array_equal(ip.make_half_size_image_using_mean(inp.gray), inp.half_gray)
 
 
-def test_bilinear_cv_rejects_oversize():
-    with pytest.raises(ValueError):
-        ip.resize_image_using_bilinear_cv(np.zeros((10, 721), np.uint8), 100, 5)

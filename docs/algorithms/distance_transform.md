@@ -35,12 +35,6 @@ cv2.imwrite("result.png", run_distance_transform_using_sampled_function(binary))
 
 None: the functions take only images.
 
-## Details
-
-Size limits: the sampled-function work buffers are allocated for `VIDEO_WIDTH x
-VIDEO_HEIGHT` (720x480 pixels, 1D buffer of max(720, 480) entries), so larger inputs
-overflow them in the original and raise `ValueError` here.
-
 ## Original behavior kept on purpose
 
 The port reproduces the original program, including behavior that may look like a mistake.
@@ -48,11 +42,22 @@ The port reproduces the original program, including behavior that may look like 
 * Sampled function: the "column" pass indexes the row-major buffer as `x*height + y`,
   so it actually transforms `width` consecutive runs of `height` pixels of the flat
   buffer (the image reinterpreted as a (width, height) array), not image columns.
+  The result is therefore not the distance transform of the image, at 720x480 as well.
+  Compared with a brute-force evaluation of the definition (normalized in the same way):
+  17.2% of the pixels differ for a 720x480 binary image (dark shapes, largest difference
+  240), 96.4% for a 720x480 image with 1% isolated zeros and 85-89% for random binary images
+  of 7x5, 16x9 and 33x17. The same 1D transform applied to real columns gives no difference.
 * Sampled function: the min/max search is `if (v >= max) max = v; else if (v < min)
   min = v;` starting from `min = 100000, max = -100000`. A pixel that is a new
   maximum is never considered for the minimum, so the minimum can be missed (it stays
   100000 for a non-decreasing scan, e.g. a constant image). The normalization then uses
   these values; out-of-range results go through `SAT_UCHAR`.
+
+## Differences and limits
+
+Its sampled-function work buffers are allocated for
+`VIDEO_WIDTH x VIDEO_HEIGHT` (720x480 pixels, 1D buffer of max(720, 480) entries), so larger
+inputs overflow them. This port allocates them for the input size and has no size limit.
 
 ## Verification and speed
 

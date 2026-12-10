@@ -228,11 +228,8 @@ def test_large_sizes():
     assert mp.run_white_top_hat_transform(np.ascontiguousarray(big.T[:345600 // 480])).shape == (720, 480)
     for shape in ((481, 720), (480, 721), (1, 345601)):
         x = np.zeros(shape, np.uint8)
-        with pytest.raises(ValueError, match="720x480"):
-            mp.run_black_top_hat_transform(x)
-        with pytest.raises(ValueError, match="720x480"):
-            mp.run_white_top_hat_transform(x)
-        # per-call buffers in the original: any size is accepted
+        assert mp.run_black_top_hat_transform(x).shape == shape
+        assert mp.run_white_top_hat_transform(x).shape == shape
         assert mp.run_gray_dilation(x).shape == shape
         assert mp.run_binary_closing_5by5_circle_se(x).shape == shape
         assert mp.run_black_top_hat_transform_using_binary(x).shape == shape

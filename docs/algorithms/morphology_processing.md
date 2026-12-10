@@ -175,10 +175,9 @@ The port reproduces the original program, including behavior that may look like 
 * `RunBlackTopHatTransform`/`RunWhiteTopHatTransform` read one byte past the end of the
   image (see below); that byte is defined as 0 here.
 * `method` outside `0..4` raises `ValueError` (the original asserts).
-* `W * H > 720 * 480` raises `ValueError` in `run_black_top_hat_transform` and
-  `run_white_top_hat_transform`: the original's member work buffers `mTempBuf` and
-  `mCopySrcImage` hold `720 * 480` bytes and would overflow. The other functions use
-  per-call buffers and accept any size.
+* No size limit in `run_black_top_hat_transform` and `run_white_top_hat_transform`:
+  the original's member work buffers `mTempBuf` and `mCopySrcImage` hold `720 * 480`
+  bytes, so larger images overflow them; the port sizes them from the input.
 
 ## Implementation
 
