@@ -1,4 +1,4 @@
-"""Deprecated alias of :mod:`dip_algo.edges_features.local_binary_pattern`; removed in 0.3."""
+"""Deprecated alias of :mod:`dip_algo.edges_features.local_binary_pattern`; it will be removed in a future version."""
 import sys
 
 from ._alias import warn_deprecated_alias

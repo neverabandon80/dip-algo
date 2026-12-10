@@ -1,4 +1,4 @@
-"""Deprecated alias of :mod:`dip_algo.edges_features.maximally_stable_extremal_regions`; removed in 0.3."""
+"""Deprecated alias of :mod:`dip_algo.edges_features.maximally_stable_extremal_regions`; it will be removed in a future version."""
 import sys
 
 from ._alias import warn_deprecated_alias

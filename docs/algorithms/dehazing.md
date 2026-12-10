@@ -14,7 +14,7 @@ Estimates the haze from the dark channel (the minimum of the three colors over a
 | `ej` | Recover the scene radiance. | - |
 | `run_dehazing_using_dark_channel_prior` | Remove haze with the dark channel prior. | - |
 
-`run_dehzing_using_dark_channel_prior` is a deprecated name of `run_dehazing_using_dark_channel_prior` (it warns and will be removed in 0.3).
+`run_dehzing_using_dark_channel_prior` is a deprecated name of `run_dehazing_using_dark_channel_prior` (it warns and will be removed in a future version).
 
 A case is one menu entry of the original program. Every function is documented in its docstring (`help(dip_algo.enhancement.dehazing.<function>)`).
 

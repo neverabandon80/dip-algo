@@ -1,4 +1,4 @@
-"""Deprecated alias of :mod:`dip_algo.edges_features.corner_detection`; removed in 0.3."""
+"""Deprecated alias of :mod:`dip_algo.edges_features.corner_detection`; it will be removed in a future version."""
 import sys
 
 from ._alias import warn_deprecated_alias
