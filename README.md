@@ -203,7 +203,7 @@ pip install -e ".[test]"
 pytest
 ```
 
-4089 passed, 8 xfailed가 나와야 합니다. 예상된 실패 8개는 위의 네 case를 메모리 배치 두 가지로 각각 실행한 것입니다.
+4116 passed, 8 xfailed가 나와야 합니다. 예상된 실패 8개는 위의 네 case를 메모리 배치 두 가지로 각각 실행한 것입니다.
 
 ## 라이선스
 
