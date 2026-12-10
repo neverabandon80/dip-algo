@@ -1,0 +1,58 @@
+{
+  "module": "dip_algo.filtering.image_sharpening",
+  "evidence": [
+    "test_hand_high_boost",
+    "test_hand_unsharp",
+    "test_same_definition_cv2_filter2d",
+    "test_unsharp_same_definition"
+  ],
+  "items": [
+    {
+      "function": "make_sharpening_image",
+      "inputs": {
+        "image": "shapes_64x48_in_gray-8744b25f.npy"
+      },
+      "args": {
+        "method": 0
+      },
+      "outputs": [
+        "sharpen0_shapes_64x48.npy"
+      ]
+    },
+    {
+      "function": "make_sharpening_image",
+      "inputs": {
+        "image": "odd_63x47_in_gray-3848f612.npy"
+      },
+      "args": {
+        "method": 4
+      },
+      "outputs": [
+        "sharpen4_odd_63x47.npy"
+      ]
+    },
+    {
+      "function": "run_high_boost_filtering",
+      "inputs": {
+        "image": "shapes_64x48_in_gray-8744b25f.npy"
+      },
+      "args": {},
+      "outputs": [
+        "high_boost_shapes_64x48.npy"
+      ]
+    },
+    {
+      "function": "run_unsharpening_filtering",
+      "inputs": {
+        "image": "odd_63x47_in_gray-3848f612.npy"
+      },
+      "args": {
+        "method": 1
+      },
+      "outputs": [
+        "unsharp5_temp_odd_63x47.npy",
+        "unsharp5_odd_63x47.npy"
+      ]
+    }
+  ]
+}

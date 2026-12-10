@@ -1,0 +1,98 @@
+{
+  "module": "dip_algo.filtering.image_blurring",
+  "evidence": [
+    "test_hand_box3_center_and_last_window",
+    "test_pyramidal_mask",
+    "test_same_definition_cv2_filter2d"
+  ],
+  "items": [
+    {
+      "function": "run_convolution_for_blur",
+      "inputs": {
+        "image": "odd_63x47_in_gray-3848f612.npy"
+      },
+      "args": {
+        "mask": [
+          [
+            0.0,
+            0.25,
+            0.0
+          ],
+          [
+            0.25,
+            0.0,
+            0.25
+          ],
+          [
+            0.0,
+            0.25,
+            0.0
+          ]
+        ]
+      },
+      "outputs": [
+        "convolution_odd_63x47.npy"
+      ]
+    },
+    {
+      "function": "make_blurring_image",
+      "inputs": {
+        "image": "shapes_64x48_in_gray-8744b25f.npy"
+      },
+      "args": {
+        "method": 1
+      },
+      "outputs": [
+        "box5_shapes_64x48.npy"
+      ]
+    },
+    {
+      "function": "make_blurring_image",
+      "inputs": {
+        "image": "odd_63x47_in_gray-3848f612.npy"
+      },
+      "args": {
+        "method": 2
+      },
+      "outputs": [
+        "box7_odd_63x47.npy"
+      ]
+    },
+    {
+      "function": "run_uniform_filtering",
+      "inputs": {
+        "image": "shapes_64x48_in_gray-8744b25f.npy"
+      },
+      "args": {
+        "method": 3
+      },
+      "outputs": [
+        "pyramidal_shapes_64x48.npy"
+      ]
+    },
+    {
+      "function": "run_uniform_filtering",
+      "inputs": {
+        "image": "odd_63x47_in_gray-3848f612.npy"
+      },
+      "args": {
+        "method": 1
+      },
+      "outputs": [
+        "circular_odd_63x47.npy"
+      ]
+    },
+    {
+      "function": "run_bartlett_filtering",
+      "inputs": {
+        "image": "odd_63x47_in_gray-3848f612.npy"
+      },
+      "args": {
+        "method": 1
+      },
+      "outputs": [
+        "bartlett5_odd_63x47.npy"
+      ]
+    }
+  ]
+}

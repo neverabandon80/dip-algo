@@ -30,7 +30,7 @@ from typing import Literal
 
 import numpy as np
 
-from .._c import as_gray
+from .._c import Compat, as_gray, check_compat
 from .image_blurring import MASK_SIZE_3, make_blurring_image, run_convolution_for_blur
 
 
@@ -64,7 +64,17 @@ def _enhance(img: np.ndarray) -> np.ndarray:
     return np.minimum(img.astype(np.int32) + 128, 255).astype(np.uint8)
 
 
-def make_sharpening_image(image: np.ndarray, method: Literal[0, 1, 2, 3, 4, 5] = 0) -> np.ndarray:
+def _outside_windows(shape: tuple[int, int], n: int) -> np.ndarray:
+    """True where an n x n window centered on the pixel does not fit in the image."""
+    h, w = shape
+    outside = np.ones(shape, bool)
+    outside[n // 2: h - n // 2, n // 2: w - n // 2] = h < n or w < n
+    return outside
+
+
+def make_sharpening_image(
+    image: np.ndarray, method: Literal[0, 1, 2, 3, 4, 5] = 0, *, compat: Compat = "original"
+) -> np.ndarray:
     """Sharpen with one of six 3x3 kernels (``MakeSharpeningImage``).
 
     Args:
@@ -72,36 +82,69 @@ def make_sharpening_image(image: np.ndarray, method: Literal[0, 1, 2, 3, 4, 5] =
         method: Kernel index 0..5 (0: 1/-2/5 kernel, 1: 4-neighbor Laplacian + 5,
             2: 8-neighbor + 9, 3: contrast kernel with -7 center, 4 and 5: softened
             4-neighbor kernels divided by 6 and 4).
+        compat: ``"original"`` (default, behavior of the original) or ``"fixed"`` (corrected
+            behavior, see Compat).
 
     Returns:
-        (H, W) uint8 sharpened image (shifted up-left, unwritten pixels 0).
+        (H, W) uint8 sharpened image (shifted up-left in ``"original"``, unwritten pixels 0).
+
+    Compat:
+        ``"original"`` shifts the output up-left by one pixel and skips the last row and column
+        of windows (see :func:`dip_algo.filtering.image_blurring.run_convolution_for_blur`).
+
+        ``"fixed"`` stores the result at the window center and computes every window that fits.
     """
+    check_compat(compat)
     if method not in range(6):
         # The original would convolve with an uninitialized mask.
         raise ValueError(f"method must be 0..5, got {method}")
     mask = np.array(_SHARPEN_MASKS[method], np.float64).reshape(3, 3)
-    return run_convolution_for_blur(image, mask)
+    return run_convolution_for_blur(image, mask, compat=compat)
 
 
-def run_high_boost_filtering(image: np.ndarray, config: ImageSharpeningConfig | None = None) -> np.ndarray:
+def run_high_boost_filtering(
+    image: np.ndarray, config: ImageSharpeningConfig | None = None, *, compat: Compat = "original"
+) -> np.ndarray:
     """3x3 high-boost filtering (``RunHighBoostFiltering``).
 
     Args:
         image: (H, W) uint8 gray image.
         config: Parameters (``ALPHA_VAL``, ``ENHANCE_RESULT``).
+        compat: ``"original"`` (default, behavior of the original) or ``"fixed"`` (corrected
+            behavior, see Compat).
 
     Returns:
         (H, W) uint8 filtered image (+128 if ``ENHANCE_RESULT``).
+
+    Compat:
+        ``"original"`` puts the weight ``(9 * alpha - 1) / 9`` at the bottom-right of the mask
+        (all other weights ``-alpha / 9``), shifts the output up-left by one pixel, skips the
+        last row and column of windows and adds 128 to every pixel, also to the border it did
+        not compute.
+
+        ``"fixed"`` uses the high-boost mask ``A * f - (3x3 mean of f)``: ``(9 * alpha - 1) / 9``
+        at the center and ``-1 / 9`` elsewhere. It stores the result at the window center,
+        computes every window that fits and adds 128 only where it computed; the one-pixel
+        border stays 0. The other weights differ from the original only when ``alpha != 1``.
     """
+    check_compat(compat)
     cfg = config or ImageSharpeningConfig()
     alpha = float(cfg.ALPHA_VAL)
     weight = 9.0
-    mask = np.full(9, -alpha / weight)
-    # Original quirk: the boosted weight goes to mask[8], not to the center mask[4].
-    mask[8] = (weight * alpha - 1.0) / weight
-    out = run_convolution_for_blur(image, mask.reshape(3, 3))
+    if compat == "fixed":
+        # A * f - mean: (9A - 1) / 9 at the center, -1/9 elsewhere.
+        mask = np.full(9, -1.0 / weight)
+        mask[4] = (weight * alpha - 1.0) / weight
+    else:
+        mask = np.full(9, -alpha / weight)
+        # Original quirk: the boosted weight goes to mask[8], not to the center mask[4].
+        mask[8] = (weight * alpha - 1.0) / weight
+    out = run_convolution_for_blur(image, mask.reshape(3, 3), compat=compat)
     if cfg.ENHANCE_RESULT:
-        out = _enhance(out)
+        enhanced = _enhance(out)
+        if compat == "fixed":
+            enhanced[_outside_windows(out.shape, 3)] = 0
+        out = enhanced
     return out
 
 
@@ -123,7 +166,8 @@ def make_subtraction_image(image1: np.ndarray, image2: np.ndarray) -> np.ndarray
 
 
 def run_unsharpening_filtering(
-    image: np.ndarray, method: Literal[0, 1, 2] = MASK_SIZE_3, config: ImageSharpeningConfig | None = None
+    image: np.ndarray, method: Literal[0, 1, 2] = MASK_SIZE_3, config: ImageSharpeningConfig | None = None,
+    *, compat: Compat = "original"
 ) -> tuple[np.ndarray, np.ndarray]:
     """Unsharp filtering: original minus n x n box blur (``RunUnSharpeningFiltering``).
 
@@ -131,16 +175,30 @@ def run_unsharpening_filtering(
         image: (H, W) uint8 gray image.
         method: Blur mask size selector, 0 = 3x3, 1 = 5x5, 2 = 7x7.
         config: Parameters (``ENHANCE_RESULT``).
+        compat: ``"original"`` (default, behavior of the original) or ``"fixed"`` (corrected
+            behavior, see Compat).
 
     Returns:
         ``(temp_image, result_image)``: the blurred image written to the original's
         ``tempImage`` buffer and the (H, W) uint8 unsharp result (+128 if
         ``ENHANCE_RESULT``).
+
+    Compat:
+        ``"original"`` subtracts the box blur of ``"original"`` (shifted up-left, see
+        :func:`dip_algo.filtering.image_blurring.make_blurring_image`); where the blur was not
+        computed it subtracts 0, and it adds 128 to every pixel.
+
+        ``"fixed"`` subtracts the centered blur of ``compat="fixed"`` and adds 128 only where
+        the blur was computed; the border where the n x n window does not fit is 0 in both
+        outputs.
     """
+    check_compat(compat)
     cfg = config or ImageSharpeningConfig()
     image = as_gray(image)
-    temp = make_blurring_image(image, method)
+    temp = make_blurring_image(image, method, compat=compat)
     out = make_subtraction_image(image, temp)
     if cfg.ENHANCE_RESULT:
         out = _enhance(out)
+    if compat == "fixed":
+        out[_outside_windows(out.shape, (3, 5, 7)[method])] = 0  # method was checked by the blur
     return temp, out

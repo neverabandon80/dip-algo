@@ -42,9 +42,13 @@ cv2.imwrite("result.png", make_blurring_image(image, method=2))  # 7x7 mean
 
 | Function | Argument | Type | Default | Meaning |
 |---|---|---|---|---|
+| `run_convolution_for_blur` | `compat` | Compat | `'original'` | `"original"` (default, behavior of the original) or `"fixed"` (corrected behavior, see Compat). |
 | `make_blurring_image` | `method` | one of [0, 1, 2] | `0` | `MASK_SIZE_3` (0), `MASK_SIZE_5` (1) or `MASK_SIZE_7` (2). |
+| `make_blurring_image` | `compat` | Compat | `'original'` | `"original"` (default, behavior of the original) or `"fixed"` (corrected behavior, see Compat). |
 | `run_uniform_filtering` | `method` | one of [0, 1, 2, 3] | `0` | 0 rectangular, 1 circular (radius 2.5), 2 triangular, 3 pyramidal. |
+| `run_uniform_filtering` | `compat` | Compat | `'original'` | `"original"` (default, behavior of the original) or `"fixed"` (corrected behavior, see Compat). |
 | `run_bartlett_filtering` | `method` | one of [0, 1] | `0` | `MASK_SIZE_3` (0, 1-2-1 mask) or `MASK_SIZE_5` (1, 1-2-3-2-1 mask). |
+| `run_bartlett_filtering` | `compat` | Compat | `'original'` | `"original"` (default, behavior of the original) or `"fixed"` (corrected behavior, see Compat). |
 
 ## Details
 
@@ -58,9 +62,20 @@ purpose:
   (the last valid row/column of windows is skipped). Pixels not written keep the
   zero-initialized buffer content, so they are 0 here.
 * The pyramidal mask is not symmetric (its last row is `0 0 1 2 0`) and its weights
-  sum to 26 while it is divided by 25.
+  sum to 27 while it is divided by 25.
 * The fast 3x3 blur writes `(sum of the 3x3 window - center) >> 3` to the interior
   only; the one-pixel border stays 0.
+
+## Original vs fixed
+
+These functions keep the behavior of the original by default. `compat="fixed"` gives the corrected behavior. The corrections are checked by hand-computed small inputs and by an independent evaluation of the same definition (tests/fixed).
+
+| Function | `compat="original"` (default) | `compat="fixed"` |
+|---|---|---|
+| `run_convolution_for_blur` | Stores the result of the window with top-left corner `(i, j)` at `(i, j)`, so the output is shifted up-left by half the mask size, and skips the last row and column of windows. | Stores it at the window center `(i + maskHeight // 2, j + maskWidth // 2)` and computes every window that fits in the image. The border where the window does not fit stays 0 in both. |
+| `make_blurring_image` | Shifts the output up-left by half the mask size and skips the last row and column of windows (see `run_convolution_for_blur`). | Stores the result at the window center and computes every window that fits. |
+| `run_uniform_filtering` | Shifts the output up-left by half the mask size and skips the last row and column of windows (see `run_convolution_for_blur`). The pyramidal mask (method 3) has the last row `0 0 1 2 0` (not symmetric) and weights that sum to 27, divided by 25. | Stores the result at the window center and computes every window that fits; its pyramidal mask has the last row `0 0 1 0 0` (symmetric, weights sum to 25). |
+| `run_bartlett_filtering` | Shifts the output up-left by half the mask size and skips the last row and column of windows (see `run_convolution_for_blur`). | Stores the result at the window center and computes every window that fits. |
 
 ## Verification and speed
 
